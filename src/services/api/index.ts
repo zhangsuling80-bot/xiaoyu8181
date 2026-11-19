@@ -1,4 +1,4 @@
-import type { Job, JobSummary, Order, ProductInput, ServiceStatus, User } from '../../types';
+import type { ComplianceResult, CopyPack, Job, JobSummary, Order, ProductInput, ServiceStatus, User } from '../../types';
 
 export class ApiError extends Error {
   code: string;
@@ -55,6 +55,16 @@ export const getJob = (id: string) => request<{ job: Job; order: Order | null }>
 
 export const retryGeneration = (id: string) =>
   request<{ job: Job }>(`/jobs/${id}/retry`, { method: 'POST' });
+
+export const checkJob = (id: string) =>
+  request<ComplianceResult>(`/jobs/${id}/check`, { method: 'POST' });
+
+export const saveCopy = (id: string, copy: CopyPack) =>
+  request<{ job: Job }>(`/jobs/${id}/copy`, {
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ copy }),
+  });
 
 export const createOrder = (jobId: string) =>
   request<{ order: Order; payUrl: string | null; demo: boolean }>('/orders', json({ jobId }));

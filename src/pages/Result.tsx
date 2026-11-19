@@ -2,7 +2,9 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { useAuth } from '../auth/AuthProvider';
 import { useToast } from '../components/Toast';
-import { createOrder, demoPay, getJob, getStatus, retryGeneration, ApiError } from '../services/api';
+import { CompliancePanel } from '../components/CompliancePanel';
+import { CopyEditor } from '../components/CopyEditor';
+import { createOrder, demoPay, getJob, getStatus, retryGeneration, saveCopy, ApiError } from '../services/api';
 import type { CopyPack, Job, Order, ServiceStatus } from '../types';
 
 function money(cents: number, currency: string) {
@@ -64,10 +66,43 @@ function toPlainText(job: Job, copy: CopyPack) {
   return lines.join('\n');
 }
 
+function toMarkdown(job: Job, copy: CopyPack) {
+  const lines: string[] = [
+    `# ${job.input.name}`,
+    '',
+    `- 平台：${job.input.platform}`,
+    `- 风格：${job.input.tone}`,
+    `- 生成方式：${job.provider === 'openai' ? '大模型' : '规则模板'}`,
+    '',
+    '## 标题候选',
+    ...copy.titles.map((title, index) => `${index + 1}. ${title}`),
+    '',
+    '## 核心卖点',
+    ...copy.sellingPoints.map((point, index) => `- ${point}`),
+    '',
+    '## 详情页文案',
+    '',
+    copy.detail.intro,
+    '',
+    ...copy.detail.sections.flatMap((section) => [`### ${section.heading}`, '', section.body, '']),
+    `> ${copy.detail.note}`,
+    '',
+    '## 社媒短文案',
+    '',
+    ...copy.social.flatMap((item) => [`### ${item.channel}`, '', item.text, '']),
+    '## 买家问答',
+    '',
+    ...copy.faqs.flatMap((faq) => [`**Q：${faq.question}**`, '', `A：${faq.answer}`, '']),
+  ];
+  return lines.join('\n');
+}
+
 export function Result() {
   const { id = '' } = useParams();
   const { user, loading: authLoading } = useAuth();
   const { show } = useToast();
+  const [editing, setEditing] = useState(false);
+  const [copyVersion, setCopyVersion] = useState(0);
   const [job, setJob] = useState<Job | null>(null);
   const [order, setOrder] = useState<Order | null>(null);
   const [status, setStatus] = useState<ServiceStatus | null>(null);
@@ -153,16 +188,17 @@ export function Result() {
     }
   }
 
-  function download() {
+  function download(kind: 'txt' | 'md' = 'txt') {
     if (!job) return;
-    const blob = new Blob([plainText], { type: 'text/plain;charset=utf-8' });
+    const content = kind === 'md' && job.copy ? toMarkdown(job, job.copy) : plainText;
+    const blob = new Blob([content], { type: kind === 'md' ? 'text/markdown;charset=utf-8' : 'text/plain;charset=utf-8' });
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    link.download = `${job.input.name}-上架文案.txt`;
+    link.download = `${job.input.name}-上架文案.${kind}`;
     link.click();
     URL.revokeObjectURL(url);
-    show('已开始下载 TXT');
+    show(kind === 'md' ? '已下载 Markdown' : '已下载 TXT');
   }
 
   if (error === 'UNAUTHENTICATED') {
@@ -228,9 +264,31 @@ export function Result() {
         <div>
           <section className="panel">
             <div className="section-heading">
-              <h2>{unlocked ? '完整文案' : '免费预览'}</h2>
-              {unlocked && <CopyButton text={plainText} label="复制全部" />}
+              <h2>{editing ? '编辑文案' : unlocked ? '完整文案' : '免费预览'}</h2>
+              {unlocked && !editing && (
+                <div className="head-actions">
+                  <button className="text-button" type="button" onClick={() => setEditing(true)}>编辑</button>
+                  <CopyButton text={plainText} label="复制全部" />
+                </div>
+              )}
             </div>
+
+            {editing && job.copy ? (
+              <CopyEditor
+                initial={job.copy}
+                onCancel={() => setEditing(false)}
+                onSave={async (next) => {
+                  await saveCopy(job.id, next);
+                  setJob((old) => (old ? { ...old, copy: next } : old));
+                  setCopyVersion((value) => value + 1);
+                }}
+                onSaved={() => {
+                  setEditing(false);
+                  show('修改已保存');
+                }}
+              />
+            ) : (
+            <>
 
             <div className="copy-block">
               <div className="copy-head"><h3>标题</h3><CopyButton text={unlocked ? job.copy?.titles.join('\n') ?? '' : job.preview.title} /></div>
@@ -284,12 +342,17 @@ export function Result() {
                 </div>
 
                 <div className="actions">
-                  <button className="button" type="button" onClick={download}>下载 TXT</button>
+                  <button className="button" type="button" onClick={() => download('txt')}>下载 TXT</button>
+                  <button className="button secondary" type="button" onClick={() => download('md')}>下载 Markdown</button>
                   <Link className="button secondary" to="/workbench">再写一个商品</Link>
                 </div>
               </>
             )}
+            </>
+            )}
           </section>
+
+          <CompliancePanel jobId={job.id} unlocked={unlocked} version={copyVersion} />
         </div>
 
         <aside>

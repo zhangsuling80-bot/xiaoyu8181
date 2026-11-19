@@ -5,13 +5,15 @@ import {
 import { snapshot } from '../lib/store.mjs';
 import { PRODUCT_PRICE_CENTS, CURRENCY } from '../domain/order.mjs';
 import { validateProduct } from '../domain/product.mjs';
+import { normalizeCopy } from '../domain/copy.mjs';
+import { checkCompliance } from '../domain/compliance.mjs';
 import { generateCopy, AiError } from '../services/ai.mjs';
 import {
   normalizeEmail, validateCredentials, createUser, authenticate, issueSession,
   currentUser, currentSessionToken, revokeSession, takeQuota,
   loginAllowed, recordLoginFailure, clearLoginFailures,
 } from '../services/auth.mjs';
-import { createJob, findJob, listJobs, saveFullCopy, recordGenerationError } from '../services/jobs.mjs';
+import { createJob, findJob, listJobs, saveFullCopy, recordGenerationError, updateCopy } from '../services/jobs.mjs';
 import {
   createOrder, findOrderById, findOrderByOutTradeNo, findPaidOrderForJob,
   listOrders, markPaid, hasNotification,
@@ -23,6 +25,7 @@ import {
 
 const AUTH_BODY_LIMIT = 4096;
 const JOB_BODY_LIMIT = 8192;
+const COPY_BODY_LIMIT = 32768;
 
 /**
  * @param {any} job
@@ -253,6 +256,36 @@ export async function routeApi(req, res) {
     await ensureFullCopy(paidOrder);
     const updated = findJob(user.id, job.id);
     return sendJson(res, 200, { job: publicJob(updated, true) });
+  }
+
+  // 上架体检：未解锁只检查用户输入，已解锁检查完整文案。
+  if (method === 'POST' && parts[1] === 'jobs' && parts[2] && parts[3] === 'check' && parts.length === 4) {
+    const job = findJob(user.id, parts[2]);
+    if (!job) return sendError(res, 404, 'JOB_NOT_FOUND', '作品不存在或无权访问。');
+    const paidOrder = findPaidOrderForJob(user.id, job.id);
+    const full = Boolean(paidOrder && job.copy);
+    return sendJson(res, 200, checkCompliance(job.copy, job.input, full));
+  }
+
+  // 保存编辑后的文案：必须已支付，且结构完整。
+  if (method === 'PATCH' && parts[1] === 'jobs' && parts[2] && parts[3] === 'copy' && parts.length === 4) {
+    const job = findJob(user.id, parts[2]);
+    if (!job) return sendError(res, 404, 'JOB_NOT_FOUND', '作品不存在或无权访问。');
+    if (!findPaidOrderForJob(user.id, job.id)) {
+      return sendError(res, 402, 'PAYMENT_REQUIRED', '该作品尚未完成支付，无法保存修改。');
+    }
+    try {
+      const body = await readJsonBody(req, COPY_BODY_LIMIT);
+      const normalized = normalizeCopy(body.copy);
+      if (!normalized) {
+        return sendError(res, 400, 'INVALID_COPY', '文案结构不完整：至少需要 3 个标题、3 条卖点、1 节详情和 2 组问答。');
+      }
+      await updateCopy(job.id, normalized);
+      const updated = findJob(user.id, job.id);
+      return sendJson(res, 200, { job: publicJob(updated, true) });
+    } catch (error) {
+      return handleThrown(res, error, '保存失败，请稍后重试。');
+    }
   }
 
   if (method === 'POST' && path === '/api/orders') {

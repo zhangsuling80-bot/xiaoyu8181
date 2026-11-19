@@ -32,6 +32,8 @@
 │   │   ├── Layout.tsx           # 导航、账号区、页面切换动效
 │   │   ├── Toast.tsx            # 轻量提示（复制成功等）
 │   │   ├── Reveal.tsx           # 进入视口淡入
+│   │   ├── CopyEditor.tsx       # 已购文案的结构化编辑
+│   │   ├── CompliancePanel.tsx  # 上架体检结果展示
 │   │   └── StatusPanel.tsx      # 服务接入状态
 │   └── pages/
 │       ├── Home.tsx             # 首页与流程
@@ -53,7 +55,8 @@
 │   ├── domain/
 │   │   ├── product.mjs          # 商品字段校验
 │   │   ├── order.mjs            # 价格常量与状态机
-│   │   └── copy.mjs             # 文案结构清洗与预览裁剪
+│   │   ├── copy.mjs             # 文案结构清洗与预览裁剪
+│   │   └── compliance.mjs       # 上架体检规则与命中判定
 │   ├── routes/api.mjs           # 全部 HTTP 接口
 │   └── services/
 │       ├── auth.mjs             # 注册、登录、会话、配额
@@ -107,6 +110,8 @@ NODE_ENV=production HOST=0.0.0.0 PORT=3001 node server/index.mjs
 | GET | `/api/jobs` | 自己的作品列表 |
 | GET | `/api/jobs/:id` | 作品详情；未支付时 `copy` 恒为 null |
 | POST | `/api/jobs/:id/retry` | 已支付但生成失败时重试 |
+| POST | `/api/jobs/:id/check` | 上架体检；未解锁只检查用户输入 |
+| PATCH | `/api/jobs/:id/copy` | 保存编辑后的文案（需已支付） |
 | POST | `/api/orders` | 用 `jobId` 下单，金额由服务端固定为 300 分 |
 | GET | `/api/orders` | 自己的订单 |
 | GET | `/api/orders/:id` | 订单详情 + 对应作品 |
@@ -129,6 +134,10 @@ NODE_ENV=production HOST=0.0.0.0 PORT=3001 node server/index.mjs
 **失败不吞掉已付款事实。** 支付成功但生成失败时，订单保持 `paid`，作品记 `generationError`，用户可点「重新生成」重试。
 
 **配额。** 每用户每日预览次数上限（默认 8），避免模型额度被单人耗尽。
+
+**上架体检是规则匹配，不是法律意见。** `server/domain/compliance.mjs` 用固定正则匹配绝对化用语、无依据百分比、医疗功效、虚假促销、夸大与资质表述，并检查规格/售后/发货是否缺失。命中项只输出"建议核实"和可操作建议，不给结论性判定。未解锁时只检查用户输入，解锁后才检查完整文案。
+
+**编辑保留原始版本。** `PATCH /api/jobs/:id/copy` 只在已支付时可用，首次编辑会把原稿存为 `originalCopy`；编辑不允许增删条目，只改内容，避免破坏交付结构。
 
 ## 6. 验证结果（2026-11-13）
 

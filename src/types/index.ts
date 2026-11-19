@@ -72,3 +72,21 @@ export interface JobSummary {
   preview: JobPreview;
   createdAt: string;
 }
+
+export type IssueLevel = 'high' | 'medium' | 'low';
+
+export interface ComplianceIssue {
+  id: string;
+  level: IssueLevel;
+  label: string;
+  field: string;
+  excerpt: string;
+  advice: string;
+}
+
+export interface ComplianceResult {
+  issues: ComplianceIssue[];
+  stats: { high: number; medium: number; low: number; total: number };
+  scope: 'preview' | 'full';
+  fieldCount: number;
+}

@@ -74,3 +74,22 @@ export async function recordGenerationError(jobId, message) {
     return job ?? null;
   });
 }
+
+/**
+ * 保存用户编辑后的文案。首次编辑前留一份原始版本，便于追溯。
+ * @param {string} jobId
+ * @param {any} copy
+ */
+export async function updateCopy(jobId, copy) {
+  return mutate((state) => {
+    const job = state.jobs.find((item) => item.id === jobId);
+    if (!job) return null;
+    if (!job.originalCopy && job.copy) {
+      job.originalCopy = JSON.parse(JSON.stringify(job.copy));
+      job.originalCopySavedAt = new Date().toISOString();
+    }
+    job.copy = copy;
+    job.updatedAt = new Date().toISOString();
+    return job;
+  });
+}
