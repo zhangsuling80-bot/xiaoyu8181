@@ -96,27 +96,29 @@ crontab -e
 
 ## 六、以后怎么更新
 
-服务器跑的是**构建产物**，本地改完不会自动同步，需要重新部署。已配好免密登录（专用密钥 `~/.ssh/shangjia_deploy`），更新只需一条命令：
+服务器跑的是**构建产物**，本地改完不会自动同步。已建立「推送即部署」的 Git 流程：
+
+```bash
+git add -A
+git commit -m "改了什么的说明"
+git push prod main
+```
+
+推送后服务器自动执行：检出代码 → `npm ci` → `npm run build` → `pm2 restart`，全过程约 30 秒，输出里能看到每一步。
+
+**不会丢的东西**：`/opt/shangjia/data/app-data.json`（用户、订单、文案）和 `/opt/shangjia/.env`。因为它们在 `.gitignore` 里，`git checkout` 不会碰。
+
+**结构**：本地仓库 → `prod` 远程（`root@YOUR_SERVER_IP:/opt/git/shangjia.git`，裸仓库）→ `post-receive` 钩子检出到 `/opt/shangjia` 并构建重启。
+
+**备用方案**（Git 不可用时）：
 
 ```bash
 bash deploy/redeploy.sh
 ```
 
-它会依次：本地 `npm run build` → 打包（**不含 `data/` 与 `.env`**）→ 上传 → 解包 → `npm ci` → `pm2 restart` → 自检 `/api/health`。
+它会本地构建后 scp 上传，不依赖服务器上的仓库。
 
-**不会丢的东西**：`/opt/shangjia/data/app-data.json`（用户、订单、文案）和 `/opt/shangjia/.env`。
-
-**要不要重启**：只改前端（页面、样式、文案）时，重启不是必需的，因为 `dist/` 已被替换；但脚本统一重启一次，省得区分。
-
-**改了服务端代码**（`server/` 下任何文件）必须重启，脚本已包含。
-
-其他目标机器可用环境变量覆盖：
-
-```bash
-HOST=1.2.3.4 REMOTE_DIR=/opt/other APP_NAME=other bash deploy/redeploy.sh
-```
-
-> 密钥失效时的应急方式：把 `KEY` 指向其他私钥，或临时用密码 `scp` 上传 `shangjia-deploy.tar.gz` 后手动解包重启。
+> 注意 `.gitignore` 里的 `data/` 必须写成 `/data/`（带前导斜杠），否则会连 `src/data/` 一起忽略，导致服务器缺少 `src/data/examples.ts` 而构建失败。这个坑已经踩过并修复。
 
 ## 七、这套架构的边界
 
