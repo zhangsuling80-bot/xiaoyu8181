@@ -9,3 +9,6 @@ coverage/
 /data/
 *.tar.gz
 .DS_Store
+
+# 工具运行时数据，不入库
+.workbuddy/
