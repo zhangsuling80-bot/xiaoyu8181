@@ -141,13 +141,17 @@ async function openaiCopy(input) {
   }
 
   if (!response.ok) {
+    // 透出供应商的原始说明（截断），否则模型名/参数配错时只有状态码，很难排查。
+    const detail = await response.json().catch(() => null);
+    const raw = detail?.error?.message;
+    const hint = typeof raw === 'string' && raw.trim() ? `：${raw.trim().slice(0, 180)}` : '';
     if (response.status === 401 || response.status === 403) {
-      throw new AiError('AI_AUTH', '大模型密钥无效或权限不足，请联系站点管理员。', 503);
+      throw new AiError('AI_AUTH', `大模型密钥无效或权限不足${hint}`, 503);
     }
     if (response.status === 429) {
-      throw new AiError('AI_QUOTA', '大模型调用额度已用尽或触发限流，请稍后重试。', 429);
+      throw new AiError('AI_QUOTA', `大模型调用额度已用尽或触发限流${hint}`, 429);
     }
-    throw new AiError('AI_UNAVAILABLE', `大模型服务暂时不可用（${response.status}）。`, 502);
+    throw new AiError('AI_UNAVAILABLE', `大模型服务返回 ${response.status}${hint}`, 502);
   }
 
   const payload = await response.json().catch(() => null);
