@@ -5,6 +5,7 @@
 一个可本地运行、端到端可用的商品文案工具：注册登录 → 免费预览 → 下单 → 支付确认 → 解锁完整文案 → 复制 / 下载。
 
 - **AI**：配置 `AI_API_KEY` 时调用 OpenAI 兼容接口；未配置时使用**规则模板模式**，页面明确标注「未接入大模型」。
+  线上当前为 DeepSeek（`https://api.deepseek.com/v1` + `deepseek-flash`），单次生成约 11 秒。注意 DeepSeek 目前没有 `deepseek-chat` 模型，只有 `deepseek-flash` 与 `deepseek-v4-pro`。
 - **支付**：未配置支付宝密钥时为**演示模式**，确认后不产生真实扣款；配置密钥后走真实支付宝电脑网站支付。
 - **数据**：本地 JSON 文件按账号隔离，密码 scrypt 加盐哈希，会话存 HttpOnly Cookie。
 - **未完成**：自助退款、找回密码、邮箱验证、多实例部署、公网 HTTPS 回调联调。
