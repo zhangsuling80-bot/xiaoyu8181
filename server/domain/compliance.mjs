@@ -4,6 +4,8 @@
  * 也不代表任何平台的最终审核结论。命中项一律表述为"建议核实"。
  */
 
+import { platformSpec, charCount } from './platforms.mjs';
+
 /** @typedef {'high' | 'medium' | 'low'} Level */
 
 /**
@@ -115,6 +117,84 @@ export function collectTexts(copy, input, full) {
 }
 
 /**
+ * 平台专属检查：标题长度、平台敏感词、话题标签、口播长度。
+ * @param {any} copy
+ * @param {string} platform
+ * @param {boolean} full
+ */
+export function checkPlatform(copy, platform, full) {
+  const spec = platformSpec(platform);
+  /** @type {{ id: string, level: Level, label: string, field: string, excerpt: string, advice: string }[]} */
+  const issues = [];
+  if (!copy) return issues;
+
+  /** @type {string[]} */
+  const titles = Array.isArray(copy.titles) ? copy.titles : [];
+  const checkedTitles = full ? titles : titles.slice(0, 1);
+  checkedTitles.forEach((title, index) => {
+    const length = charCount(title);
+    if (length > spec.titleMax) {
+      issues.push({
+        id: 'platform-title-length',
+        level: 'medium',
+        label: `${spec.label}标题超长`,
+        field: full ? `标题 ${index + 1}` : '预览标题',
+        excerpt: `${length} 字／上限 ${spec.titleMax} 字：${title}`,
+        advice: `${spec.label}的标题上限是 ${spec.titleMax} 个字符（含标点），超出会被截断。可以用「换一条」重写，或手动删减。`,
+      });
+    }
+  });
+
+  if (!full) return issues;
+
+  const socialText = (copy.social ?? []).map((/** @type {any} */ item) => item.text).join('\n');
+
+  // 平台额外敏感词
+  for (const word of spec.platformBanned) {
+    const source = [...titles, socialText].find((text) => typeof text === 'string' && text.includes(word));
+    if (!source) continue;
+    issues.push({
+      id: 'platform-banned-word',
+      level: 'medium',
+      label: `${spec.label}敏感词`,
+      field: '标题/社媒',
+      excerpt: `命中「${word}」`,
+      advice: `${spec.label}对「${word}」这类表述较敏感，建议换成可核实的具体描述。`,
+    });
+  }
+
+  // 小红书话题标签数量
+  if (spec.topics) {
+    const tags = (socialText.match(/#[^\s#]+/g) ?? []).length;
+    if (tags < spec.topics.min || tags > spec.topics.max) {
+      issues.push({
+        id: 'platform-topics',
+        level: 'low',
+        label: '话题标签数量不合适',
+        field: '社媒文案',
+        excerpt: `当前 ${tags} 个，建议 ${spec.topics.min}–${spec.topics.max} 个`,
+        advice: '小红书靠话题标签进入推荐池，标签太少拿不到流量，太多会显得堆砌。',
+      });
+    }
+  }
+
+  // 抖音口播长度
+  const voice = (copy.social ?? []).find((/** @type {any} */ item) => String(item.channel).includes('口播'));
+  if (voice && charCount(voice.text) > 80) {
+    issues.push({
+      id: 'platform-voice-length',
+      level: 'medium',
+      label: '口播超出 15 秒',
+      field: '口播文案',
+      excerpt: `当前 ${charCount(voice.text)} 字，15 秒约 50–80 字`,
+      advice: '按每秒 4–5 字计算，超过 80 字就讲不完。删到只剩一个核心信息。',
+    });
+  }
+
+  return issues;
+}
+
+/**
  * @param {any} copy
  * @param {any} input
  * @param {boolean} full
@@ -182,6 +262,9 @@ export function checkCompliance(copy, input, full) {
     }
   }
 
+  // 平台专属规则：标题长度、平台敏感词、话题标签、口播长度
+  issues.push(...checkPlatform(copy, String(input?.platform ?? ''), full));
+
   const stats = {
     high: issues.filter((item) => item.level === 'high').length,
     medium: issues.filter((item) => item.level === 'medium').length,
@@ -192,5 +275,5 @@ export function checkCompliance(copy, input, full) {
   const order = { high: 0, medium: 1, low: 2 };
   issues.sort((a, b) => order[a.level] - order[b.level]);
 
-  return { issues, stats, scope: full ? 'full' : 'preview', fieldCount: items.length };
+  return { issues, stats, scope: full ? 'full' : 'preview', fieldCount: items.length, platform: platformSpec(input?.platform).label };
 }

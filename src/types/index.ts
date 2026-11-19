@@ -93,6 +93,7 @@ export interface ComplianceResult {
   stats: { high: number; medium: number; low: number; total: number };
   scope: 'preview' | 'full';
   fieldCount: number;
+  platform?: string;
 }
 
 /** 公开分享页的只读内容，只含预览级信息。 */

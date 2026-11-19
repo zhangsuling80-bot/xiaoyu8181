@@ -4,6 +4,7 @@ import { useAuth } from '../auth/AuthProvider';
 import { GenerationProgress } from '../components/GenerationProgress';
 import { createJob, ApiError } from '../services/api';
 import { examples, findExample } from '../data/examples';
+import { platformHint } from '../data/platforms';
 import { toCompressedDataUrl, dataUrlBytes } from '../utils/image';
 import type { ProductInput } from '../types';
 
@@ -154,6 +155,8 @@ export function Workbench() {
                   </select>
                 </div>
               </div>
+
+              <p className="fine platform-hint">{platformHint(form.platform).hint}</p>
 
               <label htmlFor="audience">目标受众 <span>{hasImage ? '可选' : '2–100 字'}</span></label>
               <input id="audience" required={!hasImage} minLength={hasImage ? 0 : 2} maxLength={100} value={form.audience} onChange={(event) => update('audience', event.target.value)} placeholder="谁会使用这件商品？" />

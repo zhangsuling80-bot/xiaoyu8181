@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { useAuth } from '../auth/AuthProvider';
+import { platformHint } from '../data/platforms';
 import { useToast } from '../components/Toast';
 import { CompliancePanel } from '../components/CompliancePanel';
 import { CopyEditor } from '../components/CopyEditor';
@@ -336,7 +337,11 @@ export function Result() {
             <>
 
             <div className="copy-block">
-              <div className="copy-head"><h3>标题</h3><CopyButton text={unlocked ? job.copy?.titles.join('\n') ?? '' : job.preview.title} /></div>
+              <div className="copy-head">
+                <h3>标题</h3>
+                <span className="fine title-limit">{job.input.platform} · 上限 {platformHint(job.input.platform).titleMax} 字</span>
+                <CopyButton text={unlocked ? job.copy?.titles.join('\n') ?? '' : job.preview.title} />
+              </div>
               <ol>{(unlocked ? job.copy?.titles ?? [] : [job.preview.title]).map((title, index) => {
                 const style = unlocked ? job.copy?.titleStyles?.[index] ?? '' : job.preview.titleStyle ?? '';
                 const busy = rewriting === `title-${index}`;
