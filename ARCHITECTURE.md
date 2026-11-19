@@ -1,0 +1,148 @@
+# 上架快写 · 架构说明
+
+## 1. 当前状态
+
+一个可本地运行、端到端可用的商品文案工具：注册登录 → 免费预览 → 下单 → 支付确认 → 解锁完整文案 → 复制 / 下载。
+
+- **AI**：配置 `AI_API_KEY` 时调用 OpenAI 兼容接口；未配置时使用**规则模板模式**，页面明确标注「未接入大模型」。
+- **支付**：未配置支付宝密钥时为**演示模式**，确认后不产生真实扣款；配置密钥后走真实支付宝电脑网站支付。
+- **数据**：本地 JSON 文件按账号隔离，密码 scrypt 加盐哈希，会话存 HttpOnly Cookie。
+- **未完成**：自助退款、找回密码、邮箱验证、多实例部署、公网 HTTPS 回调联调。
+
+## 2. 目录结构
+
+```text
+├── index.html
+├── package.json                 # dev / build / typecheck / test
+├── vite.config.ts               # /api 代理到 127.0.0.1:3001
+├── .env.example                 # 全部配置项说明
+├── ARCHITECTURE.md
+├── DEMO.md                      # 参赛演示脚本
+├── DEPLOY.md                    # 上云选型与部署步骤
+├── deploy/nginx.conf            # 域名 + HTTPS 反向代理示例
+├── src/
+│   ├── main.tsx                 # React 挂载
+│   ├── App.tsx                  # 路由 + AuthProvider + ToastProvider
+│   ├── styles.css               # 布局、响应式、动效
+│   ├── types/index.ts           # 前后端共享数据类型
+│   ├── data/examples.ts         # 试用页与工作台共用的示例商品
+│   ├── auth/AuthProvider.tsx    # 登录态、登录/注册/退出
+│   ├── services/api/index.ts    # /api 请求封装与 ApiError
+│   ├── components/
+│   │   ├── Layout.tsx           # 导航、账号区、页面切换动效
+│   │   ├── Toast.tsx            # 轻量提示（复制成功等）
+│   │   ├── Reveal.tsx           # 进入视口淡入
+│   │   └── StatusPanel.tsx      # 服务接入状态
+│   └── pages/
+│       ├── Home.tsx             # 首页与流程
+│       ├── Try.tsx              # 商家试用落地页
+│       ├── Login.tsx            # 邮箱密码登录/注册
+│       ├── Workbench.tsx        # 商品表单 → 生成预览
+│       ├── Result.tsx           # 预览 / 解锁 / 完整文案 / 下载
+│       ├── Orders.tsx           # 作品与订单列表
+│       ├── Checkout.tsx         # 价格与服务状态
+│       └── ServiceTerms.tsx     # 服务说明
+├── server/
+│   ├── index.mjs                # 初始化存储并监听 3001
+│   ├── app.mjs                  # HTTP 服务工厂
+│   ├── lib/
+│   │   ├── config.mjs           # .env 加载、模式判定、公开状态
+│   │   ├── store.mjs            # JSON 存储 + 串行化写入
+│   │   ├── crypto.mjs           # scrypt 哈希、token 摘要
+│   │   └── http.mjs             # 响应、请求体限制、Cookie
+│   ├── domain/
+│   │   ├── product.mjs          # 商品字段校验
+│   │   ├── order.mjs            # 价格常量与状态机
+│   │   └── copy.mjs             # 文案结构清洗与预览裁剪
+│   ├── routes/api.mjs           # 全部 HTTP 接口
+│   └── services/
+│       ├── auth.mjs             # 注册、登录、会话、配额
+│       ├── ai.mjs               # 模板生成 + 大模型调用
+│       ├── jobs.mjs             # 作品读写
+│       ├── orders.mjs           # 订单读写、幂等标记已支付
+│       └── payment.mjs          # 支付宝签名/验签、演示模式
+└── tests/
+    ├── api.test.mjs             # 注册→生成→下单→支付→解锁 全流程
+    ├── security.test.mjs        # 穿越、限额、通知验签、方法限制
+    ├── domain.test.mjs          # 字段边界与订单状态矩阵
+    └── payment.test.mjs         # RSA2 签名与篡改检出
+```
+
+## 3. 运行
+
+```bash
+npm install
+npm run dev      # 前端 5173，后端 3001
+npm test         # 25 项
+npm run build
+npm run typecheck
+```
+
+生产方式（单端口同时提供页面与接口）：
+
+```bash
+npm run build
+NODE_ENV=production HOST=0.0.0.0 PORT=3001 node server/index.mjs
+```
+
+`NODE_ENV=production` 会开启静态托管（`dist/`）与 Secure Cookie；也可用 `SERVE_STATIC=1` / `COOKIE_SECURE=1` 单独控制。详细选型与步骤见 `DEPLOY.md`。
+
+可选配置见 `.env.example`，复制为 `.env` 后生效：
+
+- `AI_API_KEY` / `AI_BASE_URL` / `AI_MODEL`：接入大模型。
+- `ALIPAY_APP_ID` / `ALIPAY_PRIVATE_KEY` / `ALIPAY_PUBLIC_KEY`：接入真实支付；`ALIPAY_NOTIFY_URL` 需公网 HTTPS。
+- `PAYMENT_MODE=demo|alipay|off`：显式指定支付模式。
+
+## 4. 接口
+
+| 方法 | 路径 | 说明 |
+|---|---|---|
+| GET | `/api/health` | 存活检查 |
+| GET | `/api/status` | 公开状态：AI/支付模式、价格，不含任何密钥 |
+| POST | `/api/auth/register` | 注册并写入会话 Cookie |
+| POST | `/api/auth/login` | 登录，10 分钟内失败 10 次即限流 |
+| POST | `/api/auth/logout` | 撤销会话 |
+| GET | `/api/auth/me` | 当前用户或 null |
+| POST | `/api/jobs` | 生成预览（需登录，每日配额） |
+| GET | `/api/jobs` | 自己的作品列表 |
+| GET | `/api/jobs/:id` | 作品详情；未支付时 `copy` 恒为 null |
+| POST | `/api/jobs/:id/retry` | 已支付但生成失败时重试 |
+| POST | `/api/orders` | 用 `jobId` 下单，金额由服务端固定为 300 分 |
+| GET | `/api/orders` | 自己的订单 |
+| GET | `/api/orders/:id` | 订单详情 + 对应作品 |
+| POST | `/api/orders/:id/demo-pay` | 仅演示模式可用 |
+| POST | `/api/payments/alipay/notify` | 支付宝异步通知，返回纯文本 success/fail |
+| GET | `/api/payments/alipay/return` | 支付回跳 |
+
+除公开接口外，其余接口在读取请求体之前统一校验登录；非 `jobs` / `orders` 路径直接返回 404。
+
+## 5. 关键设计
+
+**价格不可篡改。** 金额取自 `server/domain/order.mjs` 常量，下单请求只接受 `jobId`；前端传入的 `amountCents` 被忽略，有测试覆盖。
+
+**支付不信任前端。** 解锁条件只有两个来源：验签通过的异步通知，或演示模式下的明确标记。通知需同时满足签名有效、`app_id` 一致、订单号存在、金额精确相等、`trade_status` 为成功。
+
+**幂等。** 同一订单重复支付返回「已支付」；`notify_id` 去重；同一作品不允许重复下单。测试验证重复调用只产生一条订单。
+
+**交付在服务端。** 完整文案在支付确认后由服务端生成并落库，`GET /api/jobs/:id` 只有存在已支付订单时才下发 `copy`。改前端拿不到未付费内容。
+
+**失败不吞掉已付款事实。** 支付成功但生成失败时，订单保持 `paid`，作品记 `generationError`，用户可点「重新生成」重试。
+
+**配额。** 每用户每日预览次数上限（默认 8），避免模型额度被单人耗尽。
+
+## 6. 验证结果（2026-11-13）
+
+| 检查 | 结果 |
+|---|---|
+| `npm run typecheck` | 通过（前端 + 后端 checkJs） |
+| `npm test` | 25 项通过，0 失败 |
+| `npm run build` | 通过，42 模块，JS 199 kB / CSS 8.85 kB |
+| 端到端 | 注册 → 生成预览 → 下单 → 演示支付 → 解锁 5 标题 / 5 卖点 / 5 节详情 / 3 社媒 / 5 问答 |
+
+## 7. 已知限制
+
+1. **规则模板模式不是 AI。** 未配置密钥时内容质量明显低于大模型，页面已明确标注；参赛演示前应配置真实密钥。
+2. **演示支付不产生真实收款。** 可完整验证流程，但不能作为商业化证据。
+3. **单进程本地存储。** JSON 文件 + 内存队列，适合单机演示；多实例部署需换数据库。
+4. **无自助退款、无邮箱验证、无找回密码。** 忘记密码目前需人工处理。
+5. **支付宝回调需公网 HTTPS**，本地无法完成真实回调联调，只能用单元测试验证签名与金额校验逻辑。

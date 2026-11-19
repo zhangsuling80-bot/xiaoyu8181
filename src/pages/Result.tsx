@@ -1,0 +1,358 @@
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { Link, useParams } from 'react-router-dom';
+import { useAuth } from '../auth/AuthProvider';
+import { useToast } from '../components/Toast';
+import { createOrder, demoPay, getJob, getStatus, retryGeneration, ApiError } from '../services/api';
+import type { CopyPack, Job, Order, ServiceStatus } from '../types';
+
+function money(cents: number, currency: string) {
+  return new Intl.NumberFormat('zh-CN', { style: 'currency', currency }).format(cents / 100);
+}
+
+function CopyButton({ text, label = '复制' }: { text: string; label?: string }) {
+  const { show } = useToast();
+  return (
+    <button
+      type="button"
+      className="text-button copy-btn"
+      onClick={async () => {
+        try {
+          await navigator.clipboard.writeText(text);
+          show('已复制到剪贴板');
+        } catch {
+          try {
+            const area = document.createElement('textarea');
+            area.value = text;
+            document.body.append(area);
+            area.select();
+            document.execCommand('copy');
+            area.remove();
+            show('已复制到剪贴板');
+          } catch {
+            show('复制失败，请手动选中文本', 'error');
+          }
+        }
+      }}
+    >
+      {label}
+    </button>
+  );
+}
+
+function toPlainText(job: Job, copy: CopyPack) {
+  const lines: string[] = [
+    `# ${job.input.name} · 上架文案`,
+    `平台：${job.input.platform}　风格：${job.input.tone}`,
+    '',
+    '## 标题候选',
+    ...copy.titles.map((title, index) => `${index + 1}. ${title}`),
+    '',
+    '## 核心卖点',
+    ...copy.sellingPoints.map((point, index) => `${index + 1}. ${point}`),
+    '',
+    '## 详情页文案',
+    copy.detail.intro,
+    '',
+    ...copy.detail.sections.flatMap((section) => [`### ${section.heading}`, section.body, '']),
+    `备注：${copy.detail.note}`,
+    '',
+    '## 社媒短文案',
+    ...copy.social.flatMap((item) => [`【${item.channel}】`, item.text, '']),
+    '## 买家问答',
+    ...copy.faqs.flatMap((faq) => [`Q：${faq.question}`, `A：${faq.answer}`, '']),
+  ];
+  return lines.join('\n');
+}
+
+export function Result() {
+  const { id = '' } = useParams();
+  const { user, loading: authLoading } = useAuth();
+  const { show } = useToast();
+  const [job, setJob] = useState<Job | null>(null);
+  const [order, setOrder] = useState<Order | null>(null);
+  const [status, setStatus] = useState<ServiceStatus | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [message, setMessage] = useState('');
+  const [pendingDemo, setPendingDemo] = useState<Order | null>(null);
+  const [error, setError] = useState('');
+
+  const load = useCallback(async () => {
+    try {
+      const result = await getJob(id);
+      setJob(result.job);
+      setOrder(result.order);
+      setError('');
+    } catch (caught) {
+      const apiError = caught as ApiError;
+      setError(apiError.status === 401 ? 'UNAUTHENTICATED' : apiError.message);
+    }
+  }, [id]);
+
+  useEffect(() => {
+    if (authLoading) return;
+    if (!user) {
+      setError('UNAUTHENTICATED');
+      return;
+    }
+    void load();
+    getStatus().then(setStatus).catch(() => undefined);
+  }, [authLoading, user, load]);
+
+  const unlocked = Boolean(job?.copy);
+  const plainText = useMemo(() => (job?.copy ? toPlainText(job, job.copy) : ''), [job]);
+
+  async function startPurchase() {
+    if (!job) return;
+    setBusy(true);
+    setMessage('');
+    try {
+      const result = await createOrder(job.id);
+      if (result.payUrl) {
+        window.location.assign(result.payUrl);
+        return;
+      }
+      if (result.demo) {
+        setPendingDemo(result.order);
+        return;
+      }
+      setMessage('当前支付不可用，请稍后重试。');
+    } catch (caught) {
+      setMessage(caught instanceof ApiError ? caught.message : '下单失败，请稍后重试。');
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function confirmDemo() {
+    if (!pendingDemo) return;
+    setBusy(true);
+    setMessage('');
+    try {
+      await demoPay(pendingDemo.id);
+      setPendingDemo(null);
+      await load();
+      show('已解锁完整文案');
+    } catch (caught) {
+      setMessage(caught instanceof ApiError ? caught.message : '演示支付失败。');
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function retry() {
+    if (!job) return;
+    setBusy(true);
+    setMessage('');
+    try {
+      await retryGeneration(job.id);
+      await load();
+    } catch (caught) {
+      setMessage(caught instanceof ApiError ? caught.message : '重新生成失败。');
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  function download() {
+    if (!job) return;
+    const blob = new Blob([plainText], { type: 'text/plain;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `${job.input.name}-上架文案.txt`;
+    link.click();
+    URL.revokeObjectURL(url);
+    show('已开始下载 TXT');
+  }
+
+  if (error === 'UNAUTHENTICATED') {
+    return (
+      <section className="panel empty-state">
+        <span className="eyebrow">RESULT</span>
+        <div className="empty-symbol">锁</div>
+        <h1>登录后才能查看作品</h1>
+        <p>生成记录与已购文案只对账号本人可见。</p>
+        <Link className="button" to="/login" state={{ from: `/result/${id}` }}>去登录</Link>
+      </section>
+    );
+  }
+
+  if (error) {
+    return (
+      <section className="panel empty-state">
+        <span className="eyebrow">RESULT</span>
+        <h1>无法加载这个作品</h1>
+        <p>{error}</p>
+        <Link className="button secondary" to="/workbench">回到工作台</Link>
+      </section>
+    );
+  }
+
+  if (!job) {
+    return (
+      <div className="result-grid" aria-busy="true" aria-label="正在加载作品">
+        <section className="panel">
+          <div className="skeleton sk-title" />
+          <div className="skeleton sk-line" />
+          <div className="skeleton sk-line short" />
+          <div className="skeleton sk-block" />
+          <div className="skeleton sk-line" />
+          <div className="skeleton sk-line short" />
+        </section>
+        <aside className="panel sidebar">
+          <div className="skeleton sk-line" />
+          <div className="skeleton sk-block" />
+        </aside>
+      </div>
+    );
+  }
+
+  return (
+    <>
+      <div className="page-heading">
+        <span className="eyebrow">RESULT / 生成结果</span>
+        <h1>{job.input.name}</h1>
+        <p className="muted">
+          {job.input.platform} · {job.input.tone} ·{' '}
+          {job.provider === 'openai' ? '大模型生成' : '规则模板生成'}
+        </p>
+      </div>
+
+      {job.provider === 'template' && (
+        <div className="notice warn">
+          当前为<b>规则模板模式</b>：内容由你填写的卖点重组而成，未调用大模型。在 <code>.env</code> 配置 <code>AI_API_KEY</code> 后会切换为大模型生成。
+        </div>
+      )}
+
+      <div className="result-grid">
+        <div>
+          <section className="panel">
+            <div className="section-heading">
+              <h2>{unlocked ? '完整文案' : '免费预览'}</h2>
+              {unlocked && <CopyButton text={plainText} label="复制全部" />}
+            </div>
+
+            <div className="copy-block">
+              <div className="copy-head"><h3>标题</h3><CopyButton text={unlocked ? job.copy?.titles.join('\n') ?? '' : job.preview.title} /></div>
+              <ol>{(unlocked ? job.copy?.titles ?? [] : [job.preview.title]).map((title, index) => (
+                <li key={title} className="fade-item" style={{ animationDelay: `${index * 70}ms` }}>{title}</li>
+              ))}</ol>
+            </div>
+
+            <div className="copy-block">
+              <div className="copy-head">
+                <h3>核心卖点</h3>
+                <CopyButton text={unlocked ? job.copy?.sellingPoints.join('\n') ?? '' : job.preview.points.join('\n')} />
+              </div>
+              <ul>{(unlocked ? job.copy?.sellingPoints ?? [] : job.preview.points).map((point, index) => (
+                <li key={point} className="fade-item" style={{ animationDelay: `${index * 70}ms` }}>{point}</li>
+              ))}</ul>
+            </div>
+
+            {unlocked && job.copy && (
+              <>
+                <div className="copy-block">
+                  <div className="copy-head"><h3>详情页文案</h3><CopyButton text={job.copy.detail.intro} /></div>
+                  <p>{job.copy.detail.intro}</p>
+                  {job.copy.detail.sections.map((section) => (
+                    <div key={section.heading} className="sub-block">
+                      <h4>{section.heading}</h4>
+                      <p className="pre">{section.body}</p>
+                    </div>
+                  ))}
+                  <p className="fine">{job.copy.detail.note}</p>
+                </div>
+
+                <div className="copy-block">
+                  <div className="copy-head"><h3>社媒短文案</h3></div>
+                  {job.copy.social.map((item) => (
+                    <div key={item.channel} className="sub-block">
+                      <div className="copy-head"><h4>{item.channel}</h4><CopyButton text={item.text} /></div>
+                      <p className="pre">{item.text}</p>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="copy-block">
+                  <div className="copy-head"><h3>买家问答</h3></div>
+                  {job.copy.faqs.map((faq) => (
+                    <div key={faq.question} className="sub-block">
+                      <h4>{faq.question}</h4>
+                      <p>{faq.answer}</p>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="actions">
+                  <button className="button" type="button" onClick={download}>下载 TXT</button>
+                  <Link className="button secondary" to="/workbench">再写一个商品</Link>
+                </div>
+              </>
+            )}
+          </section>
+        </div>
+
+        <aside>
+          <section className="panel sidebar">
+            {unlocked ? (
+              <>
+                <span className="badge ok">已解锁</span>
+                <h2>这套文案已交付</h2>
+                <p>已购买内容永久保存在你的账号下，可在<Link to="/orders">我的作品</Link>随时打开。</p>
+                <hr />
+                <p className="fine">订单号：{order?.outTradeNo}</p>
+              </>
+            ) : (
+              <>
+                <span className="badge">未解锁</span>
+                <h2>完整内容包含</h2>
+                <ul>
+                  <li>{job.preview.scope.titles} 个标题</li>
+                  <li>{job.preview.scope.sellingPoints} 条核心卖点</li>
+                  <li>{job.preview.scope.sections} 节详情页文案</li>
+                  <li>{job.preview.scope.social} 条社媒短文案</li>
+                  <li>{job.preview.scope.faqs} 组买家问答</li>
+                </ul>
+                <hr />
+                <div className="price">
+                  {status ? money(status.product.priceCents, status.product.currency) : '—'}
+                </div>
+                <p className="fine">一次购买，单件商品，永久可查看。</p>
+
+                <div className="actions">
+                  <button className="button" type="button" disabled={busy} onClick={startPurchase}>
+                    {busy ? '处理中…' : status?.services.payment.mode === 'alipay' ? '用支付宝支付' : '解锁完整文案'}
+                  </button>
+                </div>
+
+                {status?.demoPayment && (
+                  <div className="notice warn">
+                    当前是<b>演示支付模式</b>：确认后不会产生真实扣款，仅用于流程演示。配置支付宝密钥后会切换为真实支付。
+                  </div>
+                )}
+
+                {pendingDemo && (
+                  <div className="demo-confirm">
+                    <p>确认模拟支付 {money(pendingDemo.amountCents, pendingDemo.currency)}？</p>
+                    <div className="actions">
+                      <button className="button" type="button" disabled={busy} onClick={confirmDemo}>确认（不扣款）</button>
+                      <button className="button secondary" type="button" disabled={busy} onClick={() => setPendingDemo(null)}>取消</button>
+                    </div>
+                  </div>
+                )}
+
+                {job.generationError && (
+                  <div className="notice error">
+                    {job.generationError}
+                    <div className="actions"><button className="button secondary" type="button" disabled={busy} onClick={retry}>重新生成</button></div>
+                  </div>
+                )}
+              </>
+            )}
+            {message && <div className="notice error" role="alert">{message}</div>}
+          </section>
+        </aside>
+      </div>
+    </>
+  );
+}

@@ -1,0 +1,74 @@
+export interface ProductInput {
+  name: string;
+  audience: string;
+  sellingPoints: string;
+  platform: string;
+  tone: string;
+}
+
+export interface User {
+  id: string;
+  email: string;
+  name: string | null;
+}
+
+export interface ServiceStatus {
+  mode: 'local';
+  services: {
+    ai: { provider: 'openai' | 'template' | 'unavailable'; model: string | null; label: string };
+    payment: { mode: 'alipay' | 'demo' | 'off' | 'unavailable'; label: string };
+    authentication: { enabled: boolean; label: string };
+    storage: { enabled: boolean; label: string };
+  };
+  product: { priceCents: number; currency: 'CNY' };
+  demoPayment: boolean;
+}
+
+export interface CopyPack {
+  titles: string[];
+  sellingPoints: string[];
+  detail: {
+    intro: string;
+    sections: { heading: string; body: string }[];
+    note: string;
+  };
+  social: { channel: string; text: string }[];
+  faqs: { question: string; answer: string }[];
+}
+
+export interface JobPreview {
+  title: string;
+  points: string[];
+  scope: { titles: number; sellingPoints: number; sections: number; social: number; faqs: number };
+}
+
+export interface Job {
+  id: string;
+  input: ProductInput;
+  preview: JobPreview;
+  status: 'preview' | 'unlocked' | 'paid_pending_generation';
+  provider: 'openai' | 'template';
+  createdAt: string;
+  generationError: string | null;
+  copy: CopyPack | null;
+}
+
+export interface Order {
+  id: string;
+  outTradeNo: string;
+  jobId: string;
+  amountCents: number;
+  currency: 'CNY';
+  status: 'pending_payment' | 'paid' | 'closed' | 'refunded';
+  paidAt: string | null;
+  createdAt: string;
+}
+
+export interface JobSummary {
+  id: string;
+  input: ProductInput;
+  provider: 'openai' | 'template';
+  status: string;
+  preview: JobPreview;
+  createdAt: string;
+}
