@@ -5,9 +5,10 @@ import {
 import { snapshot } from '../lib/store.mjs';
 import { PRODUCT_PRICE_CENTS, CURRENCY } from '../domain/order.mjs';
 import { validateProduct } from '../domain/product.mjs';
-import { normalizeCopy } from '../domain/copy.mjs';
+import { normalizeCopy, buildPreview } from '../domain/copy.mjs';
 import { checkCompliance } from '../domain/compliance.mjs';
 import { generateCopy, AiError, rewriteItem } from '../services/ai.mjs';
+import { createShare, findActiveShare, revokeShare, bumpViews } from '../services/share.mjs';
 import {
   normalizeEmail, validateCredentials, createUser, authenticate, issueSession,
   currentUser, currentSessionToken, revokeSession, quotaExceeded, consumeQuota, usedToday,
@@ -219,6 +220,32 @@ export async function routeApi(req, res) {
     return redirect(res, '/orders?paid=1');
   }
 
+  // 公开分享页：只下发预览级内容，不含完整文案与作者信息。
+  if (method === 'GET' && parts[1] === 'share' && parts[2] && parts.length === 3) {
+    const share = findActiveShare(parts[2]);
+    if (!share) return sendError(res, 404, 'SHARE_NOT_FOUND', '这个分享链接不存在或已被取消。');
+    const job = snapshot().jobs.find((item) => item.id === share.jobId);
+    if (!job) return sendError(res, 404, 'SHARE_NOT_FOUND', '这个分享链接不存在或已被取消。');
+
+    void bumpViews(share.token);
+    const preview = job.copy
+      ? buildPreview(job.copy)
+      : { title: job.preview.title, titleStyle: job.preview.titleStyle ?? '', points: job.preview.points };
+
+    return sendJson(res, 200, {
+      product: {
+        name: job.input.name,
+        platform: job.input.platform,
+        tone: job.input.tone,
+      },
+      title: preview.title,
+      titleStyle: preview.titleStyle ?? '',
+      points: preview.points,
+      createdAt: job.createdAt,
+      views: share.views,
+    });
+  }
+
   // ---------- 以下全部需要登录 ----------
   if (parts[1] !== 'jobs' && parts[1] !== 'orders') {
     return sendError(res, 404, 'NOT_FOUND', '接口不存在。');
@@ -328,6 +355,24 @@ export async function routeApi(req, res) {
     } catch (error) {
       return handleThrown(res, error, '重写失败，请稍后重试。');
     }
+  }
+
+  // 创建分享链接：解锁后才能分享。
+  if (method === 'POST' && parts[1] === 'jobs' && parts[2] && parts[3] === 'share' && parts.length === 4) {
+    const job = findJob(user.id, parts[2]);
+    if (!job) return sendError(res, 404, 'JOB_NOT_FOUND', '作品不存在或无权访问。');
+    if (!findPaidOrderForJob(user.id, job.id) || !job.copy) {
+      return sendError(res, 402, 'PAYMENT_REQUIRED', '解锁完整文案后才能生成分享链接。');
+    }
+    const share = await createShare(job.id, user.id);
+    return sendJson(res, 200, { token: share.token, path: `/s/${share.token}`, views: share.views });
+  }
+
+  if (method === 'DELETE' && parts[1] === 'jobs' && parts[2] && parts[3] === 'share' && parts.length === 4) {
+    const job = findJob(user.id, parts[2]);
+    if (!job) return sendError(res, 404, 'JOB_NOT_FOUND', '作品不存在或无权访问。');
+    const revoked = await revokeShare(job.id, user.id);
+    return sendJson(res, 200, { revoked });
   }
 
   // 保存编辑后的文案：必须已支付，且结构完整。

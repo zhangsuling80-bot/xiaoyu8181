@@ -4,7 +4,7 @@ import { useAuth } from '../auth/AuthProvider';
 import { useToast } from '../components/Toast';
 import { CompliancePanel } from '../components/CompliancePanel';
 import { CopyEditor } from '../components/CopyEditor';
-import { createOrder, demoPay, getJob, getStatus, retryGeneration, rewriteItem, saveCopy, ApiError } from '../services/api';
+import { createOrder, demoPay, getJob, getStatus, retryGeneration, rewriteItem, saveCopy, createShare, revokeShare, ApiError } from '../services/api';
 import type { CopyPack, Job, Order, ServiceStatus } from '../types';
 
 function money(cents: number, currency: string) {
@@ -104,6 +104,8 @@ export function Result() {
   const [editing, setEditing] = useState(false);
   const [copyVersion, setCopyVersion] = useState(0);
   const [rewriting, setRewriting] = useState('');
+  const [sharePath, setSharePath] = useState('');
+  const [shareBusy, setShareBusy] = useState(false);
   const [job, setJob] = useState<Job | null>(null);
   const [order, setOrder] = useState<Order | null>(null);
   const [status, setStatus] = useState<ServiceStatus | null>(null);
@@ -200,6 +202,31 @@ export function Result() {
     link.click();
     URL.revokeObjectURL(url);
     show(kind === 'md' ? '已下载 Markdown' : '已下载 TXT');
+  }
+
+  async function handleShare() {
+    if (!job) return;
+    setShareBusy(true);
+    try {
+      const result = await createShare(job.id);
+      setSharePath(result.path);
+      show('分享链接已生成');
+    } catch (caught) {
+      show(caught instanceof ApiError ? caught.message : '生成分享链接失败。', 'error');
+    } finally {
+      setShareBusy(false);
+    }
+  }
+
+  async function handleRevokeShare() {
+    if (!job) return;
+    try {
+      await revokeShare(job.id);
+      setSharePath('');
+      show('已取消分享，原链接立即失效');
+    } catch {
+      show('取消分享失败，请稍后重试。', 'error');
+    }
   }
 
   const canRewrite = Boolean(unlocked && job?.provider === 'openai');
@@ -389,6 +416,31 @@ export function Result() {
                       <p>{faq.answer}</p>
                     </div>
                   ))}
+                </div>
+
+                <div className="share-box">
+                  {sharePath ? (
+                    <>
+                      <div className="share-row">
+                        <input
+                          readOnly
+                          aria-label="分享链接"
+                          value={`${window.location.origin}${sharePath}`}
+                          onFocus={(event) => event.currentTarget.select()}
+                        />
+                        <CopyButton text={`${window.location.origin}${sharePath}`} label="复制链接" />
+                        <button className="text-button" type="button" onClick={() => void handleRevokeShare()}>取消分享</button>
+                      </div>
+                      <p className="fine">拿到链接的人只能看到 1 个标题和 2 条卖点，看不到完整文案；取消后链接立即失效。</p>
+                    </>
+                  ) : (
+                    <div className="share-row">
+                      <button className="button secondary" type="button" disabled={shareBusy} onClick={() => void handleShare()}>
+                        {shareBusy ? '生成中…' : '生成分享链接'}
+                      </button>
+                      <span className="fine">给别人看预览，别人点进来就能自己试</span>
+                    </div>
+                  )}
                 </div>
 
                 <div className="actions">

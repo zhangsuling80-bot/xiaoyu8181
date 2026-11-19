@@ -10,6 +10,7 @@ import { Result } from './pages/Result';
 import { Orders } from './pages/Orders';
 import { Checkout } from './pages/Checkout';
 import { ServiceTerms } from './pages/ServiceTerms';
+import { Shared } from './pages/Shared';
 
 export default function App() {
   return (
@@ -26,6 +27,7 @@ export default function App() {
               <Route path="orders" element={<Orders />} />
               <Route path="checkout" element={<Checkout />} />
               <Route path="service-terms" element={<ServiceTerms />} />
+              <Route path="s/:token" element={<Shared />} />
               <Route
                 path="*"
                 element={(

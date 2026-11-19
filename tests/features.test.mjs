@@ -18,6 +18,7 @@ let base = '';
 let cookie = '';
 let jobId = '';
 let orderId = '';
+let shareToken = '';
 
 before(async () => {
   await initStore(config.dataFile);
@@ -95,6 +96,12 @@ test('未解锁不能单条重写', async () => {
   assert.equal((await response.json()).error.code, 'PAYMENT_REQUIRED');
 });
 
+test('未解锁不能创建分享链接', async () => {
+  const response = await send(`/api/jobs/${jobId}/share`, {});
+  assert.equal(response.status, 402);
+  assert.equal((await response.json()).error.code, 'PAYMENT_REQUIRED');
+});
+
 test('支付后体检覆盖完整文案', async () => {
   const order = await send('/api/orders', { jobId });
   assert.equal(order.status, 201);
@@ -152,4 +159,58 @@ test('其他账号不能体检或修改他人作品', async () => {
 
 test('未登录不能体检', async () => {
   assert.equal((await send(`/api/jobs/${jobId}/check`, {}, '')).status, 401);
+});
+
+test('解锁后可以创建分享链接，重复创建复用同一个 token', async () => {
+  const first = await send(`/api/jobs/${jobId}/share`, {});
+  assert.equal(first.status, 200);
+  const created = await first.json();
+  assert.match(created.token, /^[A-Za-z0-9_-]{8,}$/);
+  assert.equal(created.path, `/s/${created.token}`);
+
+  const again = await (await send(`/api/jobs/${jobId}/share`, {})).json();
+  assert.equal(again.token, created.token, '同一作品不应产生多条链接');
+
+  shareToken = created.token;
+});
+
+test('分享页公开可访问，且不泄露完整文案与作者信息', async () => {
+  const response = await fetch(`${base}/api/share/${shareToken}`);
+  assert.equal(response.status, 200);
+  const body = await response.json();
+
+  assert.equal(body.product.name.length > 0, true);
+  assert.equal(typeof body.title, 'string');
+  assert.ok(Array.isArray(body.points));
+  assert.ok(body.points.length <= 2, '只应给出两条卖点');
+
+  const raw = JSON.stringify(body);
+  assert.equal('copy' in body, false, '不能下发完整文案');
+  assert.equal(raw.includes('@example.com'), false, '不能下发作者邮箱');
+  assert.equal('userId' in body || 'jobId' in body, false, '不应暴露内部 id');
+  assert.equal(raw.includes('faqs') || raw.includes('detail'), false, '不能含详情与问答');
+});
+
+test('伪造的分享 token 返回 404', async () => {
+  const response = await fetch(`${base}/api/share/not-a-real-token`);
+  assert.equal(response.status, 404);
+});
+
+test('他人不能撤销分享链接', async () => {
+  const other = await send('/api/auth/register', { email: 'share-other@example.com', password: 'passw0rd123' }, '');
+  const otherCookie = sessionOf(other);
+  const response = await send(`/api/jobs/${jobId}/share`, {}, otherCookie, 'DELETE');
+  assert.equal(response.status, 404);
+
+  const stillThere = await fetch(`${base}/api/share/${shareToken}`);
+  assert.equal(stillThere.status, 200, '他人撤销不应生效');
+});
+
+test('作者撤销后链接立即失效', async () => {
+  const response = await send(`/api/jobs/${jobId}/share`, {}, cookie, 'DELETE');
+  assert.equal(response.status, 200);
+  assert.equal((await response.json()).revoked, 1);
+
+  const gone = await fetch(`${base}/api/share/${shareToken}`);
+  assert.equal(gone.status, 404);
 });

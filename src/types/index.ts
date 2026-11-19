@@ -94,3 +94,13 @@ export interface ComplianceResult {
   scope: 'preview' | 'full';
   fieldCount: number;
 }
+
+/** 公开分享页的只读内容，只含预览级信息。 */
+export interface SharedCopy {
+  product: { name: string; platform: string; tone: string };
+  title: string;
+  titleStyle: string;
+  points: string[];
+  createdAt: string;
+  views: number;
+}

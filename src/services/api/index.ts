@@ -1,4 +1,4 @@
-import type { ComplianceResult, CopyPack, Job, JobSummary, Order, ProductInput, ServiceStatus, User } from '../../types';
+import type { ComplianceResult, CopyPack, Job, JobSummary, Order, ProductInput, ServiceStatus, SharedCopy, User } from '../../types';
 
 export class ApiError extends Error {
   code: string;
@@ -61,6 +61,14 @@ export const checkJob = (id: string) =>
 
 export const rewriteItem = (id: string, kind: 'title' | 'point', index: number) =>
   request<{ job: Job; text: string; style: string }>(`/jobs/${id}/rewrite`, json({ kind, index }));
+
+export const createShare = (id: string) =>
+  request<{ token: string; path: string; views: number }>(`/jobs/${id}/share`, { method: 'POST' });
+
+export const revokeShare = (id: string) =>
+  request<{ revoked: number }>(`/jobs/${id}/share`, { method: 'DELETE' });
+
+export const getShared = (token: string) => request<SharedCopy>(`/share/${token}`);
 
 export const saveCopy = (id: string, copy: CopyPack) =>
   request<{ job: Job }>(`/jobs/${id}/copy`, {

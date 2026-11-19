@@ -8,11 +8,12 @@ import { dirname, resolve } from 'node:path';
  * @typedef {any} OrderRow
  * @typedef {{ id: string, orderId: string, at: string }} NotifyRow
  * @typedef {{ userId: string, kind: string, day: string, at: string }} UsageRow
- * @typedef {{ users: UserRow[], sessions: SessionRow[], jobs: JobRow[], orders: OrderRow[], notifications: NotifyRow[], usage: UsageRow[] }} State
+ * @typedef {{ token: string, jobId: string, userId: string, createdAt: string, revokedAt: string | null, views: number }} ShareRow
+ * @typedef {{ users: UserRow[], sessions: SessionRow[], jobs: JobRow[], orders: OrderRow[], notifications: NotifyRow[], usage: UsageRow[], shares: ShareRow[] }} State
  */
 
 /** @returns {State} */
-const empty = () => ({ users: [], sessions: [], jobs: [], orders: [], notifications: [], usage: [] });
+const empty = () => ({ users: [], sessions: [], jobs: [], orders: [], notifications: [], usage: [], shares: [] });
 
 let filePath = resolve(process.cwd(), 'data', 'app-data.json');
 /** @type {State | null} */
