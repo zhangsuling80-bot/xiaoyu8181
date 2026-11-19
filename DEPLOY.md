@@ -73,17 +73,84 @@ PAYMENT_MODE=demo
 
 自检：`curl http://127.0.0.1:3001/api/health` 应返回 `{"ok":true,...}`；`pm2 logs shangjia` 看启动日志。
 
-浏览器打开 `http://<公网IP>:3001` 即可。
+浏览器打开 `http://<公网IP>:3001` 即可。（这是没有 Nginx 时的直连方式；装好 Nginx 后见第三节，改用 `http://<公网IP>`，3001 不再对外。）
 
-## 三、用域名 + HTTPS（80/443）
+## 三、当前实际架构（已落地）
+
+```
+公网 :80  ──▶  Nginx
+                ├─ /assets/*     → 直接读 /opt/shangjia/dist（长缓存）
+                ├─ /api/*        → 反代 127.0.0.1:3001（Node）
+                └─ 其他          → try_files → index.html（SPA 回退）
+
+内部 :3001 ──▶  Node（PM2 进程 shangjia）
+```
+
+- 只对外暴露 **80**，Node 的 3001 没在安全组放行，外部访问不到。
+- 前端由 Nginx 直接托管，比走 Node 快，也能吃到 gzip 与缓存。
+- 配置文件：`/etc/nginx/conf.d/shangjia.conf`（仓库内同步一份：`deploy/nginx.conf`）。
+
+## 四、加一个域名 + HTTPS
 
 1. 域名解析到服务器 IP，**大陆地域先完成 ICP 备案**。
-2. 装 Nginx，把 `deploy/nginx.conf` 复制到 `/etc/nginx/conf.d/shangjia.conf`，改 `server_name` 和 `root`。
-3. 直接 `npm run build` 到 `/opt/shangjia/dist`，Nginx 托管静态、`/api` 反代 `127.0.0.1:3001`。
-4. 证书用 Let's Encrypt：`sudo certbot --nginx -d your.domain`。
-5. 证书就位后，在 `.env` 加 `COOKIE_SECURE=1` 并重启（否则 HTTPS 下会话 Cookie 不会带 Secure）。
+2. 把 `shangjia.conf` 里的 `server_name _;` 改成 `server_name your.domain;`，`nginx -t && systemctl reload nginx`。
+3. 证书：`apt install -y certbot python3-certbot-nginx && certbot --nginx -d your.domain`。
+4. 证书生效后，把 `.env` 的 `COOKIE_SECURE` 改成 `1` 并 `pm2 restart shangjia`。
 
-## 四、上线后必须做的三件事
+## 五、在同一台服务器上放多个项目
+
+一台机器只有一个公网 IP，多项目靠**端口 + 路由**区分，不是靠 IP。
+
+**第 1 步｜给新项目分配端口**（现有占用 3001，接着用 3002、3003…）：
+
+```bash
+mkdir -p /opt/project2
+# 上传代码后，在 /opt/project2/.env 里写：
+# PORT=3002  HOST=127.0.0.1  SERVE_STATIC=1  COOKIE_SECURE=0
+pm2 start server/index.mjs --name project2 --cwd /opt/project2
+```
+
+**第 2 步｜加一段 Nginx 路由**（有域名用子域名，没有就用路径前缀）：
+
+```nginx
+# /etc/nginx/conf.d/project2.conf
+server {
+    listen 80;
+    server_name app2.你的域名.com;      # 没有域名就删掉这行，改用下面的 location 方式
+
+    location / {
+        proxy_pass http://127.0.0.1:3002;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_http_version 1.1;
+    }
+}
+```
+
+没有域名时，改成在 `shangjia.conf` 里加路径前缀：
+
+```nginx
+location /app2/ {
+    proxy_pass http://127.0.0.1:3002/;
+    proxy_set_header Host $host;
+}
+```
+
+> 路径前缀方式要求前端构建时设置 `base: '/app2/'`，否则静态资源会 404。子域名方式没有这个问题。
+
+**第 3 步｜生效**：
+
+```bash
+nginx -t && systemctl reload nginx
+curl -I http://127.0.0.1/app2/     # 或 curl -I http://app2.你的域名.com
+```
+
+模板文件：`deploy/new-project.conf.example`。
+
+**资源边界**：2 核 2G 上跑 4–6 个这种小 Node 应用没问题（每个约 60–80MB），再往上要考虑加内存或拆机器。
+
+## 六、上线后必须做的三件事
 
 1. **改默认配置**：把 `PAYMENT_MODE` 设成 `alipay` 或 `off`。演示模式不该出现在公网，否则任何人点一下就“解锁”了。
 2. **配置 AI 密钥**：不配就只能跑规则模板，页面会显示黄色提示条。
@@ -94,7 +161,7 @@ crontab -e
 0 3 * * * cp /opt/shangjia/data/app-data.json /opt/backup/app-$(date +\%F).json
 ```
 
-## 六、以后怎么更新
+## 七、以后怎么更新
 
 服务器跑的是**构建产物**，本地改完不会自动同步。已建立「推送即部署」的 Git 流程：
 
@@ -120,7 +187,7 @@ bash deploy/redeploy.sh
 
 > 注意 `.gitignore` 里的 `data/` 必须写成 `/data/`（带前导斜杠），否则会连 `src/data/` 一起忽略，导致服务器缺少 `src/data/examples.ts` 而构建失败。这个坑已经踩过并修复。
 
-## 七、这套架构的边界
+## 八、这套架构的边界
 
 - **单机单进程**：数据存在 JSON 文件，不能开多实例（会互相覆盖）。要扩容得换数据库。
 - **不支持水平扩展**：会话也在同一个文件里。
