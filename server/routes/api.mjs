@@ -10,7 +10,7 @@ import { checkCompliance } from '../domain/compliance.mjs';
 import { generateCopy, AiError } from '../services/ai.mjs';
 import {
   normalizeEmail, validateCredentials, createUser, authenticate, issueSession,
-  currentUser, currentSessionToken, revokeSession, takeQuota,
+  currentUser, currentSessionToken, revokeSession, quotaExceeded, consumeQuota, usedToday,
   loginAllowed, recordLoginFailure, clearLoginFailures,
 } from '../services/auth.mjs';
 import { createJob, findJob, listJobs, saveFullCopy, recordGenerationError, updateCopy } from '../services/jobs.mjs';
@@ -130,6 +130,14 @@ export async function routeApi(req, res) {
       services: describeServices(),
       product: { priceCents: PRODUCT_PRICE_CENTS, currency: CURRENCY },
       demoPayment: isDemo(),
+      // 只暴露次数，不暴露余额或任何密钥信息。
+      usage: config.ai.provider === 'openai'
+        ? {
+          previewToday: usedToday('preview'),
+          globalLimit: config.ai.maxDailyGlobal,
+          perUserLimit: config.ai.maxPreviewPerDay,
+        }
+        : null,
     });
   }
 
@@ -223,10 +231,17 @@ export async function routeApi(req, res) {
       const body = await readJsonBody(req, JOB_BODY_LIMIT);
       const invalid = validateProduct(body);
       if (invalid) return sendError(res, 400, 'INVALID_PRODUCT', invalid);
-      if (!takeQuota(user.id, 'preview', config.ai.maxPreviewPerDay)) {
+      // 大模型按次计费，全站上限只在真实调用时生效；模板模式不花钱，不受全站上限约束。
+      const globalLimit = config.ai.provider === 'openai' ? config.ai.maxDailyGlobal : Number.MAX_SAFE_INTEGER;
+      const exceeded = quotaExceeded(user.id, 'preview', config.ai.maxPreviewPerDay, globalLimit);
+      if (exceeded === 'global') {
+        return sendError(res, 429, 'SITE_QUOTA_EXCEEDED', '本站今日生成额度已用完，请明天再来。');
+      }
+      if (exceeded === 'user') {
         return sendError(res, 429, 'QUOTA_EXCEEDED', '今日免费预览次数已用完，请明天再试。');
       }
       const result = await generateCopy(body);
+      await consumeQuota(user.id, 'preview');
       const job = await createJob(user.id, body, result.copy, result.provider);
       return sendJson(res, 201, { job: publicJob(job, false) });
     } catch (error) {

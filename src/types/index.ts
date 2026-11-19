@@ -22,6 +22,7 @@ export interface ServiceStatus {
   };
   product: { priceCents: number; currency: 'CNY' };
   demoPayment: boolean;
+  usage: { previewToday: number; globalLimit: number; perUserLimit: number } | null;
 }
 
 export interface CopyPack {

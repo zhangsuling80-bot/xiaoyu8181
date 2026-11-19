@@ -71,6 +71,8 @@ export const config = {
     model: (process.env.AI_MODEL ?? '').trim() || 'gpt-4o-mini',
     timeoutMs: Number(process.env.AI_TIMEOUT_MS ?? 60_000),
     maxPreviewPerDay: Number(process.env.AI_PREVIEW_DAILY_LIMIT ?? 8),
+    // 全站每日总上限：防止注册多个小号绕过单用户配额，把余额刷空。
+    maxDailyGlobal: Number(process.env.AI_DAILY_GLOBAL_LIMIT ?? 200),
   },
   payment: {
     mode: paymentMode,

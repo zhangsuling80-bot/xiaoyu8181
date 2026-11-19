@@ -45,6 +45,12 @@ export function Checkout() {
               <div className="status-item"><span>存储</span><strong>{status.services.storage.label}</strong></div>
             </div>
 
+            {status.usage && (
+              <p className="fine">
+                今日已生成 {status.usage.previewToday} / {status.usage.globalLimit} 次 · 每个账号每天 {status.usage.perUserLimit} 次
+              </p>
+            )}
+
             {status.demoPayment && (
               <div className="notice warn">
                 支付处于<b>演示模式</b>，解锁时不会产生真实扣款。要开启真实收款，需在 <code>.env</code> 配置支付宝应用 ID、应用私钥与支付宝公钥，并将 <code>PAYMENT_MODE</code> 设为 <code>alipay</code>。

@@ -147,17 +147,39 @@ export async function revokeSession(token) {
 }
 
 /**
- * 每日生成次数配额，用于控制大模型成本。
+ * 额度检查（只读，不消耗）：先判断是否超限，生成成功后再记账。
+ * 这样生成失败不会白白占用用户的次数。
  * @param {string} userId
  * @param {string} kind
- * @param {number} limit
+ * @param {number} perUserLimit
+ * @param {number} globalLimit 全站每日上限，用于防止注册小号刷额度
+ * @returns {'user' | 'global' | null}
  */
-export function takeQuota(userId, kind, limit) {
+export function quotaExceeded(userId, kind, perUserLimit, globalLimit) {
   const today = new Date().toISOString().slice(0, 10);
-  const used = snapshot().usage.filter((item) => item.userId === userId && item.kind === kind && item.day === today).length;
-  if (used >= limit) return false;
-  void mutate((draft) => {
+  const todayUsage = snapshot().usage.filter((item) => item.kind === kind && item.day === today);
+  if (todayUsage.length >= globalLimit) return 'global';
+  if (todayUsage.filter((item) => item.userId === userId).length >= perUserLimit) return 'user';
+  return null;
+}
+
+/**
+ * 生成成功后记录一次用量。
+ * @param {string} userId
+ * @param {string} kind
+ */
+export async function consumeQuota(userId, kind) {
+  const today = new Date().toISOString().slice(0, 10);
+  await mutate((draft) => {
     draft.usage.push({ userId, kind, day: today, at: new Date().toISOString() });
   });
-  return true;
+}
+
+/**
+ * 当日全站已用量，用于状态展示与运维观察。
+ * @param {string} kind
+ */
+export function usedToday(kind) {
+  const today = new Date().toISOString().slice(0, 10);
+  return snapshot().usage.filter((item) => item.kind === kind && item.day === today).length;
 }
