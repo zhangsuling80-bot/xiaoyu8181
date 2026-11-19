@@ -27,6 +27,8 @@ export interface ServiceStatus {
 
 export interface CopyPack {
   titles: string[];
+  /** 与 titles 一一对应的结构标签：场景式/痛点式/参数式/情绪式/对比式 */
+  titleStyles?: string[];
   sellingPoints: string[];
   detail: {
     intro: string;
@@ -39,6 +41,7 @@ export interface CopyPack {
 
 export interface JobPreview {
   title: string;
+  titleStyle?: string;
   points: string[];
   scope: { titles: number; sellingPoints: number; sections: number; social: number; faqs: number };
 }

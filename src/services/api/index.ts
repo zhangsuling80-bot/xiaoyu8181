@@ -59,6 +59,9 @@ export const retryGeneration = (id: string) =>
 export const checkJob = (id: string) =>
   request<ComplianceResult>(`/jobs/${id}/check`, { method: 'POST' });
 
+export const rewriteItem = (id: string, kind: 'title' | 'point', index: number) =>
+  request<{ job: Job; text: string; style: string }>(`/jobs/${id}/rewrite`, json({ kind, index }));
+
 export const saveCopy = (id: string, copy: CopyPack) =>
   request<{ job: Job }>(`/jobs/${id}/copy`, {
     method: 'PATCH',

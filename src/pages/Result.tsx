@@ -4,7 +4,7 @@ import { useAuth } from '../auth/AuthProvider';
 import { useToast } from '../components/Toast';
 import { CompliancePanel } from '../components/CompliancePanel';
 import { CopyEditor } from '../components/CopyEditor';
-import { createOrder, demoPay, getJob, getStatus, retryGeneration, saveCopy, ApiError } from '../services/api';
+import { createOrder, demoPay, getJob, getStatus, retryGeneration, rewriteItem, saveCopy, ApiError } from '../services/api';
 import type { CopyPack, Job, Order, ServiceStatus } from '../types';
 
 function money(cents: number, currency: string) {
@@ -47,7 +47,7 @@ function toPlainText(job: Job, copy: CopyPack) {
     `平台：${job.input.platform}　风格：${job.input.tone}`,
     '',
     '## 标题候选',
-    ...copy.titles.map((title, index) => `${index + 1}. ${title}`),
+    ...copy.titles.map((title, index) => `${index + 1}. ${copy.titleStyles?.[index] ? `[${copy.titleStyles[index]}] ` : ''}${title}`),
     '',
     '## 核心卖点',
     ...copy.sellingPoints.map((point, index) => `${index + 1}. ${point}`),
@@ -75,7 +75,7 @@ function toMarkdown(job: Job, copy: CopyPack) {
     `- 生成方式：${job.provider === 'openai' ? '大模型' : '规则模板'}`,
     '',
     '## 标题候选',
-    ...copy.titles.map((title, index) => `${index + 1}. ${title}`),
+    ...copy.titles.map((title, index) => `${index + 1}. ${copy.titleStyles?.[index] ? `**${copy.titleStyles[index]}**：` : ''}${title}`),
     '',
     '## 核心卖点',
     ...copy.sellingPoints.map((point, index) => `- ${point}`),
@@ -103,6 +103,7 @@ export function Result() {
   const { show } = useToast();
   const [editing, setEditing] = useState(false);
   const [copyVersion, setCopyVersion] = useState(0);
+  const [rewriting, setRewriting] = useState('');
   const [job, setJob] = useState<Job | null>(null);
   const [order, setOrder] = useState<Order | null>(null);
   const [status, setStatus] = useState<ServiceStatus | null>(null);
@@ -201,6 +202,23 @@ export function Result() {
     show(kind === 'md' ? '已下载 Markdown' : '已下载 TXT');
   }
 
+  const canRewrite = Boolean(unlocked && job?.provider === 'openai');
+
+  async function handleRewrite(kind: 'title' | 'point', index: number) {
+    if (!job) return;
+    setRewriting(`${kind}-${index}`);
+    try {
+      const result = await rewriteItem(job.id, kind, index);
+      setJob(result.job);
+      setCopyVersion((value) => value + 1);
+      show(kind === 'title' ? '已换一条标题' : '已换一条卖点');
+    } catch (caught) {
+      show(caught instanceof ApiError ? caught.message : '重写失败，请稍后重试。', 'error');
+    } finally {
+      setRewriting('');
+    }
+  }
+
   if (error === 'UNAUTHENTICATED') {
     return (
       <section className="panel empty-state">
@@ -292,9 +310,26 @@ export function Result() {
 
             <div className="copy-block">
               <div className="copy-head"><h3>标题</h3><CopyButton text={unlocked ? job.copy?.titles.join('\n') ?? '' : job.preview.title} /></div>
-              <ol>{(unlocked ? job.copy?.titles ?? [] : [job.preview.title]).map((title, index) => (
-                <li key={title} className="fade-item" style={{ animationDelay: `${index * 70}ms` }}>{title}</li>
-              ))}</ol>
+              <ol>{(unlocked ? job.copy?.titles ?? [] : [job.preview.title]).map((title, index) => {
+                const style = unlocked ? job.copy?.titleStyles?.[index] ?? '' : job.preview.titleStyle ?? '';
+                const busy = rewriting === `title-${index}`;
+                return (
+                  <li key={`${index}-${title}`} className="fade-item" style={{ animationDelay: `${index * 70}ms` }}>
+                    <span className="line-text">{title}</span>
+                    {style && <span className="chip style-chip">{style}</span>}
+                    {canRewrite && (
+                      <button
+                        className="text-button rewrite-btn"
+                        type="button"
+                        disabled={Boolean(rewriting)}
+                        onClick={() => void handleRewrite('title', index)}
+                      >
+                        {busy ? '换…' : '换一条'}
+                      </button>
+                    )}
+                  </li>
+                );
+              })}</ol>
             </div>
 
             <div className="copy-block">
@@ -302,9 +337,24 @@ export function Result() {
                 <h3>核心卖点</h3>
                 <CopyButton text={unlocked ? job.copy?.sellingPoints.join('\n') ?? '' : job.preview.points.join('\n')} />
               </div>
-              <ul>{(unlocked ? job.copy?.sellingPoints ?? [] : job.preview.points).map((point, index) => (
-                <li key={point} className="fade-item" style={{ animationDelay: `${index * 70}ms` }}>{point}</li>
-              ))}</ul>
+              <ul>{(unlocked ? job.copy?.sellingPoints ?? [] : job.preview.points).map((point, index) => {
+                const busy = rewriting === `point-${index}`;
+                return (
+                  <li key={`${index}-${point}`} className="fade-item" style={{ animationDelay: `${index * 70}ms` }}>
+                    <span className="line-text">{point}</span>
+                    {canRewrite && (
+                      <button
+                        className="text-button rewrite-btn"
+                        type="button"
+                        disabled={Boolean(rewriting)}
+                        onClick={() => void handleRewrite('point', index)}
+                      >
+                        {busy ? '换…' : '换一条'}
+                      </button>
+                    )}
+                  </li>
+                );
+              })}</ul>
             </div>
 
             {unlocked && job.copy && (

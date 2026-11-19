@@ -1,5 +1,24 @@
 const MAX_TEXT = 1200;
 
+/** 标题结构，按这个顺序对应 5 条标题。 */
+export const TITLE_STYLES = ['场景式', '痛点式', '参数式', '情绪式', '对比式'];
+
+/**
+ * 结构标签归一化：长度与标题对齐，不认识的值置空。
+ * @param {unknown} raw
+ * @param {number} count
+ */
+function cleanStyles(raw, count) {
+  const list = Array.isArray(raw) ? raw : [];
+  /** @type {string[]} */
+  const output = [];
+  for (let index = 0; index < count; index += 1) {
+    const value = clean(list[index], 8);
+    output.push(TITLE_STYLES.includes(value) ? value : '');
+  }
+  return output;
+}
+
 /** @param {unknown} value @param {number} max */
 function clean(value, max = MAX_TEXT) {
   if (typeof value !== 'string') return '';
@@ -47,8 +66,10 @@ export function normalizeCopy(raw) {
     .map((item) => ({ question: clean(item?.question, 120), answer: clean(item?.answer) }))
     .filter((item) => item.question && item.answer);
 
+  const titles = cleanList(data.titles, 5);
   const copy = {
-    titles: cleanList(data.titles, 5),
+    titles,
+    titleStyles: cleanStyles(data.titleStyles, titles.length),
     sellingPoints: cleanList(data.sellingPoints, 5),
     detail: {
       intro: clean(detail.intro),
@@ -70,11 +91,12 @@ export function normalizeCopy(raw) {
 
 /**
  * 免费预览：只给一个标题和两条卖点，不足以直接上架。
- * @param {{ titles: string[], sellingPoints: string[], detail: { sections: unknown[] }, social: unknown[], faqs: unknown[] }} copy
+ * @param {{ titles: string[], titleStyles?: string[], sellingPoints: string[], detail: { sections: unknown[] }, social: unknown[], faqs: unknown[] }} copy
  */
 export function buildPreview(copy) {
   return {
     title: copy.titles[0],
+    titleStyle: copy.titleStyles?.[0] ?? '',
     points: copy.sellingPoints.slice(0, 2),
     scope: {
       titles: copy.titles.length,

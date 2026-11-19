@@ -7,7 +7,7 @@ import { PRODUCT_PRICE_CENTS, CURRENCY } from '../domain/order.mjs';
 import { validateProduct } from '../domain/product.mjs';
 import { normalizeCopy } from '../domain/copy.mjs';
 import { checkCompliance } from '../domain/compliance.mjs';
-import { generateCopy, AiError } from '../services/ai.mjs';
+import { generateCopy, AiError, rewriteItem } from '../services/ai.mjs';
 import {
   normalizeEmail, validateCredentials, createUser, authenticate, issueSession,
   currentUser, currentSessionToken, revokeSession, quotaExceeded, consumeQuota, usedToday,
@@ -280,6 +280,54 @@ export async function routeApi(req, res) {
     const paidOrder = findPaidOrderForJob(user.id, job.id);
     const full = Boolean(paidOrder && job.copy);
     return sendJson(res, 200, checkCompliance(job.copy, job.input, full));
+  }
+
+  // 单条重写：只替换一条标题或卖点，需已支付。
+  if (method === 'POST' && parts[1] === 'jobs' && parts[2] && parts[3] === 'rewrite' && parts.length === 4) {
+    const job = findJob(user.id, parts[2]);
+    if (!job) return sendError(res, 404, 'JOB_NOT_FOUND', '作品不存在或无权访问。');
+    if (!findPaidOrderForJob(user.id, job.id)) {
+      return sendError(res, 402, 'PAYMENT_REQUIRED', '该作品尚未完成支付，无法使用单条重写。');
+    }
+    if (!job.copy) return sendError(res, 409, 'COPY_NOT_READY', '文案还没生成好，请稍后再试。');
+
+    try {
+      const body = await readJsonBody(req, JOB_BODY_LIMIT);
+      const kind = body.kind === 'title' || body.kind === 'point' ? body.kind : null;
+      const index = Number(body.index);
+      if (!kind || !Number.isInteger(index) || index < 0) {
+        return sendError(res, 400, 'INVALID_TARGET', '请指定要重写的条目类型和序号。');
+      }
+      const exceeded = quotaExceeded(user.id, 'rewrite', config.ai.maxRewritePerDay, config.ai.maxDailyGlobal);
+      if (exceeded) {
+        return sendError(res, 429, exceeded === 'global' ? 'SITE_QUOTA_EXCEEDED' : 'REWRITE_QUOTA_EXCEEDED',
+          exceeded === 'global' ? '本站今日生成额度已用完，请明天再来。' : '今日重写次数已用完，请明天再试。');
+      }
+
+      const { text, style } = await rewriteItem({ input: job.input, copy: job.copy, kind, index });
+      /** @type {{ titles: string[], titleStyles: string[], sellingPoints: string[] }} */
+      const next = JSON.parse(JSON.stringify(job.copy));
+      if (!Array.isArray(next.titleStyles)) next.titleStyles = [];
+      if (kind === 'title') {
+        if (next.titles.some((item, position) => position !== index && item === text)) {
+          return sendError(res, 409, 'DUPLICATE_TITLE', '新标题和已有标题重复了，请再换一次。');
+        }
+        next.titles[index] = text;
+        if (style) next.titleStyles[index] = style;
+      } else {
+        if (next.sellingPoints.some((item, position) => position !== index && item === text)) {
+          return sendError(res, 409, 'DUPLICATE_POINT', '新卖点和已有卖点重复了，请再换一次。');
+        }
+        next.sellingPoints[index] = text;
+      }
+
+      await consumeQuota(user.id, 'rewrite');
+      await updateCopy(job.id, next);
+      const updated = findJob(user.id, job.id);
+      return sendJson(res, 200, { job: publicJob(updated, true), text, style });
+    } catch (error) {
+      return handleThrown(res, error, '重写失败，请稍后重试。');
+    }
   }
 
   // 保存编辑后的文案：必须已支付，且结构完整。

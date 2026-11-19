@@ -238,6 +238,12 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:#7fbccb;box-sh
 .gen-steps li.done .gen-dot{background:#5cc9c0}
 .gen-skeleton{margin-top:6px;padding-top:16px;border-top:1px dashed var(--border)}
 .fade-item{animation:fade-up .4s cubic-bezier(.22,.68,.36,1) both}
+.copy-block ol li,.copy-block ul li{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.line-text{flex:1 1 auto;min-width:60%}
+.style-chip{flex:0 0 auto;font-size:11px;padding:2px 8px;background:#eaf6f8;color:#1d6b7f}
+.rewrite-btn{flex:0 0 auto;font-size:12px;opacity:.75}
+.rewrite-btn:hover{opacity:1}
+.rewrite-btn:disabled{opacity:.4;cursor:default}
 
 @keyframes pulse{0%{box-shadow:0 0 0 0 #087f9b59}70%{box-shadow:0 0 0 9px #087f9b00}100%{box-shadow:0 0 0 0 #087f9b00}}
 

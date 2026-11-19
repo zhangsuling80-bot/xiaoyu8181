@@ -89,6 +89,12 @@ test('未解锁不能保存文案修改', async () => {
   assert.equal((await response.json()).error.code, 'PAYMENT_REQUIRED');
 });
 
+test('未解锁不能单条重写', async () => {
+  const response = await send(`/api/jobs/${jobId}/rewrite`, { kind: 'title', index: 0 });
+  assert.equal(response.status, 402);
+  assert.equal((await response.json()).error.code, 'PAYMENT_REQUIRED');
+});
+
 test('支付后体检覆盖完整文案', async () => {
   const order = await send('/api/orders', { jobId });
   assert.equal(order.status, 201);
@@ -106,6 +112,19 @@ test('结构不完整的修改被拒绝', async () => {
   const response = await send(`/api/jobs/${jobId}/copy`, { copy: { titles: ['只有一条'] } }, cookie, 'PATCH');
   assert.equal(response.status, 400);
   assert.equal((await response.json()).error.code, 'INVALID_COPY');
+});
+
+test('规则模板模式下单条重写明确返回不可用', async () => {
+  const response = await send(`/api/jobs/${jobId}/rewrite`, { kind: 'title', index: 0 });
+  assert.equal(response.status, 503);
+  assert.equal((await response.json()).error.code, 'AI_NOT_CONFIGURED');
+});
+
+test('重写参数非法时返回 400', async () => {
+  const wrongKind = await send(`/api/jobs/${jobId}/rewrite`, { kind: 'intro', index: 0 });
+  assert.equal(wrongKind.status, 400);
+  const wrongIndex = await send(`/api/jobs/${jobId}/rewrite`, { kind: 'title', index: -1 });
+  assert.equal(wrongIndex.status, 400);
 });
 
 test('合法修改被保存并可读回', async () => {
