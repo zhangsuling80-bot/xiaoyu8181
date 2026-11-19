@@ -39,9 +39,9 @@ echo "== 3/5 准备数据目录与 .env =="
 mkdir -p data
 if [ ! -f .env ]; then
   cat > .env <<'EOF'
-NODE_ENV=production
 HOST=0.0.0.0
 PORT=3001
+SERVE_STATIC=1
 PAYMENT_MODE=demo
 # 纯 HTTP 访问（IP:端口）必须为 0，否则浏览器不回传登录 Cookie。
 # 配好 HTTPS 域名后改成 1。

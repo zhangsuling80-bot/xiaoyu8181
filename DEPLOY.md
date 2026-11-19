@@ -60,13 +60,15 @@ node server/index.mjs
 `.env` 关键五项：
 
 ```env
-NODE_ENV=production
 HOST=0.0.0.0
 PORT=3001
+SERVE_STATIC=1
 COOKIE_SECURE=0
 PAYMENT_MODE=demo
 ```
 
+> 不要在这里写 `NODE_ENV=production`——Vite 不认，构建时会告警。用 `SERVE_STATIC=1` 表达"生产托管"。
+>
 > `COOKIE_SECURE=0` 不能省。用 `http://IP:3001` 访问时若它是 1，浏览器不会回传登录 Cookie，表现是「页面能打开，但登录后立刻又变回未登录」。配好 HTTPS 后再改成 1。
 
 自检：`curl http://127.0.0.1:3001/api/health` 应返回 `{"ok":true,...}`；`pm2 logs shangjia` 看启动日志。
