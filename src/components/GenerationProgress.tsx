@@ -16,11 +16,13 @@ export function GenerationProgress({ steps = DEFAULT_STEPS }: { steps?: string[]
   useEffect(() => {
     const timer = window.setInterval(() => {
       setIndex((current) => (current < steps.length - 1 ? current + 1 : current));
-    }, 640);
+    }, 2200);
     return () => window.clearInterval(timer);
   }, [steps.length]);
 
-  const progress = Math.round(((index + 1) / steps.length) * 100);
+  // 大模型通常需要 5–20 秒；进度条最多到 92%，避免提前"跑满"后一直停着不动。
+  const progress = Math.min(92, Math.round(((index + 1) / steps.length) * 100));
+  const waiting = index >= steps.length - 1;
 
   return (
     <div className="gen-panel" role="status" aria-live="polite">
@@ -48,7 +50,9 @@ export function GenerationProgress({ steps = DEFAULT_STEPS }: { steps?: string[]
         <div className="skeleton sk-line short" />
         <div className="skeleton sk-block" />
       </div>
-      <p className="fine">生成通常需要几秒，完成后会自动跳到结果页。</p>
+      <p className="fine">
+        {waiting ? '大模型还在生成，通常需要十几秒，请不要关闭页面。' : '生成通常需要几秒，完成后会自动跳到结果页。'}
+      </p>
     </div>
   );
 }
