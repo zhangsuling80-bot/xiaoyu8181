@@ -113,6 +113,9 @@ NODE_ENV=production HOST=0.0.0.0 PORT=3001 node server/index.mjs
 | POST | `/api/jobs/:id/retry` | 已支付但生成失败时重试 |
 | POST | `/api/jobs/:id/check` | 上架体检；未解锁只检查用户输入 |
 | POST | `/api/jobs/:id/rewrite` | 单条重写标题或卖点（需已支付、需大模型模式） |
+| POST | `/api/jobs/:id/share` | 创建分享链接（需已支付） |
+| DELETE | `/api/jobs/:id/share` | 撤销分享链接 |
+| GET | `/api/share/:token` | **公开**：分享页只读内容（无需登录） |
 | PATCH | `/api/jobs/:id/copy` | 保存编辑后的文案（需已支付） |
 | POST | `/api/orders` | 用 `jobId` 下单，金额由服务端固定为 300 分 |
 | GET | `/api/orders` | 自己的订单 |
@@ -144,6 +147,8 @@ NODE_ENV=production HOST=0.0.0.0 PORT=3001 node server/index.mjs
 **标题按五种结构生成。** 提示词要求 5 个标题依次为场景式、痛点式、参数式、情绪式、对比式，并输出 `titleStyles` 与之对应；同时限制「最多 1 条以商品名开头」，避免五条读起来像同一个。结构标签会随文案一起展示、导出。
 
 **单条重写只换一条。** `POST /api/jobs/:id/rewrite` 把待改条目、已有条目和结构要求一起交给模型，返回后原地替换；若与现有条目重复则拒绝并要求重试。重写独立计配额（默认 20 次/日），模板模式下明确返回 503，不伪造效果。
+
+**分享页只给预览级内容。** `POST /api/jobs/:id/share` 需要已支付，token 为 9 字节随机串（base64url，72 bit），同一作品复用同一条链接；`GET /api/share/:token` 无需登录，只返回商品名、平台、风格、1 个标题、2 条卖点和浏览量——**不含完整文案、详情、问答、作者邮箱或内部 id**。撤销后立即 404。
 
 ## 6. 验证结果（2026-11-13）
 

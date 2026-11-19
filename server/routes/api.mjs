@@ -242,7 +242,8 @@ export async function routeApi(req, res) {
       titleStyle: preview.titleStyle ?? '',
       points: preview.points,
       createdAt: job.createdAt,
-      views: share.views,
+      // 本次访问已计入，返回给页面的应当包含本次。
+      views: share.views + 1,
     });
   }
 
