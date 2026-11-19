@@ -112,6 +112,7 @@ NODE_ENV=production HOST=0.0.0.0 PORT=3001 node server/index.mjs
 | GET | `/api/jobs/:id` | 作品详情；未支付时 `copy` 恒为 null |
 | POST | `/api/jobs/:id/retry` | 已支付但生成失败时重试 |
 | POST | `/api/jobs/:id/check` | 上架体检；未解锁只检查用户输入 |
+| POST | `/api/jobs/:id/rewrite` | 单条重写标题或卖点（需已支付、需大模型模式） |
 | PATCH | `/api/jobs/:id/copy` | 保存编辑后的文案（需已支付） |
 | POST | `/api/orders` | 用 `jobId` 下单，金额由服务端固定为 300 分 |
 | GET | `/api/orders` | 自己的订单 |
@@ -139,6 +140,10 @@ NODE_ENV=production HOST=0.0.0.0 PORT=3001 node server/index.mjs
 **上架体检是规则匹配，不是法律意见。** `server/domain/compliance.mjs` 用固定正则匹配绝对化用语、无依据百分比、医疗功效、虚假促销、夸大与资质表述，并检查规格/售后/发货是否缺失。命中项只输出"建议核实"和可操作建议，不给结论性判定。未解锁时只检查用户输入，解锁后才检查完整文案。
 
 **编辑保留原始版本。** `PATCH /api/jobs/:id/copy` 只在已支付时可用，首次编辑会把原稿存为 `originalCopy`；编辑不允许增删条目，只改内容，避免破坏交付结构。
+
+**标题按五种结构生成。** 提示词要求 5 个标题依次为场景式、痛点式、参数式、情绪式、对比式，并输出 `titleStyles` 与之对应；同时限制「最多 1 条以商品名开头」，避免五条读起来像同一个。结构标签会随文案一起展示、导出。
+
+**单条重写只换一条。** `POST /api/jobs/:id/rewrite` 把待改条目、已有条目和结构要求一起交给模型，返回后原地替换；若与现有条目重复则拒绝并要求重试。重写独立计配额（默认 20 次/日），模板模式下明确返回 503，不伪造效果。
 
 ## 6. 验证结果（2026-11-13）
 
