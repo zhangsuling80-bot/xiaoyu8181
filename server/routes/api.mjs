@@ -4,7 +4,7 @@ import {
 } from '../lib/http.mjs';
 import { snapshot } from '../lib/store.mjs';
 import { PRODUCT_PRICE_CENTS, CURRENCY } from '../domain/order.mjs';
-import { validateProduct } from '../domain/product.mjs';
+import { validateProduct, validateImage } from '../domain/product.mjs';
 import { normalizeCopy, buildPreview } from '../domain/copy.mjs';
 import { checkCompliance } from '../domain/compliance.mjs';
 import { generateCopy, AiError, rewriteItem } from '../services/ai.mjs';
@@ -27,6 +27,8 @@ import {
 const AUTH_BODY_LIMIT = 4096;
 const JOB_BODY_LIMIT = 8192;
 const COPY_BODY_LIMIT = 32768;
+// 带商品图时请求体是 data URL，单独放宽；图片本身另有体积校验。
+const JOB_BODY_LIMIT_IMAGE = 2_500_000;
 
 /**
  * @param {any} job
@@ -256,8 +258,20 @@ export async function routeApi(req, res) {
 
   if (method === 'POST' && path === '/api/jobs') {
     try {
-      const body = await readJsonBody(req, JOB_BODY_LIMIT);
-      const invalid = validateProduct(body);
+      const raw = await readJsonBody(req, JOB_BODY_LIMIT_IMAGE);
+      const objectBody = raw && typeof raw === 'object' && !Array.isArray(raw)
+        ? /** @type {Record<string, any>} */ (raw)
+        : null;
+      // 商品图只用于本次生成：先取出，再从入库对象里剔除，避免图片落盘。
+      const image = typeof objectBody?.image === 'string' ? objectBody.image.trim() : '';
+      if (image) {
+        const imageError = validateImage(image);
+        if (imageError) return sendError(res, 400, 'INVALID_IMAGE', imageError);
+      }
+      const body = objectBody ? { ...objectBody } : raw;
+      if (objectBody) delete body.image;
+
+      const invalid = validateProduct(body, { hasImage: Boolean(image) });
       if (invalid) return sendError(res, 400, 'INVALID_PRODUCT', invalid);
       // 大模型按次计费，全站上限只在真实调用时生效；模板模式不花钱，不受全站上限约束。
       const globalLimit = config.ai.provider === 'openai' ? config.ai.maxDailyGlobal : Number.MAX_SAFE_INTEGER;
@@ -268,7 +282,7 @@ export async function routeApi(req, res) {
       if (exceeded === 'user') {
         return sendError(res, 429, 'QUOTA_EXCEEDED', '今日免费预览次数已用完，请明天再试。');
       }
-      const result = await generateCopy(body);
+      const result = await generateCopy(body, image || undefined);
       await consumeQuota(user.id, 'preview');
       const job = await createJob(user.id, body, result.copy, result.provider);
       return sendJson(res, 201, { job: publicJob(job, false) });

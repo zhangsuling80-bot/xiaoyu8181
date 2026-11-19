@@ -307,3 +307,13 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:#7fbccb;box-sh
 .share-points li::before{content:"";position:absolute;left:0;top:11px;width:5px;height:5px;border-radius:50%;background:#7fbccb}
 .share-meta{text-align:center;margin-top:22px}
 
+/* ---------- 商品图上传 ---------- */
+.image-field{margin:6px 0 18px}
+.image-drop{display:flex;align-items:center;justify-content:center;min-height:96px;border:1.5px dashed #c3d7e0;border-radius:10px;background:#fbfdfe;color:#5b7c8b;font-size:13px;cursor:pointer;transition:border-color .2s ease,background .2s ease}
+.image-drop:hover{border-color:#8fc0ce;background:#f5fbfc}
+.image-drop input{display:none}
+.image-preview{display:flex;gap:14px;align-items:flex-start;padding:12px;border:1px solid var(--border);border-radius:10px;background:#fbfdfe}
+.image-preview img{width:96px;height:96px;object-fit:cover;border-radius:8px;border:1px solid var(--border);background:#fff}
+.image-meta{display:grid;gap:8px;align-content:center}
+.image-meta .fine{margin:0}
+

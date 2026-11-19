@@ -38,6 +38,21 @@ export function redirect(res, location, extraHeaders = {}) {
 }
 
 /**
+ * 请求体超限时，客户端通常还在发送。直接断开会让对方收到 ECONNRESET 而不是 413，
+ * 所以先把剩余数据放掉（设一个上限防止被超大头请求拖住）。
+ * @param {import('node:http').IncomingMessage} req
+ */
+function drainRemaining(req) {
+  let drained = 0;
+  req.on('data', (chunk) => {
+    drained += /** @type {Buffer} */ (chunk).length;
+    if (drained > 16 * 1024 * 1024) req.destroy();
+  });
+  req.on('error', () => undefined);
+  req.resume();
+}
+
+/**
  * 读取并限制请求体大小；超过上限抛出带 code 的错误。
  * @param {import('node:http').IncomingMessage} req
  * @param {number} limit
@@ -45,6 +60,7 @@ export function redirect(res, location, extraHeaders = {}) {
 export async function readBody(req, limit) {
   const declared = Number(req.headers['content-length'] ?? 0);
   if (declared > limit) {
+    drainRemaining(req);
     const error = new Error('请求体过大');
     /** @type {any} */ (error).code = 'BODY_TOO_LARGE';
     throw error;
@@ -56,6 +72,7 @@ export async function readBody(req, limit) {
     const buffer = /** @type {Buffer} */ (chunk);
     size += buffer.length;
     if (size > limit) {
+      drainRemaining(req);
       const error = new Error('请求体过大');
       /** @type {any} */ (error).code = 'BODY_TOO_LARGE';
       throw error;

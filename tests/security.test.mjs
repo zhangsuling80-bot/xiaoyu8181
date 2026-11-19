@@ -80,7 +80,8 @@ test('登录后可执行生成；错误媒体类型与超大请求被拒绝', as
   const wrongType = await call('/api/jobs', 'POST', 'hello', { Cookie: cookie });
   assert.equal(wrongType.status, 415);
 
-  const hugeBody = JSON.stringify({ name: '商品', audience: '人群', sellingPoints: '卖点'.repeat(4000), platform: '淘宝 / 天猫', tone: '专业可信' });
+  // 上限因传图生成放宽到 2.5MB，这里构造约 3MB 的请求体验证仍会被拒绝。
+  const hugeBody = JSON.stringify({ name: '商品', audience: '人群', sellingPoints: '卖点'.repeat(500_000), platform: '淘宝 / 天猫', tone: '专业可信' });
   const huge = await call('/api/jobs', 'POST', hugeBody, {
     'Content-Type': 'application/json',
     'Content-Length': String(Buffer.byteLength(hugeBody)),

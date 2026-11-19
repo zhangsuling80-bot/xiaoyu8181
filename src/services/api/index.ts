@@ -47,7 +47,8 @@ export const register = (email: string, password: string, name: string) =>
 
 export const logout = () => request<{ ok: true }>('/auth/logout', { method: 'POST' });
 
-export const createJob = (input: ProductInput) => request<{ job: Job }>('/jobs', json(input));
+export const createJob = (input: ProductInput, image?: string) =>
+  request<{ job: Job }>('/jobs', json(image ? { ...input, image } : input));
 
 export const listJobs = () => request<{ jobs: JobSummary[] }>('/jobs');
 

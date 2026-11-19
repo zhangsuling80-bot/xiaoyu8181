@@ -4,6 +4,7 @@ import { useAuth } from '../auth/AuthProvider';
 import { GenerationProgress } from '../components/GenerationProgress';
 import { createJob, ApiError } from '../services/api';
 import { examples, findExample } from '../data/examples';
+import { toCompressedDataUrl, dataUrlBytes } from '../utils/image';
 import type { ProductInput } from '../types';
 
 const empty: ProductInput = { name: '', audience: '', sellingPoints: '', platform: '淘宝 / 天猫', tone: '专业可信' };
@@ -15,6 +16,24 @@ export function Workbench() {
   const [form, setForm] = useState<ProductInput>(empty);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState('');
+  const [image, setImage] = useState<{ url: string; bytes: number } | null>(null);
+  const [imageBusy, setImageBusy] = useState(false);
+
+  const hasImage = Boolean(image);
+
+  async function pickImage(file?: File | null) {
+    if (!file) return;
+    setImageBusy(true);
+    setMessage('');
+    try {
+      const url = await toCompressedDataUrl(file);
+      setImage({ url, bytes: dataUrlBytes(url) });
+    } catch (error) {
+      setMessage(error instanceof Error ? error.message : '图片处理失败，请换一张。');
+    } finally {
+      setImageBusy(false);
+    }
+  }
 
   useEffect(() => {
     const preset = findExample(params.get('example'));
@@ -31,15 +50,19 @@ export function Workbench() {
       audience: form.audience.trim(),
       sellingPoints: form.sellingPoints.trim(),
     };
-    if (normalized.name.length < 2 || normalized.audience.length < 2 || normalized.sellingPoints.length < 10) {
-      setMessage('商品名称、目标受众至少 2 字，核心卖点至少 10 字，不能只填空格。');
+    if (normalized.name.length < 2) {
+      setMessage('商品名称至少 2 字。');
+      return;
+    }
+    if (!hasImage && (normalized.audience.length < 2 || normalized.sellingPoints.length < 10)) {
+      setMessage('目标受众至少 2 字，核心卖点至少 10 字；或者上传一张商品图，用图补足信息。');
       return;
     }
     setBusy(true);
     setMessage('');
     try {
       const startedAt = Date.now();
-      const { job } = await createJob(normalized);
+      const { job } = await createJob(normalized, image?.url);
       // 让生成过程至少完整呈现一轮，避免一闪而过。
       const elapsed = Date.now() - startedAt;
       if (elapsed < 1000) await new Promise((resolve) => window.setTimeout(resolve, 1000 - elapsed));
@@ -73,10 +96,49 @@ export function Workbench() {
             </div>
           )}
 
-          <form onSubmit={submit}>
+          <form
+            onSubmit={submit}
+            onPaste={(event) => {
+              const file = Array.from(event.clipboardData.files)[0];
+              if (file && file.type.startsWith('image/')) {
+                event.preventDefault();
+                void pickImage(file);
+              }
+            }}
+          >
             <fieldset disabled={busy || !user}>
               <label htmlFor="name">商品名称 <span>2–60 字</span></label>
               <input id="name" required minLength={2} maxLength={60} value={form.name} onChange={(event) => update('name', event.target.value)} placeholder="例如：轻行随身帆布袋" />
+
+              <div className="image-field">
+                <label htmlFor="product-image">商品图片 <span>可选 · 有图可不填卖点</span></label>
+                {image ? (
+                  <div className="image-preview">
+                    <img src={image.url} alt="商品图预览" />
+                    <div className="image-meta">
+                      <span className="fine">{Math.max(1, Math.round(image.bytes / 1024))} KB · 只用于本次生成，不保存</span>
+                      <button type="button" className="text-button" onClick={() => setImage(null)}>移除图片</button>
+                    </div>
+                  </div>
+                ) : (
+                  <label
+                    className="image-drop"
+                    onDragOver={(event) => event.preventDefault()}
+                    onDrop={(event) => {
+                      event.preventDefault();
+                      void pickImage(event.dataTransfer.files?.[0]);
+                    }}
+                  >
+                    <input
+                      id="product-image"
+                      type="file"
+                      accept="image/jpeg,image/png,image/webp"
+                      onChange={(event) => void pickImage(event.target.files?.[0])}
+                    />
+                    <span>{imageBusy ? '正在处理图片…' : '拖入商品图，或点击选择（也可以直接粘贴）'}</span>
+                  </label>
+                )}
+              </div>
 
               <div className="form-row">
                 <div>
@@ -93,18 +155,22 @@ export function Workbench() {
                 </div>
               </div>
 
-              <label htmlFor="audience">目标受众 <span>2–100 字</span></label>
-              <input id="audience" required minLength={2} maxLength={100} value={form.audience} onChange={(event) => update('audience', event.target.value)} placeholder="谁会使用这件商品？" />
+              <label htmlFor="audience">目标受众 <span>{hasImage ? '可选' : '2–100 字'}</span></label>
+              <input id="audience" required={!hasImage} minLength={hasImage ? 0 : 2} maxLength={100} value={form.audience} onChange={(event) => update('audience', event.target.value)} placeholder="谁会使用这件商品？" />
 
-              <label htmlFor="sellingPoints">核心卖点 <span>{form.sellingPoints.length}/600</span></label>
-              <textarea id="sellingPoints" rows={6} required minLength={10} maxLength={600} value={form.sellingPoints} onChange={(event) => update('sellingPoints', event.target.value)} placeholder="写清材质、功能、使用场景与可核实的差异点，用逗号或分号分隔。" />
+              <label htmlFor="sellingPoints">核心卖点 <span>{hasImage ? '可选 · 有图可不填' : `${form.sellingPoints.length}/600`}</span></label>
+              <textarea id="sellingPoints" rows={6} required={!hasImage} minLength={hasImage ? 0 : 10} maxLength={600} value={form.sellingPoints} onChange={(event) => update('sellingPoints', event.target.value)} placeholder="写清材质、功能、使用场景与可核实的差异点，用逗号或分号分隔。" />
 
-              <p className="fine">只填写你确认无误的事实。没有依据的认证、销量或功效不会被写入文案。</p>
+              <p className="fine">
+                {hasImage
+                  ? '已上传商品图：模型会优先依据图中可见的品类、颜色、材质与包装来写，无法确认的参数仍用中性表述。'
+                  : '只填写你确认无误的事实。没有依据的认证、销量或功效不会被写入文案。'}
+              </p>
               <div className="actions">
                 <button className="button" type="submit" aria-busy={busy}>
                   {busy ? <><span className="spinner" aria-hidden="true" />正在生成…</> : '生成免费预览'}
                 </button>
-                <button type="button" className="button secondary" disabled={busy} onClick={() => { setForm(empty); setMessage(''); }}>清空</button>
+                <button type="button" className="button secondary" disabled={busy} onClick={() => { setForm(empty); setImage(null); setMessage(''); }}>清空</button>
               </div>
             </fieldset>
           </form>

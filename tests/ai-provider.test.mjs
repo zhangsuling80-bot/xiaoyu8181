@@ -120,6 +120,27 @@ test('提示词要求五种标题结构且禁止结构雷同', async () => {
   assert.ok(system.includes('titleStyles'), '需声明结构字段');
 });
 
+test('带图片时以多模态内容提交，图片先于文字', async () => {
+  mode = 'ok';
+  const image = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQ==';
+  await generateCopy(input, image);
+
+  const content = lastRequest.body.messages[1].content;
+  assert.ok(Array.isArray(content), '带图时应使用内容数组');
+  assert.equal(content.length, 2);
+  assert.equal(content[0].type, 'image_url');
+  assert.equal(content[0].image_url.url, image);
+  assert.equal(content[1].type, 'text');
+  assert.ok(content[1].text.includes('<product>'));
+  assert.ok(content[1].text.includes('图片'), '文字部分需说明图片用途');
+});
+
+test('不带图片时仍使用纯文本内容', async () => {
+  mode = 'ok';
+  await generateCopy(input);
+  assert.equal(typeof lastRequest.body.messages[1].content, 'string');
+});
+
 test('单条重写返回新内容并保留结构', async () => {
   mode = 'rewrite';
   const copy = {
