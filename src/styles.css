@@ -268,7 +268,10 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:#7fbccb;box-sh
 .dot.lv-mid{background:#d79a3c}
 .dot.lv-low{background:#7fb3c4}
 .issue-excerpt{margin:7px 0 4px;font-size:13px;color:#41616f;overflow-wrap:anywhere}
-.issue-advice{margin:0;font-size:13px;color:var(--muted)}
+.issue-advice{margin:8px 0 0;font-size:13px;color:var(--muted)}
+.issue-samples{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:5px}
+.issue-samples li{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;font-size:13px}
+.issue-samples .issue-excerpt{margin:0;color:#41616f}
 
 /* ---------- 文案编辑器 ---------- */
 .editor-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px}

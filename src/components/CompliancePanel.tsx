@@ -12,6 +12,23 @@ interface Props {
   version: number;
 }
 
+interface RuleGroup {
+  label: string;
+  advice: string;
+  items: ComplianceIssue[];
+}
+
+/** 把同一规则的多次命中折叠成一组，避免同一风险词刷屏。 */
+function groupByRule(items: ComplianceIssue[]): RuleGroup[] {
+  const map = new Map<string, RuleGroup>();
+  for (const item of items) {
+    const group = map.get(item.id);
+    if (group) group.items.push(item);
+    else map.set(item.id, { label: item.label, advice: item.advice, items: [item] });
+  }
+  return [...map.values()];
+}
+
 export function CompliancePanel({ jobId, unlocked, version }: Props) {
   const [result, setResult] = useState<ComplianceResult | null>(null);
   const [busy, setBusy] = useState(false);
@@ -33,12 +50,7 @@ export function CompliancePanel({ jobId, unlocked, version }: Props) {
     void run();
   }, [run, version]);
 
-  const groups: { level: IssueLevel; items: ComplianceIssue[] }[] = result
-    ? (['high', 'medium', 'low'] as IssueLevel[]).map((level) => ({
-      level,
-      items: result.issues.filter((issue) => issue.level === level),
-    })).filter((group) => group.items.length > 0)
-    : [];
+  const levels: IssueLevel[] = ['high', 'medium', 'low'];
 
   return (
     <section className="panel compliance" aria-busy={busy}>
@@ -69,6 +81,7 @@ export function CompliancePanel({ jobId, unlocked, version }: Props) {
             <span className={result.stats.high > 0 ? 'chip danger' : 'chip muted'}>高风险 {result.stats.high}</span>
             <span className={result.stats.medium > 0 ? 'chip warn' : 'chip muted'}>需核实 {result.stats.medium}</span>
             <span className="chip">建议 {result.stats.low}</span>
+            <span className="chip muted">共检查 {result.fieldCount} 段</span>
           </div>
 
           {result.issues.length === 0 ? (
@@ -77,26 +90,39 @@ export function CompliancePanel({ jobId, unlocked, version }: Props) {
               <p className="fine">已检查 {result.fieldCount} 段文本。仍建议发布前自行核对商品事实与平台规则。</p>
             </div>
           ) : (
-            <ul className="issue-list">
-              {groups.map((group) => (
-                <li key={group.level} className="issue-group">
-                  <h3 className={`issue-heading ${LEVEL_CLASS[group.level]}`}>{LEVEL_LABEL[group.level]} · {group.items.length}</h3>
-                  <ul>
-                    {group.items.map((issue, index) => (
-                      <li key={`${issue.id}-${index}`} className="issue-item">
+            <div className="issue-list">
+              {levels.map((level) => {
+                const items = result.issues.filter((issue) => issue.level === level);
+                if (items.length === 0) return null;
+                const groups = groupByRule(items);
+                return (
+                  <section key={level} className="issue-group">
+                    <h3 className={`issue-heading ${LEVEL_CLASS[level]}`}>{LEVEL_LABEL[level]} · {items.length} 处</h3>
+                    {groups.map((group) => (
+                      <article key={group.label} className="issue-item">
                         <div className="issue-top">
-                          <span className={`dot ${LEVEL_CLASS[issue.level]}`} aria-hidden="true" />
-                          <strong>{issue.label}</strong>
-                          <span className="fine">{issue.field}</span>
+                          <span className={`dot ${LEVEL_CLASS[level]}`} aria-hidden="true" />
+                          <strong>{group.label}</strong>
+                          <span className="chip muted">{group.items.length} 处</span>
                         </div>
-                        {issue.excerpt && <p className="issue-excerpt">「{issue.excerpt}」</p>}
-                        <p className="issue-advice">{issue.advice}</p>
-                      </li>
+                        <ul className="issue-samples">
+                          {group.items.slice(0, 3).map((item, index) => (
+                            <li key={index}>
+                              <span className="fine">{item.field}</span>
+                              {item.excerpt && <span className="issue-excerpt">「{item.excerpt}」</span>}
+                            </li>
+                          ))}
+                        </ul>
+                        {group.items.length > 3 && (
+                          <p className="fine">另有 {group.items.length - 3} 处同类命中未展开。</p>
+                        )}
+                        <p className="issue-advice">{group.advice}</p>
+                      </article>
                     ))}
-                  </ul>
-                </li>
-              ))}
-            </ul>
+                  </section>
+                );
+              })}
+            </div>
           )}
         </>
       )}
