@@ -17,6 +17,7 @@
  * @property {string[]} extraRules 该平台附加硬规则
  * @property {string[]} platformBanned 平台额外敏感词（广告法通用词见 compliance.mjs）
  * @property {{ min: number, max: number } | null} topics 话题标签数量要求
+ * @property {number} [titleFill] 标题建议最低长度，低于此值提示没写满
  * @property {{ maxChars: number, patterns: string[] }} [hook] 口播钩子要求
  */
 
@@ -47,6 +48,23 @@ export const PLATFORM_SPECS = {
     extraRules: ['标题不超过 30 个汉字（60 字符）', '不要使用「秒杀」「清仓」等促销词'],
     platformBanned: ['秒杀', '清仓', '仅此一天', '赔本'],
     topics: null,
+  },
+  拼多多: {
+    label: '拼多多',
+    titleMax: 30,
+    titleRule: '关键词连排、几乎不用标点（最多用空格）：品类词 + 材质规格 + 人群 + 场景 + 高频修饰，品类词可重复 2–3 次，尽量把 30 字写满',
+    titleHint: '前 12 个字就要说清卖什么，剩下的位置全给搜索词',
+    emoji: '不使用 emoji',
+    sellingRule: '每条卖点写「利益点 + 可核实规格」，用规格和数量体现性价比（如「3 条装」「500ml」）；不得虚构原价、折扣或「全网最低」',
+    social: { channel: '商品短描述', rule: '两句话讲清用途与规格，语气直白，不绕弯' },
+    detailFocus: '规格、数量、适用人群写清楚；性价比靠规格体现，不靠喊口号',
+    extraRules: [
+      '标题不超过 30 个汉字，且尽量写满',
+      '不使用「全网最低」「最便宜」「亏本」「跳楼价」等价格承诺',
+    ],
+    platformBanned: ['全网最低', '最便宜', '亏本', '跳楼价', '清仓', '秒杀', '仅此一天', '赔本'],
+    topics: null,
+    titleFill: 24,
   },
   抖音电商: {
     label: '抖音电商',

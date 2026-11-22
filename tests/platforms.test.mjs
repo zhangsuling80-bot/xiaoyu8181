@@ -187,3 +187,60 @@ test('品类词库能识别常见品类', async () => {
   assert.equal(detectCategory('一个说不清的东西').label, '通用');
   assert.ok(categoryHint('轻行帆布袋').text.includes('帆布袋'));
 });
+
+test('拼多多：30 字上限与写满提示', async () => {
+  const { platformSpec } = await import('../server/domain/platforms.mjs');
+  const pdd = platformSpec('拼多多');
+  assert.equal(pdd.titleMax, 30);
+  assert.equal(pdd.titleFill, 24);
+
+  const short = checkCompliance(
+    copyWith({ titles: ['帆布袋', '托特包', '单肩包', '手提包', '布袋'] }),
+    { ...baseInput, platform: '拼多多', name: '轻行帆布袋' },
+    true,
+  );
+  assert.ok(short.issues.some((item) => item.id === 'platform-title-fill'), '过短应提示没写满');
+});
+
+test('拼多多：超长标题与价格承诺都会被标出', () => {
+  const long = '轻行帆布袋大容量单肩托特包纯色帆布学生通勤上课手提袋可折叠收纳内置小口袋';
+  const result = checkCompliance(
+    copyWith({ titles: [long, ...copyWith().titles.slice(1)] }),
+    { ...baseInput, platform: '拼多多', name: '轻行帆布袋' },
+    true,
+  );
+  assert.ok(result.issues.some((item) => item.id === 'platform-title-length'), '超过 30 字应提示');
+
+  const promo = checkCompliance(
+    copyWith({ social: [{ channel: '商品短描述', text: '全网最低，亏本冲量。' }] }),
+    { ...baseInput, platform: '拼多多', name: '轻行帆布袋' },
+    true,
+  );
+  assert.ok(promo.issues.some((item) => item.id === 'platform-banned-word'), '价格承诺词应被标出');
+});
+
+test('拼多多：卖点需要可核实规格', () => {
+  const noParam = checkCompliance(
+    copyWith({ sellingPoints: ['纯色帆布，好搭', '内置小口袋', '可折叠', '肩带可调', '易打理'] }),
+    { ...baseInput, platform: '拼多多', name: '轻行帆布袋' },
+    true,
+  );
+  assert.ok(noParam.issues.some((item) => item.id === 'platform-selling-param'));
+
+  const withParam = checkCompliance(
+    copyWith({ sellingPoints: ['3 条装，单条不到 10 元', '内置小口袋', '可折叠', '肩带可调', '易打理'] }),
+    { ...baseInput, platform: '拼多多', name: '轻行帆布袋' },
+    true,
+  );
+  assert.equal(withParam.issues.some((item) => item.id === 'platform-selling-param'), false);
+});
+
+test('拼多多是合法平台，提示词包含连排与写满要求', async () => {
+  const { validateProduct } = await import('../server/domain/product.mjs');
+  assert.equal(validateProduct({ ...baseInput, platform: '拼多多' }), null);
+
+  const brief = platformBrief('拼多多');
+  assert.ok(brief.includes('30'));
+  assert.ok(brief.includes('写满'));
+  assert.ok(brief.includes('全网最低'), '需明确禁止的价格承诺');
+});

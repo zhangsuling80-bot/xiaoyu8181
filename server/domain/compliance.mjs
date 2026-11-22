@@ -148,6 +148,22 @@ export function checkPlatform(copy, input, full) {
 
   if (!full) return issues;
 
+  // 拼多多标题是搜索流量位，太短等于浪费曝光
+  const fillMin = spec.titleFill ?? 0;
+  if (fillMin && titles.length) {
+    const short = titles.filter((title) => charCount(title) < fillMin);
+    if (short.length) {
+      issues.push({
+        id: 'platform-title-fill',
+        level: 'low',
+        label: '标题没写满',
+        field: '标题',
+        excerpt: `${short.length} 条少于 ${fillMin} 字（上限 ${spec.titleMax} 字）`,
+        advice: `${spec.label}的标题直接占搜索流量，建议把规格、人群、场景补到接近上限。`,
+      });
+    }
+  }
+
   const socialText = (copy.social ?? []).map((/** @type {any} */ item) => item.text).join('\n');
 
   // 平台额外敏感词
@@ -179,8 +195,8 @@ export function checkPlatform(copy, input, full) {
     }
   }
 
-  // 淘宝/京东：标题要嵌入品类词，卖点要带可核实参数
-  if (spec.label === '淘宝 / 天猫' || spec.label === '京东') {
+  // 淘宝/京东/拼多多：标题要嵌入品类词，卖点要带可核实参数
+  if (spec.label === '淘宝 / 天猫' || spec.label === '京东' || spec.label === '拼多多') {
     const category = detectCategory(String(input?.name ?? ''));
     if (category.core.length && titles.length) {
       const hit = category.core.some((word) => titles.some((title) => title.includes(word)));

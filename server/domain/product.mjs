@@ -1,4 +1,4 @@
-export const PLATFORMS = ['淘宝 / 天猫', '京东', '抖音电商', '小红书'];
+export const PLATFORMS = ['淘宝 / 天猫', '京东', '拼多多', '抖音电商', '小红书'];
 export const TONES = ['专业可信', '简洁直接', '温暖自然'];
 
 /**

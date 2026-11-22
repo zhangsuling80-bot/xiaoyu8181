@@ -145,7 +145,7 @@ export function Workbench() {
                 <div>
                   <label htmlFor="platform">销售平台</label>
                   <select id="platform" value={form.platform} onChange={(event) => update('platform', event.target.value)}>
-                    {['淘宝 / 天猫', '京东', '抖音电商', '小红书'].map((value) => <option key={value}>{value}</option>)}
+                    {['淘宝 / 天猫', '京东', '拼多多', '抖音电商', '小红书'].map((value) => <option key={value}>{value}</option>)}
                   </select>
                 </div>
                 <div>
