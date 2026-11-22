@@ -22,7 +22,8 @@ export function validateProduct(input, options = {}) {
   }
   if (typeof data.platform !== 'string' || !PLATFORMS.includes(data.platform)) return '请选择支持的销售平台。';
   if (typeof data.tone !== 'string' || !TONES.includes(data.tone)) return '请选择支持的文案风格。';
-  if (Object.keys(data).some(key => !['name', 'audience', 'sellingPoints', 'platform', 'tone'].includes(key))) return '包含不支持的字段。';
+  if (data.emoji !== undefined && typeof data.emoji !== 'boolean') return '字段 emoji 必须是布尔值。';
+  if (Object.keys(data).some(key => !['name', 'audience', 'sellingPoints', 'platform', 'tone', 'emoji'].includes(key))) return '包含不支持的字段。';
   return null;
 }
 

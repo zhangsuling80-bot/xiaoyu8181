@@ -11,11 +11,13 @@
  * @property {string} titleRule 标题写法
  * @property {string} titleHint 一句话点明该平台标题的重心
  * @property {string} emoji emoji 使用要求
+ * @property {string} sellingRule 卖点写法
  * @property {{ channel: string, rule: string }} social 社媒/口播部分
  * @property {string} detailFocus 详情页侧重点
  * @property {string[]} extraRules 该平台附加硬规则
  * @property {string[]} platformBanned 平台额外敏感词（广告法通用词见 compliance.mjs）
  * @property {{ min: number, max: number } | null} topics 话题标签数量要求
+ * @property {{ maxChars: number, patterns: string[] }} [hook] 口播钩子要求
  */
 
 /** @type {Record<string, PlatformSpec>} */
@@ -23,9 +25,10 @@ export const PLATFORM_SPECS = {
   '淘宝 / 天猫': {
     label: '淘宝 / 天猫',
     titleMax: 30,
-    titleRule: '核心词 + 属性词 + 长尾词，核心词放在最前，用空格或「｜」分隔，不用花哨符号',
+    titleRule: '按「核心词 + 人群/场景 + 材质功能 + 规格」拆成 3–5 个短段，段与段用空格分隔，不用标点；品类核心词可出现 2 次（不要连着重复）',
     titleHint: '前 8 个字要能被搜到',
     emoji: '不使用 emoji',
+    sellingRule: '每条卖点写成「利益点 + 可核实参数」，例如「装得下 A4 文件和折叠伞｜容量 12L」；没有参数时写「以商品页参数为准」，不要编',
     social: { channel: '详情页短文案', rule: '2–3 句，突出属性与使用场景，不夸张' },
     detailFocus: '属性、规格、使用场景写清楚，缺失参数用「以商品页为准」',
     extraRules: ['标题不超过 30 个汉字', '不要堆砌与商品无关的热搜词'],
@@ -35,9 +38,10 @@ export const PLATFORM_SPECS = {
   京东: {
     label: '京东',
     titleMax: 30,
-    titleRule: '品类词 + 属性词 + 规格型号 + 场景，前 10 个字权重最高，可用【】强调一个卖点',
-    titleHint: '参数化和确定性，不写「爆款」「好用到哭」',
+    titleRule: '关键词堆叠式：品类词 + 材质 + 人群 + 场景 + 规格，用空格分隔，可用【】标一个款式卖点，末尾放颜色或容量；品类词可重复 2–3 次',
+    titleHint: '参数化和确定性，前 10 个字放最重的品类词',
     emoji: '不使用 emoji',
+    sellingRule: '每条卖点写成「利益点 + 可核实参数」，参数优先用材质、容量、尺寸、重量；无参数时写「以商品页参数为准」',
     social: { channel: '详情页短文案', rule: '以参数、规格与售后确定性为主' },
     detailFocus: '规格、材质、型号、适用场景，强调确定性',
     extraRules: ['标题不超过 30 个汉字（60 字符）', '不要使用「秒杀」「清仓」等促销词'],
@@ -50,14 +54,23 @@ export const PLATFORM_SPECS = {
     titleRule: '口语化短句，前 8 个字要有钩子，不堆关键词',
     titleHint: '像说话，不像标题',
     emoji: '最多 1 个',
+    sellingRule: '每条卖点只讲一个点，用「问题 + 结果」的口语说法，不要罗列参数',
     social: {
       channel: '抖音口播 15 秒',
-      rule: '分三段：0-3 秒钩子（提问/反差/结果前置），3-12 秒只讲一个核心信息，12-15 秒给具体行动号召；全文 50–80 字，每 15–20 字换行',
+      rule: '分三段：0-3 秒钩子（提问/反差/结果前置），3-12 秒只讲一个核心信息，12-15 秒给具体行动号召；全文 50–80 字，每 15–20 字换行；单句不超过 20 字',
     },
     detailFocus: '把一个核心卖点讲透，不要罗列参数',
-    extraRules: ['口播文案必须先给 0-3 秒钩子', '口播全文不超过 80 字'],
+    extraRules: [
+      '口播文案第一句必须是钩子，句长不超过 15 字',
+      '钩子从这五种里选：提问式（你是不是也…）、结果前置（用它之后…）、否定式（别再…了）、数字盘点（三个…）、故事引入',
+      '口播全文不超过 80 字',
+    ],
     platformBanned: [],
     topics: null,
+    hook: {
+      maxChars: 20,
+      patterns: ['你', '？', '?', '别', '竟然', '居然', '教你', '三个', '3个', '不用', '为什么', '怎么'],
+    },
   },
   小红书: {
     label: '小红书',
@@ -65,9 +78,10 @@ export const PLATFORM_SPECS = {
     titleRule: '第一人称、口语、有情绪但不夸张；前 8 个字给出具体场景或反差',
     titleHint: '像朋友发的笔记，不是商品标题',
     emoji: '可用 1–2 个，不要堆',
+    sellingRule: '每条卖点写成「使用场景 + 真实感受」，不要像参数表；只说能验证的体验',
     social: {
       channel: '小红书笔记',
-      rule: '正文 150–400 字，第一人称，开头两行要有钩子，结尾放 3–5 个以 # 开头的话题标签',
+      rule: '正文 150–400 字，第一人称种草语气（我用了多久、解决什么问题），开头两行要有钩子，结尾放 3–5 个以 # 开头的话题标签',
     },
     detailFocus: '真实使用感受与场景，不写硬广',
     extraRules: [
@@ -111,13 +125,18 @@ export function fitToLimit(text, max) {
 /**
  * 生成时注入提示词的平台约束。
  * @param {string} platform
+ * @param {{ emoji?: boolean }} [options] emoji 开关，默认按平台要求
  */
-export function platformBrief(platform) {
+export function platformBrief(platform, options = {}) {
   const spec = platformSpec(platform);
+  const emojiLine = options.emoji === false
+    ? 'emoji：本次不要使用任何 emoji'
+    : `emoji：${spec.emoji}`;
   return [
     `目标平台：${spec.label}（标题上限 ${spec.titleMax} 个字符，含标点）`,
     `标题写法：${spec.titleRule}`,
-    `emoji：${spec.emoji}`,
+    `卖点写法：${spec.sellingRule}`,
+    emojiLine,
     `社媒部分：channel 写「${spec.social.channel}」，内容要求：${spec.social.rule}`,
     `详情页侧重点：${spec.detailFocus}`,
     ...spec.extraRules.map((rule) => `附加要求：${rule}`),

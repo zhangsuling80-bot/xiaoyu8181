@@ -282,7 +282,7 @@ export async function routeApi(req, res) {
       if (exceeded === 'user') {
         return sendError(res, 429, 'QUOTA_EXCEEDED', '今日免费预览次数已用完，请明天再试。');
       }
-      const result = await generateCopy(body, image || undefined);
+      const result = await generateCopy(body, image || undefined, { emoji: body.emoji !== false });
       await consumeQuota(user.id, 'preview');
       const job = await createJob(user.id, body, result.copy, result.provider);
       return sendJson(res, 201, { job: publicJob(job, false) });

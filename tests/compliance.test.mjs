@@ -13,7 +13,7 @@ const input = {
 function copyWith(overrides = {}) {
   return {
     titles: ['轻行帆布袋｜纯色帆布设计', '轻行帆布袋 可折叠', '通勤帆布袋'],
-    sellingPoints: ['纯色帆布设计，适合通勤', '内置小口袋，便于收纳', '可折叠携带', '肩带可调节', '日常易打理'],
+    sellingPoints: ['纯色帆布设计，容量 12L', '内置小口袋，便于收纳', '可折叠携带', '肩带可调节', '日常易打理'],
     detail: {
       intro: '面向通勤人群的帆布袋。',
       sections: [

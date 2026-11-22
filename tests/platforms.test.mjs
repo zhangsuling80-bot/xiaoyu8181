@@ -111,3 +111,79 @@ test('返回结果带上平台名，便于前端展示', () => {
   const result = checkCompliance(copyWith(), baseInput, true);
   assert.equal(result.platform, '小红书');
 });
+
+test('京东标题缺少品类词会被提示', () => {
+  const result = checkCompliance(
+    copyWith({ titles: ['通勤出门随手一拎', '包里乱成一团？', '纯色 内置小口袋', '背它心情好一点', '比零散小包更省手'] }),
+    { ...baseInput, platform: '京东', name: '轻行帆布袋' },
+    true,
+  );
+  const issue = result.issues.find((item) => item.id === 'platform-category-word');
+  assert.ok(issue, '标题没有「帆布袋/托特包」时应提示');
+  assert.match(issue.excerpt, /帆布袋/);
+});
+
+test('京东卖点缺少参数会被提示', () => {
+  const result = checkCompliance(
+    copyWith({ sellingPoints: ['纯色帆布，好搭', '内置小口袋', '可折叠', '肩带可调', '易打理'] }),
+    { ...baseInput, platform: '京东', name: '轻行帆布袋' },
+    true,
+  );
+  assert.ok(result.issues.some((item) => item.id === 'platform-selling-param'));
+});
+
+test('卖点带数字或中性表述时不报参数缺失', () => {
+  const withNumber = checkCompliance(
+    copyWith({ sellingPoints: ['容量 12L，通勤够用', '内置小口袋', '可折叠', '肩带可调', '易打理'] }),
+    { ...baseInput, platform: '京东', name: '轻行帆布袋' },
+    true,
+  );
+  assert.equal(withNumber.issues.some((item) => item.id === 'platform-selling-param'), false);
+
+  const neutral = checkCompliance(
+    copyWith({ sellingPoints: ['容量以商品页参数为准', '内置小口袋', '可折叠', '肩带可调', '易打理'] }),
+    { ...baseInput, platform: '京东', name: '轻行帆布袋' },
+    true,
+  );
+  assert.equal(neutral.issues.some((item) => item.id === 'platform-selling-param'), false);
+});
+
+test('抖音口播开头过长或缺少钩子会被提示', () => {
+  const long = checkCompliance(
+    copyWith({ social: [{ channel: '抖音口播 15 秒', text: '这款帆布袋的内置小口袋设计真的很适合日常通勤使用。点下方看详情。' }] }),
+    { ...baseInput, platform: '抖音电商' },
+    true,
+  );
+  assert.ok(long.issues.some((item) => item.id === 'platform-hook-length'));
+
+  const flat = checkCompliance(
+    copyWith({ social: [{ channel: '抖音口播 15 秒', text: '帆布袋很实用。点下方看详情。' }] }),
+    { ...baseInput, platform: '抖音电商' },
+    true,
+  );
+  assert.ok(flat.issues.some((item) => item.id === 'platform-hook-missing'));
+});
+
+test('合规的抖音钩子不报错', () => {
+  const ok = checkCompliance(
+    copyWith({ social: [{ channel: '抖音口播 15 秒', text: '钥匙耳机还在包里乱翻？\n内置小口袋，一伸手就摸到。\n点下方看详情。' }] }),
+    { ...baseInput, platform: '抖音电商' },
+    true,
+  );
+  assert.equal(ok.issues.some((item) => item.id.startsWith('platform-hook')), false);
+});
+
+test('emoji 开关为关闭时提示词明确禁止 emoji', () => {
+  assert.ok(platformBrief('小红书').includes('可用 1–2 个'));
+  assert.ok(platformBrief('小红书', { emoji: false }).includes('不要使用任何 emoji'));
+});
+
+test('品类词库能识别常见品类', async () => {
+  const { detectCategory, categoryHint } = await import('../server/domain/category.mjs');
+  assert.equal(detectCategory('轻行随身帆布袋').label, '包袋');
+  assert.equal(detectCategory('316不锈钢保温杯').label, '杯壶');
+  assert.equal(detectCategory('山野单丛乌龙茶 100g').label, '茶饮');
+  assert.equal(detectCategory('棉麻桌布 140×180').label, '家纺布艺');
+  assert.equal(detectCategory('一个说不清的东西').label, '通用');
+  assert.ok(categoryHint('轻行帆布袋').text.includes('帆布袋'));
+});

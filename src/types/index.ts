@@ -4,6 +4,8 @@ export interface ProductInput {
   sellingPoints: string;
   platform: string;
   tone: string;
+  /** 是否使用 emoji（仅小红书/抖音生效） */
+  emoji?: boolean;
 }
 
 export interface User {

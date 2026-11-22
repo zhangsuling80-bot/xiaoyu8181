@@ -5,6 +5,7 @@
  */
 
 import { platformSpec, charCount } from './platforms.mjs';
+import { detectCategory } from './category.mjs';
 
 /** @typedef {'high' | 'medium' | 'low'} Level */
 
@@ -117,13 +118,13 @@ export function collectTexts(copy, input, full) {
 }
 
 /**
- * 平台专属检查：标题长度、平台敏感词、话题标签、口播长度。
+ * 平台专属检查：标题长度、品类词、卖点参数、平台敏感词、话题标签、口播钩子与长度。
  * @param {any} copy
- * @param {string} platform
+ * @param {any} input
  * @param {boolean} full
  */
-export function checkPlatform(copy, platform, full) {
-  const spec = platformSpec(platform);
+export function checkPlatform(copy, input, full) {
+  const spec = platformSpec(String(input?.platform ?? ''));
   /** @type {{ id: string, level: Level, label: string, field: string, excerpt: string, advice: string }[]} */
   const issues = [];
   if (!copy) return issues;
@@ -178,8 +179,61 @@ export function checkPlatform(copy, platform, full) {
     }
   }
 
-  // 抖音口播长度
+  // 淘宝/京东：标题要嵌入品类词，卖点要带可核实参数
+  if (spec.label === '淘宝 / 天猫' || spec.label === '京东') {
+    const category = detectCategory(String(input?.name ?? ''));
+    if (category.core.length && titles.length) {
+      const hit = category.core.some((word) => titles.some((title) => title.includes(word)));
+      if (!hit) {
+        issues.push({
+          id: 'platform-category-word',
+          level: 'low',
+          label: '标题缺少品类词',
+          field: '标题',
+          excerpt: `建议包含：${category.core.join(' / ')}`,
+          advice: '平台搜索主要按品类词匹配，标题里没有品类词就拿不到这一层流量。',
+        });
+      }
+    }
+    const points = Array.isArray(copy.sellingPoints) ? copy.sellingPoints : [];
+    if (points.length && !points.some((/** @type {string} */ point) => /\d/.test(point) || /商品页参数为准/.test(point))) {
+      issues.push({
+        id: 'platform-selling-param',
+        level: 'low',
+        label: '卖点缺少参数',
+        field: '核心卖点',
+        excerpt: '未检测到数字、规格或「以商品页参数为准」',
+        advice: '这个平台的卖点按「利益点 + 参数」更有效，例如「装得下 A4 文件｜容量 12L」。',
+      });
+    }
+  }
+
+  // 抖音：口播第一句必须是短钩子，全文不超过 80 字
   const voice = (copy.social ?? []).find((/** @type {any} */ item) => String(item.channel).includes('口播'));
+  if (spec.hook && voice) {
+    // 保留结尾的问号/感叹号，钩子判断依赖这些标点
+    const firstSentence = (String(voice.text).match(/^[^。！？!?\n]*[。！？!?]?/)?.[0] ?? '').trim();
+    if (charCount(firstSentence) > spec.hook.maxChars) {
+      issues.push({
+        id: 'platform-hook-length',
+        level: 'medium',
+        label: '口播开头过长',
+        field: '口播文案',
+        excerpt: `${charCount(firstSentence)} 字／建议 ${spec.hook.maxChars} 字内：${firstSentence}`,
+        advice: '前 3 秒决定完播率，开头一句要短，最好不超过一行字幕。',
+      });
+    } else if (!spec.hook.patterns.some((token) => firstSentence.includes(token))) {
+      issues.push({
+        id: 'platform-hook-missing',
+        level: 'medium',
+        label: '口播开头不像钩子',
+        field: '口播文案',
+        excerpt: firstSentence,
+        advice: '试试提问式、结果前置、否定式、数字盘点或故事引入其中一种。',
+      });
+    }
+  }
+
   if (voice && charCount(voice.text) > 80) {
     issues.push({
       id: 'platform-voice-length',
@@ -263,7 +317,7 @@ export function checkCompliance(copy, input, full) {
   }
 
   // 平台专属规则：标题长度、平台敏感词、话题标签、口播长度
-  issues.push(...checkPlatform(copy, String(input?.platform ?? ''), full));
+  issues.push(...checkPlatform(copy, input, full));
 
   const stats = {
     high: issues.filter((item) => item.level === 'high').length,

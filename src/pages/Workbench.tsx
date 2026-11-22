@@ -8,7 +8,7 @@ import { platformHint } from '../data/platforms';
 import { toCompressedDataUrl, dataUrlBytes } from '../utils/image';
 import type { ProductInput } from '../types';
 
-const empty: ProductInput = { name: '', audience: '', sellingPoints: '', platform: '淘宝 / 天猫', tone: '专业可信' };
+const empty: ProductInput = { name: '', audience: '', sellingPoints: '', platform: '淘宝 / 天猫', tone: '专业可信', emoji: true };
 
 export function Workbench() {
   const { user } = useAuth();
@@ -157,6 +157,18 @@ export function Workbench() {
               </div>
 
               <p className="fine platform-hint">{platformHint(form.platform).hint}</p>
+
+              {(form.platform === '小红书' || form.platform === '抖音电商') && (
+                <label className="check-row" htmlFor="use-emoji">
+                  <input
+                    id="use-emoji"
+                    type="checkbox"
+                    checked={form.emoji !== false}
+                    onChange={(event) => setForm((old) => ({ ...old, emoji: event.target.checked }))}
+                  />
+                  <span>使用 emoji（{form.platform === '小红书' ? '建议 1–2 个' : '最多 1 个'}）</span>
+                </label>
+              )}
 
               <label htmlFor="audience">目标受众 <span>{hasImage ? '可选' : '2–100 字'}</span></label>
               <input id="audience" required={!hasImage} minLength={hasImage ? 0 : 2} maxLength={100} value={form.audience} onChange={(event) => update('audience', event.target.value)} placeholder="谁会使用这件商品？" />
