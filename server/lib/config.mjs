@@ -72,6 +72,8 @@ export const config = {
     timeoutMs: Number(process.env.AI_TIMEOUT_MS ?? 60_000),
     maxPreviewPerDay: Number(process.env.AI_PREVIEW_DAILY_LIMIT ?? 8),
     maxRewritePerDay: Number(process.env.AI_REWRITE_DAILY_LIMIT ?? 20),
+    // 推理强度：high 会让模型花大量 token 内部思考，文案任务用 low 即可。
+    reasoningEffort: process.env.AI_REASONING_EFFORT ?? 'low',
     // 全站每日总上限：防止注册多个小号绕过单用户配额，把余额刷空。
     maxDailyGlobal: Number(process.env.AI_DAILY_GLOBAL_LIMIT ?? 200),
   },

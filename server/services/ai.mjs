@@ -133,7 +133,7 @@ export function templateCopy(input) {
  * @param {number} [temperature]
  * @param {number} [maxTokens]
  */
-async function callModel(messages, temperature = 0.8, maxTokens = 800) {
+async function callModel(messages, temperature = 0.8, maxTokens = 1500) {
   let response;
   try {
     response = await fetch(`${config.ai.baseUrl}/chat/completions`, {
@@ -146,6 +146,7 @@ async function callModel(messages, temperature = 0.8, maxTokens = 800) {
         model: config.ai.model,
         temperature,
         max_tokens: maxTokens,
+        ...(config.ai.reasoningEffort ? { reasoning_effort: config.ai.reasoningEffort } : {}),
         response_format: { type: 'json_object' },
         messages,
       }),
@@ -229,8 +230,8 @@ async function openaiCopy(input, image, options = {}) {
 
   // 拆成两批并发请求：标题/卖点/社媒 与 详情/问答。
   // 总耗时从「两段相加」变成「取较慢的一段」，再把输出量压到必要范围。
-  const core = () => callModel(build(OUTPUT_CORE), 0.85, 1000);
-  const detail = () => callModel(build(OUTPUT_DETAIL), 0.8, 1000);
+  const core = () => callModel(build(OUTPUT_CORE), 0.85, 1500);
+  const detail = () => callModel(build(OUTPUT_DETAIL), 0.8, 1400);
 
   const [firstCore, firstDetail] = await Promise.allSettled([core(), detail()]);
   let coreData = firstCore.status === 'fulfilled' ? firstCore.value : null;
