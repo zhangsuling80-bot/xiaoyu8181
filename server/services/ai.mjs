@@ -316,6 +316,18 @@ export async function rewriteItem({ input, copy, kind, index }) {
 }
 
 /**
+ * 预热：发一次极小的请求把模型叫醒，避免重启后第一个真实请求吃冷启动。
+ * 失败不影响服务，调用方只记录日志。
+ * @returns {Promise<number>} 耗时（毫秒）
+ */
+export async function warmUp() {
+  if (config.ai.provider !== 'openai') return 0;
+  const started = Date.now();
+  await callModel([{ role: 'user', content: '只输出 JSON：{"ok":true}' }], 0, 64);
+  return Date.now() - started;
+}
+
+/**
  * @param {{name: string, audience: string, sellingPoints: string, platform: string, tone: string}} input
  * @param {string} [image] 可选商品图 data URL，仅在本次生成中使用，不落盘
  * @param {{ emoji?: boolean }} [options]

@@ -62,7 +62,7 @@ process.env.AI_API_KEY = 'test-key-123';
 process.env.AI_MODEL = 'stub-model';
 delete process.env.AI_PROVIDER;
 
-const { generateCopy, rewriteItem, AiError } = await import('../server/services/ai.mjs');
+const { generateCopy, rewriteItem, warmUp, AiError } = await import('../server/services/ai.mjs');
 const { config } = await import('../server/lib/config.mjs');
 
 const input = {
@@ -225,4 +225,14 @@ test('结构不完整映射为 AI_INCOMPLETE', async () => {
     assert.equal(/** @type {any} */ (error).code, 'AI_INCOMPLETE');
     return true;
   });
+});
+
+test('预热只发一次极小请求', async () => {
+  mode = 'ok';
+  requests.length = 0;
+  const elapsed = await warmUp();
+  assert.equal(requests.length, 1, '预热只应发一次');
+  assert.equal(requests[0].body.max_tokens, 64, '预热请求要尽量小');
+  assert.equal(typeof elapsed, 'number');
+  assert.ok(elapsed >= 0);
 });
