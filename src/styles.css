@@ -125,12 +125,19 @@ hr{border:0;border-top:1px solid var(--border);margin:26px 0}
 .tab{border:0;background:transparent;padding:10px 14px;color:var(--muted);font-size:14px;border-bottom:2px solid transparent;margin-bottom:-1px}
 .tab.active{color:var(--accent);border-bottom-color:var(--accent);font-weight:700}
 .result-grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(260px,1fr);gap:24px;align-items:start}
-.copy-block{margin:22px 0}
-.copy-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.copy-block{margin:26px 0}
+.copy-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:1px solid #eef3f6;padding-bottom:9px;margin-bottom:14px}
 .copy-head h3,.copy-head h4{margin:0}
-.copy-block ol,.copy-block ul{padding-left:22px;margin:10px 0}
+.copy-block ol,.copy-block ul{padding-left:22px;margin:10px 0;max-width:70ch}
 .copy-block li{margin:7px 0;overflow-wrap:anywhere}
-.sub-block{border-top:1px dashed var(--border);padding-top:14px;margin-top:14px}
+.copy-block p{max-width:68ch;line-height:1.85;margin:8px 0 0}
+.intro{font-size:15px;color:#22485f;max-width:66ch}
+.sub-block{background:#fbfdfe;border:1px solid #eef3f6;border-radius:10px;padding:14px 16px;margin-top:12px}
+.sub-block h4{font-size:14px;color:#1d6b7f;margin:0 0 6px;font-weight:700}
+.sub-block .copy-head{border-bottom:0;padding-bottom:0;margin-bottom:8px}
+.sub-block.qa{background:#f7fafb}
+.sub-block.qa h4{color:#17384e}
+.sub-block.qa p{color:#41616f;margin:0}
 .pre{white-space:pre-wrap}
 .record-list{list-style:none;padding:0;margin:0}
 .record-list li{display:flex;justify-content:space-between;gap:16px;align-items:center;padding:14px 0;border-bottom:1px solid var(--border)}
@@ -239,7 +246,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:#7fbccb;box-sh
 .gen-skeleton{margin-top:6px;padding-top:16px;border-top:1px dashed var(--border)}
 .fade-item{animation:fade-up .4s cubic-bezier(.22,.68,.36,1) both}
 .copy-block ol li,.copy-block ul li{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
-.line-text{flex:1 1 auto;min-width:60%}
+.line-text{flex:1 1 auto;min-width:0}
 .style-chip{flex:0 0 auto;font-size:11px;padding:2px 8px;background:#eaf6f8;color:#1d6b7f}
 .rewrite-btn{flex:0 0 auto;font-size:12px;opacity:.75}
 .rewrite-btn:hover{opacity:1}

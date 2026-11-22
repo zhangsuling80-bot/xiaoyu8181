@@ -393,7 +393,7 @@ export function Result() {
               <>
                 <div className="copy-block">
                   <div className="copy-head"><h3>详情页文案</h3><CopyButton text={job.copy.detail.intro} /></div>
-                  <p>{job.copy.detail.intro}</p>
+                  <p className="intro">{job.copy.detail.intro}</p>
                   {job.copy.detail.sections.map((section) => (
                     <div key={section.heading} className="sub-block">
                       <h4>{section.heading}</h4>
@@ -416,7 +416,7 @@ export function Result() {
                 <div className="copy-block">
                   <div className="copy-head"><h3>买家问答</h3></div>
                   {job.copy.faqs.map((faq) => (
-                    <div key={faq.question} className="sub-block">
+                    <div key={faq.question} className="sub-block qa">
                       <h4>{faq.question}</h4>
                       <p>{faq.answer}</p>
                     </div>
