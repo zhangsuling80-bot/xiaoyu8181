@@ -16,7 +16,7 @@ export function GenerationProgress({ steps = DEFAULT_STEPS }: { steps?: string[]
   useEffect(() => {
     const timer = window.setInterval(() => {
       setIndex((current) => (current < steps.length - 1 ? current + 1 : current));
-    }, 2200);
+    }, 1500);
     return () => window.clearInterval(timer);
   }, [steps.length]);
 

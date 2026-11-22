@@ -8,12 +8,15 @@ import { after, before, test } from 'node:test';
 let mode = 'ok';
 /** @type {any} */
 let lastRequest = null;
+/** @type {any[]} */
+const requests = [];
 
 const stub = createServer((req, res) => {
   let raw = '';
   req.on('data', (chunk) => { raw += chunk; });
   req.on('end', () => {
     lastRequest = { url: req.url, auth: req.headers.authorization, body: JSON.parse(raw || '{}') };
+    requests.push(lastRequest);
 
     if (mode === 'unauthorized') {
       res.writeHead(401, { 'Content-Type': 'application/json' });
@@ -111,13 +114,34 @@ test('返回内容被清洗为固定结构', async () => {
 
 test('提示词要求五种标题结构且禁止结构雷同', async () => {
   mode = 'ok';
+  requests.length = 0;
   await generateCopy(input);
-  const system = lastRequest.body.messages[0].content;
+
+  const coreRequest = requests.find((item) => String(item.body.messages[1].content).includes('titleStyles'));
+  assert.ok(coreRequest, '应有一批请求负责标题字段');
+
+  const system = coreRequest.body.messages[0].content;
   for (const style of ['场景式', '痛点式', '参数式', '情绪式', '对比式']) {
     assert.ok(system.includes(style), `系统提示需包含 ${style}`);
   }
   assert.ok(system.includes('最多 1 条以商品名开头'), '需限制标题开头重复');
-  assert.ok(system.includes('titleStyles'), '需声明结构字段');
+
+  const user = String(coreRequest.body.messages[1].content);
+  assert.ok(user.includes('<output>'), '需用 <output> 声明本批字段');
+  assert.ok(user.includes('不要输出 detail'), '需明确本批不含详情');
+});
+
+test('一次生成拆成两批并发请求', async () => {
+  mode = 'ok';
+  requests.length = 0;
+  await generateCopy(input);
+  assert.equal(requests.length, 2, '应为两批请求');
+
+  const core = requests.find((item) => String(item.body.messages[1].content).includes('titleStyles'));
+  const detail = requests.find((item) => String(item.body.messages[1].content).includes('sections:'));
+  assert.ok(core && detail, '两批字段应互补');
+  assert.equal(core.body.messages[1].content.includes('不要输出 detail'), true, '标题批不应重复生成详情');
+  assert.equal(detail.body.messages[1].content.includes('不要输出 titles'), true, '详情批不应重复生成标题');
 });
 
 test('带图片时以多模态内容提交，图片先于文字', async () => {

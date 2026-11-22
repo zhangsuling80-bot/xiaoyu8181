@@ -39,17 +39,43 @@ export function redirect(res, location, extraHeaders = {}) {
 
 /**
  * 请求体超限时，客户端通常还在发送。直接断开会让对方收到 ECONNRESET 而不是 413，
- * 所以先把剩余数据放掉（设一个上限防止被超大头请求拖住）。
+ * 所以先等它把剩余数据写完（最多等 2 秒，超过 16MB 直接断），再返回 413。
  * @param {import('node:http').IncomingMessage} req
+ * @param {number} [timeoutMs]
  */
-function drainRemaining(req) {
-  let drained = 0;
-  req.on('data', (chunk) => {
-    drained += /** @type {Buffer} */ (chunk).length;
-    if (drained > 16 * 1024 * 1024) req.destroy();
+function drainRemaining(req, timeoutMs = 2000) {
+  return new Promise((resolve) => {
+    let drained = 0;
+    /** @type {NodeJS.Timeout} */
+    let timer;
+
+    const cleanup = () => {
+      clearTimeout(timer);
+      req.off('data', onData);
+      req.off('end', finish);
+      req.off('close', finish);
+      req.off('error', finish);
+    };
+    const finish = () => {
+      cleanup();
+      resolve(undefined);
+    };
+    /** @param {Buffer} chunk */
+    const onData = (chunk) => {
+      drained += chunk.length;
+      if (drained > 16 * 1024 * 1024) {
+        req.destroy();
+        finish();
+      }
+    };
+
+    timer = setTimeout(finish, timeoutMs);
+    req.on('data', onData);
+    req.on('end', finish);
+    req.on('close', finish);
+    req.on('error', finish);
+    req.resume();
   });
-  req.on('error', () => undefined);
-  req.resume();
 }
 
 /**
@@ -60,7 +86,7 @@ function drainRemaining(req) {
 export async function readBody(req, limit) {
   const declared = Number(req.headers['content-length'] ?? 0);
   if (declared > limit) {
-    drainRemaining(req);
+    await drainRemaining(req);
     const error = new Error('请求体过大');
     /** @type {any} */ (error).code = 'BODY_TOO_LARGE';
     throw error;
@@ -72,7 +98,7 @@ export async function readBody(req, limit) {
     const buffer = /** @type {Buffer} */ (chunk);
     size += buffer.length;
     if (size > limit) {
-      drainRemaining(req);
+      await drainRemaining(req);
       const error = new Error('请求体过大');
       /** @type {any} */ (error).code = 'BODY_TOO_LARGE';
       throw error;
