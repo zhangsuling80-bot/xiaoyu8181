@@ -1,6 +1,5 @@
 import { Link } from 'react-router-dom';
 import { Reveal } from '../components/Reveal';
-import { StatusPanel } from '../components/StatusPanel';
 
 export function Home() {
   return (
@@ -56,10 +55,6 @@ export function Home() {
           </div>
           <div className="actions"><Link className="button secondary" to="/try">看看示例 →</Link></div>
         </section>
-      </Reveal>
-
-      <Reveal delay={120}>
-        <StatusPanel />
       </Reveal>
     </>
   );
