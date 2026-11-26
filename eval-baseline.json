@@ -1,0 +1,3676 @@
+{
+  "summary": {
+    "淘宝 / 天猫": {
+      "total": 40,
+      "failed": 0,
+      "passAll": 32,
+      "rates": {
+        "titleLen": "40/40",
+        "styleDiversity": "40/40",
+        "categoryWord": "32/40",
+        "paramPoint": "40/40",
+        "channel": "40/40",
+        "noBanned": "40/40",
+        "completeness": "40/40"
+      }
+    },
+    "京东": {
+      "total": 40,
+      "failed": 0,
+      "passAll": 29,
+      "rates": {
+        "titleLen": "39/40",
+        "styleDiversity": "38/40",
+        "categoryWord": "32/40",
+        "paramPoint": "40/40",
+        "channel": "40/40",
+        "noBanned": "40/40",
+        "completeness": "40/40"
+      }
+    },
+    "拼多多": {
+      "total": 40,
+      "failed": 0,
+      "passAll": 26,
+      "rates": {
+        "titleLen": "38/40",
+        "styleDiversity": "39/40",
+        "categoryWord": "32/40",
+        "paramPoint": "35/40",
+        "channel": "40/40",
+        "noBanned": "40/40",
+        "completeness": "40/40"
+      }
+    },
+    "抖音电商": {
+      "total": 40,
+      "failed": 0,
+      "passAll": 38,
+      "rates": {
+        "titleLen": "40/40",
+        "styleDiversity": "40/40",
+        "hookLen": "40/40",
+        "hookStyle": "40/40",
+        "voiceLen": "38/40",
+        "channel": "40/40",
+        "noBanned": "40/40",
+        "completeness": "40/40"
+      }
+    },
+    "小红书": {
+      "total": 40,
+      "failed": 0,
+      "passAll": 37,
+      "rates": {
+        "titleLen": "40/40",
+        "styleDiversity": "40/40",
+        "topics": "37/40",
+        "channel": "40/40",
+        "noBanned": "40/40",
+        "completeness": "40/40"
+      }
+    }
+  },
+  "results": [
+    {
+      "platform": "抖音电商",
+      "name": "轻行随身帆布袋",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "hookLen": true,
+        "hookStyle": true,
+        "voiceLen": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "通勤出门就背这只帆布袋",
+        "channel": "抖音口播 15 秒"
+      }
+    },
+    {
+      "platform": "淘宝 / 天猫",
+      "name": "轻行随身帆布袋",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "categoryWord": true,
+        "paramPoint": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "通勤上班帆布袋 内置小口袋 可折叠 单肩包",
+        "channel": "详情页短文案"
+      }
+    },
+    {
+      "platform": "京东",
+      "name": "轻行随身帆布袋",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "categoryWord": true,
+        "paramPoint": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "通勤帆布袋 纯色可折叠内置小口袋",
+        "channel": "详情页短文案"
+      }
+    },
+    {
+      "platform": "拼多多",
+      "name": "轻行随身帆布袋",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "categoryWord": true,
+        "paramPoint": false,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "通勤上班帆布袋纯色可折叠内置小口袋单肩包",
+        "channel": "商品短描述"
+      }
+    },
+    {
+      "platform": "淘宝 / 天猫",
+      "name": "大容量通勤托特包",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "categoryWord": true,
+        "paramPoint": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "上班族通勤托特包 可放14寸笔记本 加厚肩带减负",
+        "channel": "详情页短文案"
+      }
+    },
+    {
+      "platform": "小红书",
+      "name": "轻行随身帆布袋",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "topics": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "上班只带它，轻行帆布袋",
+        "channel": "小红书笔记"
+      }
+    },
+    {
+      "platform": "京东",
+      "name": "大容量通勤托特包",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "categoryWord": true,
+        "paramPoint": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "大容量托特包 上班族通勤 可放14寸笔记本 手提包",
+        "channel": "详情页短文案"
+      }
+    },
+    {
+      "platform": "拼多多",
+      "name": "大容量通勤托特包",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "categoryWord": true,
+        "paramPoint": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "上班族通勤托特包大容量可放14寸笔记本单肩包",
+        "channel": "商品短描述"
+      }
+    },
+    {
+      "platform": "京东",
+      "name": "轻便双肩背包",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "categoryWord": false,
+        "paramPoint": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "轻便双肩背包 学生上课 短途出差 600克",
+        "channel": "详情页短文案"
+      }
+    },
+    {
+      "platform": "小红书",
+      "name": "大容量通勤托特包",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "topics": false,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "上班带14寸电脑，就背这只托特包",
+        "channel": "小红书笔记"
+      }
+    },
+    {
+      "platform": "淘宝 / 天猫",
+      "name": "轻便双肩背包",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "categoryWord": false,
+        "paramPoint": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "上课通勤 轻便双肩背包 透气网面 600克自重",
+        "channel": "详情页短文案"
+      }
+    },
+    {
+      "platform": "抖音电商",
+      "name": "大容量通勤托特包",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "hookLen": true,
+        "hookStyle": true,
+        "voiceLen": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "上班带电脑，一只托特包就够了",
+        "channel": "抖音口播 15 秒"
+      }
+    },
+    {
+      "platform": "抖音电商",
+      "name": "轻便双肩背包",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "hookLen": true,
+        "hookStyle": true,
+        "voiceLen": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "上课通勤背它，肩不酸",
+        "channel": "抖音口播 15 秒"
+      }
+    },
+    {
+      "platform": "小红书",
+      "name": "轻便双肩背包",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "topics": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "上课背它，肩膀真的轻松了",
+        "channel": "小红书笔记"
+      }
+    },
+    {
+      "platform": "拼多多",
+      "name": "轻便双肩背包",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "categoryWord": false,
+        "paramPoint": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "轻便双肩背包学生上课短途出差电脑夹层",
+        "channel": "商品短描述"
+      }
+    },
+    {
+      "platform": "淘宝 / 天猫",
+      "name": "316 不锈钢保温杯 500ml",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "categoryWord": true,
+        "paramPoint": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "通勤路上单手开盖 316不锈钢保温杯 500ml",
+        "channel": "详情页短文案"
+      }
+    },
+    {
+      "platform": "拼多多",
+      "name": "316 不锈钢保温杯 500ml",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "categoryWord": true,
+        "paramPoint": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "办公室泡茶316不锈钢保温杯500ml弹跳盖",
+        "channel": "商品短描述"
+      }
+    },
+    {
+      "platform": "京东",
+      "name": "316 不锈钢保温杯 500ml",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "categoryWord": true,
+        "paramPoint": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "保温杯 316不锈钢 上班族 办公 500ml【弹跳盖】",
+        "channel": "详情页短文案"
+      }
+    },
+    {
+      "platform": "抖音电商",
+      "name": "316 不锈钢保温杯 500ml",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "hookLen": true,
+        "hookStyle": true,
+        "voiceLen": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "通勤路上单手开杯不费劲",
+        "channel": "抖音口播 15 秒"
+      }
+    },
+    {
+      "platform": "淘宝 / 天猫",
+      "name": "玻璃办公水杯",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "categoryWord": true,
+        "paramPoint": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "办公室泡茶玻璃水杯 带刻度防烫杯套 高硼硅",
+        "channel": "详情页短文案"
+      }
+    },
+    {
+      "platform": "小红书",
+      "name": "316 不锈钢保温杯 500ml",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "topics": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "通勤路上单手开盖的保温杯",
+        "channel": "小红书笔记"
+      }
+    },
+    {
+      "platform": "京东",
+      "name": "玻璃办公水杯",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "categoryWord": true,
+        "paramPoint": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "玻璃水杯 高硼硅 上班族 办公 带刻度【防烫杯套】透明",
+        "channel": "详情页短文案"
+      }
+    },
+    {
+      "platform": "拼多多",
+      "name": "玻璃办公水杯",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "categoryWord": true,
+        "paramPoint": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "玻璃办公水杯高硼硅带刻度上班族办公喝水杯",
+        "channel": "商品短描述"
+      }
+    },
+    {
+      "platform": "淘宝 / 天猫",
+      "name": "山野单丛乌龙茶 100g",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "categoryWord": true,
+        "paramPoint": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "办公室自饮乌龙茶 独立小袋 100g",
+        "channel": "详情页短文案"
+      }
+    },
+    {
+      "platform": "小红书",
+      "name": "玻璃办公水杯",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "topics": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "上班泡茶用这只玻璃水杯",
+        "channel": "小红书笔记"
+      }
+    },
+    {
+      "platform": "京东",
+      "name": "山野单丛乌龙茶 100g",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "categoryWord": true,
+        "paramPoint": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "乌龙茶 原叶独立小袋 办公室自饮 100g",
+        "channel": "详情页短文案"
+      }
+    },
+    {
+      "platform": "抖音电商",
+      "name": "玻璃办公水杯",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "hookLen": true,
+        "hookStyle": true,
+        "voiceLen": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "办公桌上泡茶，这只刻度玻璃杯够用",
+        "channel": "抖音口播 15 秒"
+      }
+    },
+    {
+      "platform": "拼多多",
+      "name": "山野单丛乌龙茶 100g",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "categoryWord": true,
+        "paramPoint": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "办公室自饮乌龙茶独立小袋100g",
+        "channel": "商品短描述"
+      }
+    },
+    {
+      "platform": "淘宝 / 天猫",
+      "name": "明前龙井礼盒",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "categoryWord": true,
+        "paramPoint": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "明前龙井礼盒 送礼商务 一芽一叶 两罐装",
+        "channel": "详情页短文案"
+      }
+    },
+    {
+      "platform": "抖音电商",
+      "name": "山野单丛乌龙茶 100g",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "hookLen": true,
+        "hookStyle": true,
+        "voiceLen": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "办公室想喝口热的？撕一袋就泡",
+        "channel": "抖音口播 15 秒"
+      }
+    },
+    {
+      "platform": "小红书",
+      "name": "山野单丛乌龙茶 100g",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "topics": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "办公室下午茶泡上这袋单丛",
+        "channel": "小红书笔记"
+      }
+    },
+    {
+      "platform": "京东",
+      "name": "明前龙井礼盒",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "categoryWord": true,
+        "paramPoint": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "明前龙井礼盒 一芽一叶 送礼 商务 两罐装",
+        "channel": "详情页短文案"
+      }
+    },
+    {
+      "platform": "拼多多",
+      "name": "明前龙井礼盒",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "categoryWord": true,
+        "paramPoint": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "明前龙井礼盒一芽一叶手工炒制两罐装商务送礼",
+        "channel": "商品短描述"
+      }
+    },
+    {
+      "platform": "抖音电商",
+      "name": "明前龙井礼盒",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "hookLen": true,
+        "hookStyle": true,
+        "voiceLen": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "送长辈选明前龙井礼盒合适吗",
+        "channel": "抖音口播 15 秒"
+      }
+    },
+    {
+      "platform": "淘宝 / 天猫",
+      "name": "棉麻桌布 140×180",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "categoryWord": true,
+        "paramPoint": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "周末餐桌铺上棉麻桌布 家用自然风 140×180",
+        "channel": "详情页短文案"
+      }
+    },
+    {
+      "platform": "京东",
+      "name": "棉麻桌布 140×180",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "categoryWord": true,
+        "paramPoint": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "棉麻桌布 家用餐桌布 租房党 140×180",
+        "channel": "详情页短文案"
+      }
+    },
+    {
+      "platform": "小红书",
+      "name": "明前龙井礼盒",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "topics": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "过节送长辈，这盒龙井挺体面",
+        "channel": "小红书笔记"
+      }
+    },
+    {
+      "platform": "拼多多",
+      "name": "棉麻桌布 140×180",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "categoryWord": true,
+        "paramPoint": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "租房党家用棉麻桌布140×180餐桌布四边锁边可机洗",
+        "channel": "商品短描述"
+      }
+    },
+    {
+      "platform": "抖音电商",
+      "name": "棉麻桌布 140×180",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "hookLen": true,
+        "hookStyle": true,
+        "voiceLen": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "周末在家铺上棉麻桌布，吃饭也有自然气息",
+        "channel": "抖音口播 15 秒"
+      }
+    },
+    {
+      "platform": "小红书",
+      "name": "棉麻桌布 140×180",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "topics": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "周末在家换块棉麻桌布",
+        "channel": "小红书笔记"
+      }
+    },
+    {
+      "platform": "淘宝 / 天猫",
+      "name": "水洗棉四件套",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "categoryWord": true,
+        "paramPoint": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "租房换洗床品 水洗棉四件套 可机洗不掉色",
+        "channel": "详情页短文案"
+      }
+    },
+    {
+      "platform": "京东",
+      "name": "水洗棉四件套",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "categoryWord": true,
+        "paramPoint": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "水洗棉四件套 租房自住 居家床品 四条绑带固定",
+        "channel": "详情页短文案"
+      }
+    },
+    {
+      "platform": "拼多多",
+      "name": "水洗棉四件套",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "categoryWord": true,
+        "paramPoint": false,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "水洗棉四件套A类标准四条绑带可机洗出租房居家床品四件套",
+        "channel": "商品短描述"
+      }
+    },
+    {
+      "platform": "京东",
+      "name": "手编细银手链",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "categoryWord": true,
+        "paramPoint": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "日常手链 手工编织 年轻女性 约会 约3克 细银手链",
+        "channel": "详情页短文案"
+      }
+    },
+    {
+      "platform": "抖音电商",
+      "name": "水洗棉四件套",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "hookLen": true,
+        "hookStyle": true,
+        "voiceLen": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "出租屋换床品，先看这套水洗棉",
+        "channel": "抖音口播 15 秒"
+      }
+    },
+    {
+      "platform": "淘宝 / 天猫",
+      "name": "手编细银手链",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "categoryWord": true,
+        "paramPoint": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "日常细银手链 手工编织 可调节 约3克",
+        "channel": "详情页短文案"
+      }
+    },
+    {
+      "platform": "小红书",
+      "name": "水洗棉四件套",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "topics": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "租房换床品先看这套",
+        "channel": "小红书笔记"
+      }
+    },
+    {
+      "platform": "拼多多",
+      "name": "手编细银手链",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": false,
+        "categoryWord": true,
+        "paramPoint": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "手编细银手链女日常轻量约3克带延长链",
+        "channel": "商品短描述"
+      }
+    },
+    {
+      "platform": "抖音电商",
+      "name": "手编细银手链",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "hookLen": true,
+        "hookStyle": true,
+        "voiceLen": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "约会戴这条细银手链，手腕显轻",
+        "channel": "抖音口播 15 秒"
+      }
+    },
+    {
+      "platform": "小红书",
+      "name": "手编细银手链",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "topics": false,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "通勤戴手编细银手链，轻到忘了它",
+        "channel": "小红书笔记"
+      }
+    },
+    {
+      "platform": "拼多多",
+      "name": "淡水珍珠耳钉",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "categoryWord": true,
+        "paramPoint": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "淡水珍珠耳钉925银针通勤约会耳饰",
+        "channel": "商品短描述"
+      }
+    },
+    {
+      "platform": "抖音电商",
+      "name": "淡水珍珠耳钉",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "hookLen": true,
+        "hookStyle": true,
+        "voiceLen": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "通勤约会都能戴的珍珠耳钉",
+        "channel": "抖音口播 15 秒"
+      }
+    },
+    {
+      "platform": "淘宝 / 天猫",
+      "name": "淡水珍珠耳钉",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "categoryWord": true,
+        "paramPoint": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "通勤约会戴珍珠耳钉 925银针 防滑耳堵",
+        "channel": "详情页短文案"
+      }
+    },
+    {
+      "platform": "京东",
+      "name": "淡水珍珠耳钉",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "categoryWord": true,
+        "paramPoint": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "淡水珍珠耳钉 925银针 通勤约会 防滑耳堵",
+        "channel": "详情页短文案"
+      }
+    },
+    {
+      "platform": "小红书",
+      "name": "淡水珍珠耳钉",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "topics": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "通勤戴这对珍珠耳钉刚好",
+        "channel": "小红书笔记"
+      }
+    },
+    {
+      "platform": "淘宝 / 天猫",
+      "name": "磨砂防摔手机壳",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "categoryWord": true,
+        "paramPoint": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "通勤地铁 手机壳 磨砂防摔 四角气囊",
+        "channel": "详情页短文案"
+      }
+    },
+    {
+      "platform": "拼多多",
+      "name": "磨砂防摔手机壳",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "categoryWord": true,
+        "paramPoint": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "通勤磨砂防摔手机壳学生上班族适用四角气囊",
+        "channel": "商品短描述"
+      }
+    },
+    {
+      "platform": "京东",
+      "name": "磨砂防摔手机壳",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "categoryWord": true,
+        "paramPoint": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "通勤磨砂手机壳 四角气囊 学生男女",
+        "channel": "详情页短文案"
+      }
+    },
+    {
+      "platform": "小红书",
+      "name": "磨砂防摔手机壳",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "topics": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "通勤挤地铁，手机壳四角气囊真防摔",
+        "channel": "小红书笔记"
+      }
+    },
+    {
+      "platform": "淘宝 / 天猫",
+      "name": "65W 氮化镓充电器",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "categoryWord": true,
+        "paramPoint": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "出差带一个就够 65W氮化镓充电器 双口输出",
+        "channel": "详情页短文案"
+      }
+    },
+    {
+      "platform": "抖音电商",
+      "name": "磨砂防摔手机壳",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "hookLen": true,
+        "hookStyle": true,
+        "voiceLen": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "早八通勤，手机壳不沾指纹",
+        "channel": "抖音口播 15 秒"
+      }
+    },
+    {
+      "platform": "京东",
+      "name": "65W 氮化镓充电器",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "categoryWord": true,
+        "paramPoint": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "氮化镓充电器 65W 双口 出差办公 折叠插脚 黑色",
+        "channel": "详情页短文案"
+      }
+    },
+    {
+      "platform": "拼多多",
+      "name": "65W 氮化镓充电器",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "categoryWord": true,
+        "paramPoint": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "氮化镓充电器65W双口快充出差办公折叠插脚",
+        "channel": "商品短描述"
+      }
+    },
+    {
+      "platform": "抖音电商",
+      "name": "65W 氮化镓充电器",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "hookLen": true,
+        "hookStyle": true,
+        "voiceLen": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "出差带一个就够了",
+        "channel": "抖音口播 15 秒"
+      }
+    },
+    {
+      "platform": "拼多多",
+      "name": "可折叠收纳箱",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "categoryWord": true,
+        "paramPoint": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "可折叠收纳箱透明视窗宿舍衣柜整理箱带提手",
+        "channel": "商品短描述"
+      }
+    },
+    {
+      "platform": "小红书",
+      "name": "65W 氮化镓充电器",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "topics": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "出差带一个就够，双口快充",
+        "channel": "小红书笔记"
+      }
+    },
+    {
+      "platform": "京东",
+      "name": "可折叠收纳箱",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "categoryWord": true,
+        "paramPoint": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "衣柜收纳箱可折叠 宿舍学生整理箱【透明视窗】",
+        "channel": "详情页短文案"
+      }
+    },
+    {
+      "platform": "淘宝 / 天猫",
+      "name": "可折叠收纳箱",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "categoryWord": true,
+        "paramPoint": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "衣柜换季 可折叠收纳箱 透明视窗 宿舍整理",
+        "channel": "详情页短文案"
+      }
+    },
+    {
+      "platform": "抖音电商",
+      "name": "可折叠收纳箱",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "hookLen": true,
+        "hookStyle": true,
+        "voiceLen": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "宿舍衣柜乱？这只收纳箱能折起来",
+        "channel": "抖音口播 15 秒"
+      }
+    },
+    {
+      "platform": "淘宝 / 天猫",
+      "name": "桌面分格收纳盒",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "categoryWord": true,
+        "paramPoint": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "办公桌收纳盒 桌面分格 磨砂五格可拆分 抽屉式",
+        "channel": "详情页短文案"
+      }
+    },
+    {
+      "platform": "拼多多",
+      "name": "桌面分格收纳盒",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "categoryWord": true,
+        "paramPoint": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "桌面分格收纳盒办公桌化妆台五格可拆分抽屉取物磨砂防滑",
+        "channel": "商品短描述"
+      }
+    },
+    {
+      "platform": "抖音电商",
+      "name": "桌面分格收纳盒",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "hookLen": true,
+        "hookStyle": true,
+        "voiceLen": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "桌面乱到没处放？五格分格收纳盒",
+        "channel": "抖音口播 15 秒"
+      }
+    },
+    {
+      "platform": "京东",
+      "name": "桌面分格收纳盒",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": false,
+        "categoryWord": true,
+        "paramPoint": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "桌面收纳盒 磨砂分格 办公化妆台 五格可拆分 抽屉式",
+        "channel": "详情页短文案"
+      }
+    },
+    {
+      "platform": "小红书",
+      "name": "可折叠收纳箱",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "topics": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "宿舍衣柜塞不下？这箱子能折",
+        "channel": "小红书笔记"
+      }
+    },
+    {
+      "platform": "京东",
+      "name": "纯棉宽松短袖 T 恤",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "categoryWord": true,
+        "paramPoint": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "纯棉短袖T恤 260克重磅 通勤居家 四色可选",
+        "channel": "详情页短文案"
+      }
+    },
+    {
+      "platform": "小红书",
+      "name": "桌面分格收纳盒",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "topics": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "桌面乱成一团？五格收纳盒来拆解",
+        "channel": "小红书笔记"
+      }
+    },
+    {
+      "platform": "拼多多",
+      "name": "纯棉宽松短袖 T 恤",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "categoryWord": true,
+        "paramPoint": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "纯棉宽松短袖T恤260克重磅纯棉日常通勤居家",
+        "channel": "商品短描述"
+      }
+    },
+    {
+      "platform": "淘宝 / 天猫",
+      "name": "纯棉宽松短袖 T 恤",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "categoryWord": true,
+        "paramPoint": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "通勤居家纯棉短袖T恤 260克重磅 宽松落肩",
+        "channel": "详情页短文案"
+      }
+    },
+    {
+      "platform": "抖音电商",
+      "name": "纯棉宽松短袖 T 恤",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "hookLen": true,
+        "hookStyle": true,
+        "voiceLen": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "早上出门套上这件260克纯棉T",
+        "channel": "抖音口播 15 秒"
+      }
+    },
+    {
+      "platform": "京东",
+      "name": "弹力直筒牛仔裤",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "categoryWord": false,
+        "paramPoint": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "弹力直筒牛仔裤 女通勤 高腰 26-34码",
+        "channel": "详情页短文案"
+      }
+    },
+    {
+      "platform": "淘宝 / 天猫",
+      "name": "弹力直筒牛仔裤",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "categoryWord": false,
+        "paramPoint": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "通勤直筒牛仔裤 微弹不紧绷 26到34码",
+        "channel": "详情页短文案"
+      }
+    },
+    {
+      "platform": "小红书",
+      "name": "纯棉宽松短袖 T 恤",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "topics": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "通勤居家都能穿的纯棉T",
+        "channel": "小红书笔记"
+      }
+    },
+    {
+      "platform": "抖音电商",
+      "name": "弹力直筒牛仔裤",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "hookLen": true,
+        "hookStyle": true,
+        "voiceLen": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "通勤赶时间，直筒牛仔裤一套就走",
+        "channel": "抖音口播 15 秒"
+      }
+    },
+    {
+      "platform": "拼多多",
+      "name": "弹力直筒牛仔裤",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "categoryWord": false,
+        "paramPoint": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "通勤弹力直筒牛仔裤高腰26到34码",
+        "channel": "商品短描述"
+      }
+    },
+    {
+      "platform": "小红书",
+      "name": "弹力直筒牛仔裤",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "topics": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "早八通勤穿这条直筒不紧绷",
+        "channel": "小红书笔记"
+      }
+    },
+    {
+      "platform": "拼多多",
+      "name": "便携折叠伞",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "categoryWord": true,
+        "paramPoint": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "便携折叠伞八骨抗风黑胶防晒通勤旅行折叠伞",
+        "channel": "商品短描述"
+      }
+    },
+    {
+      "platform": "京东",
+      "name": "便携折叠伞",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "categoryWord": true,
+        "paramPoint": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "便携折叠伞 通勤旅行 八骨抗风 22厘米 黑色",
+        "channel": "详情页短文案"
+      }
+    },
+    {
+      "platform": "淘宝 / 天猫",
+      "name": "便携折叠伞",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "categoryWord": true,
+        "paramPoint": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "通勤路上遇阵雨 八骨折叠伞 黑胶防晒",
+        "channel": "详情页短文案"
+      }
+    },
+    {
+      "platform": "小红书",
+      "name": "便携折叠伞",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "topics": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "通勤包里塞一把，22厘米不占地",
+        "channel": "小红书笔记"
+      }
+    },
+    {
+      "platform": "京东",
+      "name": "冷萃咖啡液 10 条装",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "categoryWord": true,
+        "paramPoint": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "冷萃咖啡液 零糖零脂 10条 办公室 20毫升",
+        "channel": "详情页短文案"
+      }
+    },
+    {
+      "platform": "淘宝 / 天猫",
+      "name": "冷萃咖啡液 10 条装",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "categoryWord": true,
+        "paramPoint": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "办公室犯困来一条冷萃咖啡液 10 条装",
+        "channel": "详情页短文案"
+      }
+    },
+    {
+      "platform": "抖音电商",
+      "name": "便携折叠伞",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "hookLen": true,
+        "hookStyle": true,
+        "voiceLen": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "通勤包里塞它，22厘米不占地",
+        "channel": "抖音口播 15 秒"
+      }
+    },
+    {
+      "platform": "拼多多",
+      "name": "每日坚果混合装",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "categoryWord": true,
+        "paramPoint": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "每日坚果混合装办公室零食独立小包25克",
+        "channel": "商品短描述"
+      }
+    },
+    {
+      "platform": "淘宝 / 天猫",
+      "name": "每日坚果混合装",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "categoryWord": true,
+        "paramPoint": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "办公室下午加餐 每日坚果混合装 独立小包 25克",
+        "channel": "详情页短文案"
+      }
+    },
+    {
+      "platform": "拼多多",
+      "name": "冷萃咖啡液 10 条装",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "categoryWord": true,
+        "paramPoint": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "冷萃咖啡液10条装办公室健身人群日常冲泡",
+        "channel": "商品短描述"
+      }
+    },
+    {
+      "platform": "京东",
+      "name": "每日坚果混合装",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "categoryWord": true,
+        "paramPoint": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "每日坚果混合装 独立小包 办公室零食 25克",
+        "channel": "详情页短文案"
+      }
+    },
+    {
+      "platform": "小红书",
+      "name": "冷萃咖啡液 10 条装",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "topics": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "早上工位冲一条冷萃咖啡",
+        "channel": "小红书笔记"
+      }
+    },
+    {
+      "platform": "抖音电商",
+      "name": "冷萃咖啡液 10 条装",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "hookLen": true,
+        "hookStyle": true,
+        "voiceLen": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "办公室冲一杯冷萃咖啡液",
+        "channel": "抖音口播 15 秒"
+      }
+    },
+    {
+      "platform": "京东",
+      "name": "氨基酸洁面乳",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "categoryWord": true,
+        "paramPoint": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "氨基酸洁面乳 敏感肌日常清洁 120克装",
+        "channel": "详情页短文案"
+      }
+    },
+    {
+      "platform": "抖音电商",
+      "name": "每日坚果混合装",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "hookLen": true,
+        "hookStyle": true,
+        "voiceLen": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "办公室下午饿？来包每日坚果",
+        "channel": "抖音口播 15 秒"
+      }
+    },
+    {
+      "platform": "拼多多",
+      "name": "氨基酸洁面乳",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "categoryWord": true,
+        "paramPoint": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "氨基酸洁面乳敏感肌日常清洁120克装",
+        "channel": "商品短描述"
+      }
+    },
+    {
+      "platform": "淘宝 / 天猫",
+      "name": "氨基酸洁面乳",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "categoryWord": true,
+        "paramPoint": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "早上洗脸怕紧绷 氨基酸洁面乳 敏感肌日常清洁 120克",
+        "channel": "详情页短文案"
+      }
+    },
+    {
+      "platform": "小红书",
+      "name": "每日坚果混合装",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "topics": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "办公室下午饿了，我掏出一小包",
+        "channel": "小红书笔记"
+      }
+    },
+    {
+      "platform": "抖音电商",
+      "name": "氨基酸洁面乳",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "hookLen": true,
+        "hookStyle": true,
+        "voiceLen": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "早上赶时间洗脸，这支够快",
+        "channel": "抖音口播 15 秒"
+      }
+    },
+    {
+      "platform": "小红书",
+      "name": "氨基酸洁面乳",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "topics": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "早上赶时间洗脸，这支我随手一挤",
+        "channel": "小红书笔记"
+      }
+    },
+    {
+      "platform": "淘宝 / 天猫",
+      "name": "物理防晒霜 SPF50",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "categoryWord": true,
+        "paramPoint": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "户外通勤 物理防晒霜 SPF50 50毫升",
+        "channel": "详情页短文案"
+      }
+    },
+    {
+      "platform": "拼多多",
+      "name": "物理防晒霜 SPF50",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "categoryWord": true,
+        "paramPoint": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "物理防晒霜SPF50户外通勤50毫升装",
+        "channel": "商品短描述"
+      }
+    },
+    {
+      "platform": "京东",
+      "name": "物理防晒霜 SPF50",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "categoryWord": true,
+        "paramPoint": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "物理防晒霜 SPF50 户外通勤 50ml",
+        "channel": "详情页短文案"
+      }
+    },
+    {
+      "platform": "京东",
+      "name": "香薰蜡烛 200g",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "categoryWord": true,
+        "paramPoint": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "香薰蜡烛 大豆蜡 居家放松 200g",
+        "channel": "详情页短文案"
+      }
+    },
+    {
+      "platform": "小红书",
+      "name": "物理防晒霜 SPF50",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "topics": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "出门爬山前先涂它",
+        "channel": "小红书笔记"
+      }
+    },
+    {
+      "platform": "抖音电商",
+      "name": "物理防晒霜 SPF50",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "hookLen": true,
+        "hookStyle": true,
+        "voiceLen": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "出门前涂它，物理防晒不泛白",
+        "channel": "抖音口播 15 秒"
+      }
+    },
+    {
+      "platform": "淘宝 / 天猫",
+      "name": "香薰蜡烛 200g",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "categoryWord": true,
+        "paramPoint": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "香薰蜡烛 居家放松 大豆蜡 200g",
+        "channel": "详情页短文案"
+      }
+    },
+    {
+      "platform": "拼多多",
+      "name": "香薰蜡烛 200g",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "categoryWord": true,
+        "paramPoint": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "居家放松香薰蜡烛200g大豆蜡棉芯燃烧约40小时",
+        "channel": "商品短描述"
+      }
+    },
+    {
+      "platform": "抖音电商",
+      "name": "香薰蜡烛 200g",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "hookLen": true,
+        "hookStyle": true,
+        "voiceLen": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "下班回家点个香薰蜡烛",
+        "channel": "抖音口播 15 秒"
+      }
+    },
+    {
+      "platform": "淘宝 / 天猫",
+      "name": "藤编收纳篮",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "categoryWord": false,
+        "paramPoint": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "玄关进门先放钥匙 藤编收纳篮 内衬可拆洗 三种尺寸",
+        "channel": "详情页短文案"
+      }
+    },
+    {
+      "platform": "小红书",
+      "name": "香薰蜡烛 200g",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "topics": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "下班点香薰蜡烛放松",
+        "channel": "小红书笔记"
+      }
+    },
+    {
+      "platform": "拼多多",
+      "name": "藤编收纳篮",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "categoryWord": false,
+        "paramPoint": false,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "玄关放藤编收纳篮进门钥匙不乱放",
+        "channel": "商品短描述"
+      }
+    },
+    {
+      "platform": "抖音电商",
+      "name": "藤编收纳篮",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "hookLen": true,
+        "hookStyle": true,
+        "voiceLen": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "玄关一进门，钥匙终于有地方放",
+        "channel": "抖音口播 15 秒"
+      }
+    },
+    {
+      "platform": "淘宝 / 天猫",
+      "name": "轻量雨衣",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "categoryWord": false,
+        "paramPoint": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "骑行徒步轻量雨衣 压胶防水 约200克 带收纳袋",
+        "channel": "详情页短文案"
+      }
+    },
+    {
+      "platform": "京东",
+      "name": "轻量雨衣",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "categoryWord": false,
+        "paramPoint": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "骑行徒步遇上小雨，轻量雨衣整件约200克带收纳袋",
+        "channel": "详情页短文案"
+      }
+    },
+    {
+      "platform": "拼多多",
+      "name": "轻量雨衣",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "categoryWord": false,
+        "paramPoint": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "轻量雨衣骑行徒步男女款约200克压胶防水带收纳袋帽檐可调",
+        "channel": "商品短描述"
+      }
+    },
+    {
+      "platform": "京东",
+      "name": "藤编收纳篮",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "categoryWord": false,
+        "paramPoint": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "藤编收纳篮 手工藤编 玄关客厅 三种尺寸可叠放",
+        "channel": "详情页短文案"
+      }
+    },
+    {
+      "platform": "小红书",
+      "name": "藤编收纳篮",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "topics": false,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "玄关乱？藤编收纳篮随手一放就整齐",
+        "channel": "小红书笔记"
+      }
+    },
+    {
+      "platform": "抖音电商",
+      "name": "轻量雨衣",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "hookLen": true,
+        "hookStyle": true,
+        "voiceLen": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "下雨骑车徒步，轻量雨衣随身带",
+        "channel": "抖音口播 15 秒"
+      }
+    },
+    {
+      "platform": "拼多多",
+      "name": "砂锅 3.5L",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "categoryWord": true,
+        "paramPoint": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "砂锅3.5L陶土煲汤锅家用明火电陶炉适用",
+        "channel": "商品短描述"
+      }
+    },
+    {
+      "platform": "京东",
+      "name": "砂锅 3.5L",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "categoryWord": true,
+        "paramPoint": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "砂锅 陶土 家庭煲汤 明火电陶炉 3.5L",
+        "channel": "详情页短文案"
+      }
+    },
+    {
+      "platform": "小红书",
+      "name": "轻量雨衣",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "topics": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "骑行遇雨，我掏出200克雨衣",
+        "channel": "小红书笔记"
+      }
+    },
+    {
+      "platform": "抖音电商",
+      "name": "砂锅 3.5L",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "hookLen": true,
+        "hookStyle": true,
+        "voiceLen": false,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "周末在家煲汤，3.5L砂锅够全家喝",
+        "channel": "抖音口播 15 秒"
+      }
+    },
+    {
+      "platform": "淘宝 / 天猫",
+      "name": "砂锅 3.5L",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "categoryWord": true,
+        "paramPoint": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "家庭煲汤砂锅 3.5L 陶土耐高温 明火电陶炉可用",
+        "channel": "详情页短文案"
+      }
+    },
+    {
+      "platform": "小红书",
+      "name": "砂锅 3.5L",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "topics": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "周末在家煲一锅汤，3.5L够全家喝",
+        "channel": "小红书笔记"
+      }
+    },
+    {
+      "platform": "淘宝 / 天猫",
+      "name": "不粘煎锅 28cm",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "categoryWord": true,
+        "paramPoint": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "日常做饭不粘煎锅 28cm 木柄防烫",
+        "channel": "详情页短文案"
+      }
+    },
+    {
+      "platform": "京东",
+      "name": "不粘煎锅 28cm",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "categoryWord": true,
+        "paramPoint": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "燃气电磁炉通用 28cm不粘煎锅 居家日常",
+        "channel": "详情页短文案"
+      }
+    },
+    {
+      "platform": "抖音电商",
+      "name": "不粘煎锅 28cm",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "hookLen": true,
+        "hookStyle": true,
+        "voiceLen": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "早上煎蛋不粘，28cm不粘煎锅",
+        "channel": "抖音口播 15 秒"
+      }
+    },
+    {
+      "platform": "拼多多",
+      "name": "不粘煎锅 28cm",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "categoryWord": true,
+        "paramPoint": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "不粘煎锅28cm家用煎蛋炒菜燃气电磁炉通用",
+        "channel": "商品短描述"
+      }
+    },
+    {
+      "platform": "小红书",
+      "name": "不粘煎锅 28cm",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "topics": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "下班回家做饭，锅还热着",
+        "channel": "小红书笔记"
+      }
+    },
+    {
+      "platform": "淘宝 / 天猫",
+      "name": "硅胶铲套装",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "categoryWord": true,
+        "paramPoint": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "日常炒菜一套够 硅胶铲勺刷 木柄三件",
+        "channel": "详情页短文案"
+      }
+    },
+    {
+      "platform": "拼多多",
+      "name": "硅胶铲套装",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "categoryWord": true,
+        "paramPoint": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "硅胶铲套装厨房烹饪木柄铲勺刷三件居家日常",
+        "channel": "商品短描述"
+      }
+    },
+    {
+      "platform": "京东",
+      "name": "硅胶铲套装",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "categoryWord": true,
+        "paramPoint": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "硅胶铲套装 食品级硅胶 厨房烹饪 三件套 木柄",
+        "channel": "详情页短文案"
+      }
+    },
+    {
+      "platform": "抖音电商",
+      "name": "硅胶铲套装",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "hookLen": true,
+        "hookStyle": true,
+        "voiceLen": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "炒菜换铲不刮锅，这套够用",
+        "channel": "抖音口播 15 秒"
+      }
+    },
+    {
+      "platform": "小红书",
+      "name": "硅胶铲套装",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "topics": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "周末下厨，硅胶铲翻面不刮锅",
+        "channel": "小红书笔记"
+      }
+    },
+    {
+      "platform": "淘宝 / 天猫",
+      "name": "儿童保温饭盒",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "categoryWord": false,
+        "paramPoint": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "小学生带饭三层分格保温饭盒",
+        "channel": "详情页短文案"
+      }
+    },
+    {
+      "platform": "拼多多",
+      "name": "儿童保温饭盒",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "categoryWord": false,
+        "paramPoint": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "小学生带饭三层分格保温饭盒304内胆密封防漏",
+        "channel": "商品短描述"
+      }
+    },
+    {
+      "platform": "京东",
+      "name": "儿童保温饭盒",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "categoryWord": false,
+        "paramPoint": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "小学生带饭 儿童保温饭盒 304内胆 三层分格 配保温袋",
+        "channel": "详情页短文案"
+      }
+    },
+    {
+      "platform": "淘宝 / 天猫",
+      "name": "婴儿棉柔巾 6 包",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "categoryWord": false,
+        "paramPoint": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "新生儿家庭囤货 婴儿棉柔巾6包 干湿两用 每包100抽",
+        "channel": "详情页短文案"
+      }
+    },
+    {
+      "platform": "小红书",
+      "name": "儿童保温饭盒",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "topics": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "早上装好饭，中午还温着",
+        "channel": "小红书笔记"
+      }
+    },
+    {
+      "platform": "拼多多",
+      "name": "婴儿棉柔巾 6 包",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "categoryWord": false,
+        "paramPoint": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "婴儿棉柔巾干湿两用新生儿洗脸巾纯棉100抽6包",
+        "channel": "商品短描述"
+      }
+    },
+    {
+      "platform": "京东",
+      "name": "婴儿棉柔巾 6 包",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "categoryWord": false,
+        "paramPoint": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "婴儿棉柔巾 纯棉干湿两用 新生儿 6包100抽",
+        "channel": "详情页短文案"
+      }
+    },
+    {
+      "platform": "抖音电商",
+      "name": "儿童保温饭盒",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "hookLen": true,
+        "hookStyle": true,
+        "voiceLen": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "早上装好饭菜，中午还温着",
+        "channel": "抖音口播 15 秒"
+      }
+    },
+    {
+      "platform": "抖音电商",
+      "name": "婴儿棉柔巾 6 包",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "hookLen": true,
+        "hookStyle": true,
+        "voiceLen": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "新生儿洗脸擦嘴，一包搞定",
+        "channel": "抖音口播 15 秒"
+      }
+    },
+    {
+      "platform": "淘宝 / 天猫",
+      "name": "宠物梳毛刷",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "categoryWord": true,
+        "paramPoint": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "居家给猫狗梳毛 宠物梳毛刷 圆头针 中长毛适用",
+        "channel": "详情页短文案"
+      }
+    },
+    {
+      "platform": "京东",
+      "name": "宠物梳毛刷",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "categoryWord": true,
+        "paramPoint": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "宠物梳毛刷 一键退毛 养猫养狗家庭 中长毛适用",
+        "channel": "详情页短文案"
+      }
+    },
+    {
+      "platform": "拼多多",
+      "name": "宠物梳毛刷",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "categoryWord": true,
+        "paramPoint": false,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "宠物梳毛刷猫咪狗狗一键退毛梳中长毛居家日常",
+        "channel": "商品短描述"
+      }
+    },
+    {
+      "platform": "抖音电商",
+      "name": "宠物梳毛刷",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "hookLen": true,
+        "hookStyle": true,
+        "voiceLen": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "给猫梳毛它不躲了",
+        "channel": "抖音口播 15 秒"
+      }
+    },
+    {
+      "platform": "淘宝 / 天猫",
+      "name": "猫抓板瓦楞纸",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "categoryWord": true,
+        "paramPoint": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "猫抓板瓦楞纸 居家日常 双面可用 50×25",
+        "channel": "详情页短文案"
+      }
+    },
+    {
+      "platform": "小红书",
+      "name": "宠物梳毛刷",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "topics": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "沙发梳毛，猫掉毛少一半",
+        "channel": "小红书笔记"
+      }
+    },
+    {
+      "platform": "京东",
+      "name": "猫抓板瓦楞纸",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": false,
+        "categoryWord": true,
+        "paramPoint": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "猫抓板瓦楞纸 高密度双面 养猫家庭居家 50×25",
+        "channel": "详情页短文案"
+      }
+    },
+    {
+      "platform": "拼多多",
+      "name": "猫抓板瓦楞纸",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "categoryWord": true,
+        "paramPoint": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "猫抓板瓦楞纸高密度双面用50×25养猫家庭日常",
+        "channel": "商品短描述"
+      }
+    },
+    {
+      "platform": "抖音电商",
+      "name": "猫抓板瓦楞纸",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "hookLen": true,
+        "hookStyle": true,
+        "voiceLen": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "猫抓板双面用，居家磨爪不占地",
+        "channel": "抖音口播 15 秒"
+      }
+    },
+    {
+      "platform": "小红书",
+      "name": "猫抓板瓦楞纸",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "topics": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "猫在家没事干？抓板来救场",
+        "channel": "小红书笔记"
+      }
+    },
+    {
+      "platform": "京东",
+      "name": "机械键盘 87 键",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "categoryWord": true,
+        "paramPoint": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "机械键盘 87键 PBT键帽 办公游戏 三模连接【热插拔】",
+        "channel": "详情页短文案"
+      }
+    },
+    {
+      "platform": "淘宝 / 天猫",
+      "name": "机械键盘 87 键",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "categoryWord": true,
+        "paramPoint": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "87键机械键盘 办公游戏 热插拔轴座 PBT键帽",
+        "channel": "详情页短文案"
+      }
+    },
+    {
+      "platform": "拼多多",
+      "name": "机械键盘 87 键",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "categoryWord": true,
+        "paramPoint": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "机械键盘87键三模连接办公游戏热插拔轴座",
+        "channel": "商品短描述"
+      }
+    },
+    {
+      "platform": "小红书",
+      "name": "婴儿棉柔巾 6 包",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "topics": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "给宝宝擦脸时我最安心",
+        "channel": "小红书笔记"
+      }
+    },
+    {
+      "platform": "京东",
+      "name": "便携蓝牙音箱",
+      "ok": true,
+      "checks": {
+        "titleLen": false,
+        "styleDiversity": true,
+        "categoryWord": true,
+        "paramPoint": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "便携蓝牙音箱 IPX7防水 户外居家 12小时续航 蓝牙5.3",
+        "channel": "详情页短文案"
+      }
+    },
+    {
+      "platform": "淘宝 / 天猫",
+      "name": "便携蓝牙音箱",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "categoryWord": true,
+        "paramPoint": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "户外居家便携蓝牙音箱 IPX7防水 续航12小时",
+        "channel": "详情页短文案"
+      }
+    },
+    {
+      "platform": "抖音电商",
+      "name": "机械键盘 87 键",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "hookLen": true,
+        "hookStyle": true,
+        "voiceLen": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "加班敲到深夜也不吵同事",
+        "channel": "抖音口播 15 秒"
+      }
+    },
+    {
+      "platform": "抖音电商",
+      "name": "便携蓝牙音箱",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "hookLen": true,
+        "hookStyle": true,
+        "voiceLen": false,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "浴室放歌不怕溅水，就带它",
+        "channel": "抖音口播 15 秒"
+      }
+    },
+    {
+      "platform": "拼多多",
+      "name": "便携蓝牙音箱",
+      "ok": true,
+      "checks": {
+        "titleLen": false,
+        "styleDiversity": true,
+        "categoryWord": true,
+        "paramPoint": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "户外居家便携蓝牙音箱IPX7防水12小时续航蓝牙5.3双机串联",
+        "channel": "商品短描述"
+      }
+    },
+    {
+      "platform": "小红书",
+      "name": "机械键盘 87 键",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "topics": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "桌面办公打字，87键顺手了",
+        "channel": "小红书笔记"
+      }
+    },
+    {
+      "platform": "淘宝 / 天猫",
+      "name": "护眼台灯",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "categoryWord": true,
+        "paramPoint": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "书桌学习办公 护眼台灯 国AA级照度 三档色温触控调光",
+        "channel": "详情页短文案"
+      }
+    },
+    {
+      "platform": "小红书",
+      "name": "便携蓝牙音箱",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "topics": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "浴室做饭都带它，水溅不怕",
+        "channel": "小红书笔记"
+      }
+    },
+    {
+      "platform": "抖音电商",
+      "name": "护眼台灯",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "hookLen": true,
+        "hookStyle": true,
+        "voiceLen": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "晚上写作业，灯别只亮不护眼",
+        "channel": "抖音口播 15 秒"
+      }
+    },
+    {
+      "platform": "京东",
+      "name": "护眼台灯",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "categoryWord": true,
+        "paramPoint": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "护眼台灯 学生办公 国AA级照度 三档色温 触控调光",
+        "channel": "详情页短文案"
+      }
+    },
+    {
+      "platform": "拼多多",
+      "name": "护眼台灯",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "categoryWord": true,
+        "paramPoint": false,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "护眼台灯学生办公书桌国AA级照度触控调光",
+        "channel": "商品短描述"
+      }
+    },
+    {
+      "platform": "小红书",
+      "name": "护眼台灯",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "topics": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "晚自习回家开灯写作业",
+        "channel": "小红书笔记"
+      }
+    },
+    {
+      "platform": "京东",
+      "name": "记忆棉颈枕",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "categoryWord": true,
+        "paramPoint": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "通勤出差记忆棉颈枕 可拆洗带收纳袋",
+        "channel": "详情页短文案"
+      }
+    },
+    {
+      "platform": "淘宝 / 天猫",
+      "name": "记忆棉颈枕",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "categoryWord": true,
+        "paramPoint": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "通勤路上靠着歇 记忆棉颈枕 慢回弹 带收纳袋",
+        "channel": "详情页短文案"
+      }
+    },
+    {
+      "platform": "拼多多",
+      "name": "记忆棉颈枕",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "categoryWord": true,
+        "paramPoint": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "记忆棉颈枕通勤出差便携收纳袋",
+        "channel": "商品短描述"
+      }
+    },
+    {
+      "platform": "抖音电商",
+      "name": "记忆棉颈枕",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "hookLen": true,
+        "hookStyle": true,
+        "voiceLen": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "通勤路上脖子终于有处靠",
+        "channel": "抖音口播 15 秒"
+      }
+    },
+    {
+      "platform": "小红书",
+      "name": "记忆棉颈枕",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "topics": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "通勤路上靠它睡了一路",
+        "channel": "小红书笔记"
+      }
+    },
+    {
+      "platform": "京东",
+      "name": "折叠露营椅",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "categoryWord": true,
+        "paramPoint": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "露营野餐折叠椅 铝合金支架 承重120公斤 带杯架",
+        "channel": "详情页短文案"
+      }
+    },
+    {
+      "platform": "抖音电商",
+      "name": "折叠露营椅",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "hookLen": true,
+        "hookStyle": true,
+        "voiceLen": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "露营坐下就不想站？这把椅稳",
+        "channel": "抖音口播 15 秒"
+      }
+    },
+    {
+      "platform": "淘宝 / 天猫",
+      "name": "折叠露营椅",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "categoryWord": true,
+        "paramPoint": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "周末露营 折叠露营椅 铝合金支架 承重120公斤",
+        "channel": "详情页短文案"
+      }
+    },
+    {
+      "platform": "淘宝 / 天猫",
+      "name": "户外保温壶 1.2L",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "categoryWord": false,
+        "paramPoint": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "露营长途自驾 户外保温壶 316内胆 1.2L",
+        "channel": "详情页短文案"
+      }
+    },
+    {
+      "platform": "拼多多",
+      "name": "折叠露营椅",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "categoryWord": true,
+        "paramPoint": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "折叠露营椅铝合金支架承重120公斤野餐椅带杯架",
+        "channel": "商品短描述"
+      }
+    },
+    {
+      "platform": "小红书",
+      "name": "折叠露营椅",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "topics": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "露营野餐，这把椅子折起来38厘米",
+        "channel": "小红书笔记"
+      }
+    },
+    {
+      "platform": "京东",
+      "name": "户外保温壶 1.2L",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "categoryWord": false,
+        "paramPoint": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "户外保温壶 316内胆 露营长途自驾 1.2L",
+        "channel": "详情页短文案"
+      }
+    },
+    {
+      "platform": "拼多多",
+      "name": "户外保温壶 1.2L",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "categoryWord": false,
+        "paramPoint": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "露营自驾带1.2L保温壶316内胆保温12小时",
+        "channel": "商品短描述"
+      }
+    },
+    {
+      "platform": "抖音电商",
+      "name": "户外保温壶 1.2L",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "hookLen": true,
+        "hookStyle": true,
+        "voiceLen": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "露营带它，12小时还冒热气",
+        "channel": "抖音口播 15 秒"
+      }
+    },
+    {
+      "platform": "淘宝 / 天猫",
+      "name": "亚麻拖鞋",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "categoryWord": true,
+        "paramPoint": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "居家待客备亚麻拖鞋 亚麻鞋面 EVA防滑底",
+        "channel": "详情页短文案"
+      }
+    },
+    {
+      "platform": "小红书",
+      "name": "户外保温壶 1.2L",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "topics": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "露营烧水太慢？保温壶12小时还热",
+        "channel": "小红书笔记"
+      }
+    },
+    {
+      "platform": "京东",
+      "name": "亚麻拖鞋",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "categoryWord": true,
+        "paramPoint": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "亚麻拖鞋 亚麻鞋面 EVA防滑底 居家酒店 四季可用",
+        "channel": "详情页短文案"
+      }
+    },
+    {
+      "platform": "拼多多",
+      "name": "亚麻拖鞋",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "categoryWord": true,
+        "paramPoint": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "亚麻拖鞋居家酒店四季可穿亚麻拖鞋",
+        "channel": "商品短描述"
+      }
+    },
+    {
+      "platform": "抖音电商",
+      "name": "亚麻拖鞋",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "hookLen": true,
+        "hookStyle": true,
+        "voiceLen": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "洗完澡踩哪双拖鞋不滑脚",
+        "channel": "抖音口播 15 秒"
+      }
+    },
+    {
+      "platform": "小红书",
+      "name": "亚麻拖鞋",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "topics": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "洗完澡踩上亚麻拖鞋那一下",
+        "channel": "小红书笔记"
+      }
+    },
+    {
+      "platform": "京东",
+      "name": "香氛洗衣凝珠",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "categoryWord": false,
+        "paramPoint": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "香氛洗衣凝珠 家庭洗衣 30颗 一颗一桶 留香72小时",
+        "channel": "详情页短文案"
+      }
+    },
+    {
+      "platform": "抖音电商",
+      "name": "香氛洗衣凝珠",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "hookLen": true,
+        "hookStyle": true,
+        "voiceLen": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "洗衣别凭感觉倒，一颗刚好一桶",
+        "channel": "抖音口播 15 秒"
+      }
+    },
+    {
+      "platform": "拼多多",
+      "name": "香氛洗衣凝珠",
+      "ok": true,
+      "checks": {
+        "titleLen": false,
+        "styleDiversity": true,
+        "categoryWord": false,
+        "paramPoint": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "香氛洗衣凝珠30颗家庭洗衣一颗一桶冷水速溶留香72小时香氛洗衣凝珠",
+        "channel": "商品短描述"
+      }
+    },
+    {
+      "platform": "淘宝 / 天猫",
+      "name": "香氛洗衣凝珠",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "categoryWord": false,
+        "paramPoint": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "香氛洗衣凝珠 家庭洗衣 冷水速溶 30颗",
+        "channel": "详情页短文案"
+      }
+    },
+    {
+      "platform": "小红书",
+      "name": "香氛洗衣凝珠",
+      "ok": true,
+      "checks": {
+        "titleLen": true,
+        "styleDiversity": true,
+        "topics": true,
+        "channel": true,
+        "noBanned": true,
+        "completeness": true
+      },
+      "sample": {
+        "title": "洗衣时丢一颗就够了吗",
+        "channel": "小红书笔记"
+      }
+    }
+  ]
+}
