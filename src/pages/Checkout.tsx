@@ -38,11 +38,8 @@ export function Checkout() {
         {status && (
           <>
             <hr />
-            <div className="status-grid">
-              <div className="status-item"><span>AI</span><strong>{status.services.ai.label}</strong></div>
+            <div className="status-grid single">
               <div className="status-item"><span>支付</span><strong>{status.services.payment.label}</strong></div>
-              <div className="status-item"><span>登录</span><strong>{status.services.authentication.label}</strong></div>
-              <div className="status-item"><span>存储</span><strong>{status.services.storage.label}</strong></div>
             </div>
 
             {status.usage && (
