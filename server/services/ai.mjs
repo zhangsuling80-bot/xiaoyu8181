@@ -235,7 +235,19 @@ async function openaiCopy(input, image, options = {}) {
   const core = () => callModel(build(OUTPUT_CORE), 0.85, 1500);
   const detail = () => callModel(build(OUTPUT_DETAIL), 0.8, 1400);
 
-  const [firstCore, firstDetail] = await Promise.allSettled([core(), detail()]);
+  // 模型偶尔会返回被截断或不合法的 JSON（实测约 0.5%），这类错误重试一次即可。
+  /** @param {() => Promise<any>} fn */
+  const withRetry = async (fn) => {
+    try {
+      return await fn();
+    } catch (error) {
+      const code = /** @type {any} */ (error)?.code;
+      if (code === 'AI_BAD_OUTPUT' || code === 'AI_INCOMPLETE') return fn();
+      throw error;
+    }
+  };
+
+  const [firstCore, firstDetail] = await Promise.allSettled([withRetry(core), withRetry(detail)]);
   let coreData = firstCore.status === 'fulfilled' ? firstCore.value : null;
   let detailData = firstDetail.status === 'fulfilled' ? firstDetail.value : null;
 

@@ -59,8 +59,8 @@ const CATEGORIES = [
   },
   {
     label: '数码配件',
-    match: ['手机壳', '充电宝', '数据线', '耳机'],
-    core: ['手机壳', '保护壳', '配件'],
+    match: ['手机壳', '充电宝', '数据线', '耳机', '键盘', '鼠标', '充电器'],
+    core: ['手机壳', '保护壳', '键盘', '鼠标', '充电器', '配件'],
     scene: ['通勤', '办公', '出差'],
     attr: ['防摔', '磨砂', '轻薄', '磁吸'],
     people: ['男女', '学生'],
@@ -108,15 +108,24 @@ const CATEGORIES = [
 ];
 
 /**
- * 根据商品名识别品类，识别不到时给出通用兜底。
+ * 根据商品名识别品类：取「命中关键词最长」的品类，而不是第一个命中的。
+ * 否则「洗衣凝珠」会被单字「衣」判成服装、「6 包」会被「包」判成包袋。
  * @param {string} name
  * @returns {CategoryEntry}
  */
 export function detectCategory(name) {
   const text = String(name ?? '');
+  let best = null;
+  let bestLength = 0;
   for (const entry of CATEGORIES) {
-    if (entry.match.some((word) => text.includes(word))) return entry;
+    for (const word of entry.match) {
+      if (text.includes(word) && word.length > bestLength) {
+        best = entry;
+        bestLength = word.length;
+      }
+    }
   }
+  if (best) return best;
   return {
     label: '通用',
     match: [],
