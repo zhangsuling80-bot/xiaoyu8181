@@ -1,0 +1,825 @@
+{
+  "summary": {
+    "京东": {
+      "count": 24,
+      "naturalness": 3.375,
+      "specificity": 3.625,
+      "fit": 3.5833333333333335,
+      "overall": 3.527777777777778,
+      "good": 7,
+      "weak": 5
+    },
+    "抖音电商": {
+      "count": 24,
+      "naturalness": 3.7916666666666665,
+      "specificity": 3.8333333333333335,
+      "fit": 3.625,
+      "overall": 3.75,
+      "good": 11,
+      "weak": 1
+    },
+    "小红书": {
+      "count": 24,
+      "naturalness": 3.875,
+      "specificity": 4.041666666666667,
+      "fit": 3.625,
+      "overall": 3.847222222222222,
+      "good": 13,
+      "weak": 2
+    }
+  },
+  "results": [
+    {
+      "platform": "京东",
+      "name": "轻行随身帆布袋",
+      "title": "帆布袋 纯色帆布 通勤 上班族 单肩 内置小口袋",
+      "score": {
+        "naturalness": 3,
+        "specificity": 3,
+        "fit": 3,
+        "comment": "标题5缺材质不符合关键词式，未用【】标卖点，纯色重复多次"
+      }
+    },
+    {
+      "platform": "抖音电商",
+      "name": "轻行随身帆布袋",
+      "title": "通勤出门，轻行帆布袋随手拎",
+      "score": {
+        "naturalness": 4,
+        "specificity": 3,
+        "fit": 4,
+        "comment": "标题3只是罗列参数，不符合平台调性；全文缺尺寸、材质克重等可核实信息"
+      }
+    },
+    {
+      "platform": "京东",
+      "name": "316 不锈钢保温杯 500ml",
+      "title": "保温杯 316不锈钢 上班族 办公 500ml",
+      "score": {
+        "naturalness": 3,
+        "specificity": 4,
+        "fit": 3,
+        "comment": "卖点与详情反复出现「以商品页参数为准」共四次，违反平台限制，读起来像免责声明"
+      }
+    },
+    {
+      "platform": "小红书",
+      "name": "轻行随身帆布袋",
+      "title": "上班地铁里，轻行帆布袋不占地",
+      "score": {
+        "naturalness": 4,
+        "specificity": 3,
+        "fit": 4,
+        "comment": "场景真实，但缺尺寸材质支撑，“以参数为准”重复两次"
+      }
+    },
+    {
+      "platform": "抖音电商",
+      "name": "316 不锈钢保温杯 500ml",
+      "title": "上班路上单手开盖喝水，316不锈钢保温杯",
+      "score": {
+        "naturalness": 4,
+        "specificity": 4,
+        "fit": 4,
+        "comment": "卖点1夹带「参数以商品页为准」略显生硬，其余可用"
+      }
+    },
+    {
+      "platform": "小红书",
+      "name": "316 不锈钢保温杯 500ml",
+      "title": "早高峰地铁单手开盖喝水",
+      "score": {
+        "naturalness": 4,
+        "specificity": 5,
+        "fit": 4,
+        "comment": "标题3只是罗列参数，读不成句子，不符合小红书习惯"
+      }
+    },
+    {
+      "platform": "京东",
+      "name": "山野单丛乌龙茶 100g",
+      "title": "乌龙茶 山野单丛 办公室人群 自饮 100g",
+      "score": {
+        "naturalness": 4,
+        "specificity": 4,
+        "fit": 4,
+        "comment": "标题2漏品名；卖点5“规格明确”偏空泛，依据弱"
+      }
+    },
+    {
+      "platform": "抖音电商",
+      "name": "山野单丛乌龙茶 100g",
+      "title": "办公室泡茶嫌麻烦？独立小袋乌龙茶",
+      "score": {
+        "naturalness": 4,
+        "specificity": 4,
+        "fit": 3,
+        "comment": "标题3是关键词罗列、标题4无钩子，卖点五条句式雷同显机械"
+      }
+    },
+    {
+      "platform": "小红书",
+      "name": "山野单丛乌龙茶 100g",
+      "title": "办公室泡杯单丛，95度刚好",
+      "score": {
+        "naturalness": 4,
+        "specificity": 4,
+        "fit": 3,
+        "comment": "标题3像参数表不符合小红书，五个标题需选一条上架"
+      }
+    },
+    {
+      "platform": "抖音电商",
+      "name": "水洗棉四件套",
+      "title": "租房换床品，水洗棉四件套直接铺",
+      "score": {
+        "naturalness": 3,
+        "specificity": 4,
+        "fit": 4,
+        "comment": "卖点五条句式雷同像换皮，标题3只是关键词堆砌读不成句"
+      }
+    },
+    {
+      "platform": "京东",
+      "name": "水洗棉四件套",
+      "title": "四件套 水洗棉 A类标准 租房 家用 四件套 四条绑带 可机洗",
+      "score": {
+        "naturalness": 3,
+        "specificity": 3,
+        "fit": 3,
+        "comment": "卖点4语句残缺；标题末尾缺规格/颜色，部分依据偏空。"
+      }
+    },
+    {
+      "platform": "小红书",
+      "name": "水洗棉四件套",
+      "title": "租房第一晚铺上四件套，睡踏实了",
+      "score": {
+        "naturalness": 4,
+        "specificity": 4,
+        "fit": 4,
+        "comment": "标题3像参数罗列，缺少场景；其余可直接使用"
+      }
+    },
+    {
+      "platform": "京东",
+      "name": "手编细银手链",
+      "title": "手链 手工编织 女 日常 约3克 带延长链",
+      "score": {
+        "naturalness": 4,
+        "specificity": 4,
+        "fit": 4,
+        "comment": "卖点3「纹理细密、辨识度」缺事实依据，标题仅第5条用了【】格式"
+      }
+    },
+    {
+      "platform": "抖音电商",
+      "name": "手编细银手链",
+      "title": "约会戴细银手链，抬手就好看",
+      "score": {
+        "naturalness": 4,
+        "specificity": 4,
+        "fit": 4,
+        "comment": "标题3像参数罗列；全文“细银手链”“约3克”重复偏多，略显啰嗦"
+      }
+    },
+    {
+      "platform": "小红书",
+      "name": "手编细银手链",
+      "title": "约会前戴上这条手链，手腕不空也轻",
+      "score": {
+        "naturalness": 4,
+        "specificity": 4,
+        "fit": 4,
+        "comment": "标题3偏参数表，与小红书习惯略违和，其余可用"
+      }
+    },
+    {
+      "platform": "京东",
+      "name": "磨砂防摔手机壳",
+      "title": "手机壳 磨砂防摔 学生 通勤 四角气囊",
+      "score": {
+        "naturalness": 4,
+        "specificity": 4,
+        "fit": 4,
+        "comment": "详情三次重复“以商品页参数为准”，标题末尾缺颜色规格"
+      }
+    },
+    {
+      "platform": "小红书",
+      "name": "磨砂防摔手机壳",
+      "title": "通勤路上手机滑落，心一紧",
+      "score": {
+        "naturalness": 4,
+        "specificity": 5,
+        "fit": 4,
+        "comment": "标题3是关键词堆砌、读不成句；详情结尾“以参数为准”重复两次"
+      }
+    },
+    {
+      "platform": "京东",
+      "name": "65W 氮化镓充电器",
+      "title": "充电器 氮化镓 出差 65W双口快充 折叠插脚 黑色",
+      "score": {
+        "naturalness": 4,
+        "specificity": 4,
+        "fit": 4,
+        "comment": "「以商品页参数为准」重复三次，卖点5空泛无依据"
+      }
+    },
+    {
+      "platform": "抖音电商",
+      "name": "磨砂防摔手机壳",
+      "title": "通勤路上手机滑手？磨砂壳握得稳",
+      "score": {
+        "naturalness": 3,
+        "specificity": 4,
+        "fit": 3,
+        "comment": "标题3堆关键词不成句，卖点5拖参数免责尾巴，需小修"
+      }
+    },
+    {
+      "platform": "抖音电商",
+      "name": "65W 氮化镓充电器",
+      "title": "出差带一个就够，双口充电器",
+      "score": {
+        "naturalness": 4,
+        "specificity": 4,
+        "fit": 4,
+        "comment": "卖点5与卖点1意思重复，标题3只是在罗列参数"
+      }
+    },
+    {
+      "platform": "京东",
+      "name": "可折叠收纳箱",
+      "title": "收纳箱 可折叠 透明视窗 宿舍衣柜整理 带提手",
+      "score": {
+        "naturalness": 4,
+        "specificity": 4,
+        "fit": 4,
+        "comment": "标题末尾未放颜色或容量；卖点5只是重复卖点1和2的换皮；缺少材质和展开尺寸。"
+      }
+    },
+    {
+      "platform": "抖音电商",
+      "name": "可折叠收纳箱",
+      "title": "宿舍衣柜乱？可折叠收纳箱来分区",
+      "score": {
+        "naturalness": 4,
+        "specificity": 4,
+        "fit": 4,
+        "comment": "标题3以参数开头，缺少吸引点；卖点3“标称/以页面为准”偏书面"
+      }
+    },
+    {
+      "platform": "小红书",
+      "name": "可折叠收纳箱",
+      "title": "宿舍衣柜塞爆？这收纳箱能折",
+      "score": {
+        "naturalness": 4,
+        "specificity": 4,
+        "fit": 3,
+        "comment": "标题3像参数表、2/4/5缺具体场景，卖点重复讲视窗"
+      }
+    },
+    {
+      "platform": "小红书",
+      "name": "65W 氮化镓充电器",
+      "title": "出差前把充电器塞进小包，真省事",
+      "score": {
+        "naturalness": 4,
+        "specificity": 4,
+        "fit": 3,
+        "comment": "标题3写成参数表；“小一半”重复三次，缺具体尺寸与双口功率分配"
+      }
+    },
+    {
+      "platform": "京东",
+      "name": "纯棉宽松短袖 T 恤",
+      "title": "纯棉宽松短袖T恤 260克重磅 落肩版型 通勤居家",
+      "score": {
+        "naturalness": 3,
+        "specificity": 3,
+        "fit": 4,
+        "comment": "详情页反复出现“以商品页为准”和“通勤居家”，内容空泛且重复，建议精简"
+      }
+    },
+    {
+      "platform": "小红书",
+      "name": "纯棉宽松短袖 T 恤",
+      "title": "通勤穿这件纯棉短袖T恤真省心",
+      "score": {
+        "naturalness": 3,
+        "specificity": 3,
+        "fit": 3,
+        "comment": "标题5条都重复「纯棉短袖T恤」，第3条像参数表，不像小红书标题"
+      }
+    },
+    {
+      "platform": "抖音电商",
+      "name": "纯棉宽松短袖 T 恤",
+      "title": "通勤居家都能穿的纯棉宽松短袖 T 恤",
+      "score": {
+        "naturalness": 4,
+        "specificity": 4,
+        "fit": 3,
+        "comment": "标题3像参数罗列、标题1前8字没有钩子，不符合抖音口语化钩子的要求"
+      }
+    },
+    {
+      "platform": "京东",
+      "name": "便携折叠伞",
+      "title": "折叠伞 通勤族 通勤 便携 收纳22厘米",
+      "score": {
+        "naturalness": 3,
+        "specificity": 3,
+        "fit": 3,
+        "comment": "卖点中“防晒指数”“规格”是断句；标题“通勤”重复，且末尾缺颜色或规格"
+      }
+    },
+    {
+      "platform": "抖音电商",
+      "name": "便携折叠伞",
+      "title": "通勤包里塞把折叠伞，下雨不慌",
+      "score": {
+        "naturalness": 4,
+        "specificity": 3,
+        "fit": 4,
+        "comment": "标题3只是罗列参数，卖点5内容空泛，详情反复写免责表述，削弱了说服力。"
+      }
+    },
+    {
+      "platform": "抖音电商",
+      "name": "冷萃咖啡液 10 条装",
+      "title": "办公室冷萃咖啡液10条装",
+      "score": {
+        "naturalness": 4,
+        "specificity": 4,
+        "fit": 3,
+        "comment": "标题1、3堆参数词无钩子，不符抖音前8字要求"
+      }
+    },
+    {
+      "platform": "小红书",
+      "name": "便携折叠伞",
+      "title": "通勤包里塞把折叠伞，轻便不占地",
+      "score": {
+        "naturalness": 4,
+        "specificity": 4,
+        "fit": 3,
+        "comment": "标题3只是罗列参数，不符合小红书习惯，需要修改"
+      }
+    },
+    {
+      "platform": "京东",
+      "name": "冷萃咖啡液 10 条装",
+      "title": "冷萃咖啡液 10条装 办公室 健身 零糖零脂",
+      "score": {
+        "naturalness": 3,
+        "specificity": 4,
+        "fit": 3,
+        "comment": "卖点与详情重复堆叠同一卖点；以商品页参数为准用了三次，超出限一次"
+      }
+    },
+    {
+      "platform": "小红书",
+      "name": "冷萃咖啡液 10 条装",
+      "title": "早八办公室，一条冷萃咖啡液够清醒",
+      "score": {
+        "naturalness": 4,
+        "specificity": 5,
+        "fit": 4,
+        "comment": "标题3像参数表，且5条标题都重复产品全名"
+      }
+    },
+    {
+      "platform": "小红书",
+      "name": "每日坚果混合装",
+      "title": "办公室下午饿？抓一包混合坚果",
+      "score": {
+        "naturalness": 4,
+        "specificity": 5,
+        "fit": 4,
+        "comment": "标题4偏文艺，卖点稍重复"
+      }
+    },
+    {
+      "platform": "抖音电商",
+      "name": "每日坚果混合装",
+      "title": "下午茶拆一包每日坚果混合装",
+      "score": {
+        "naturalness": 4,
+        "specificity": 4,
+        "fit": 4,
+        "comment": "标题3只是罗列参数，读不成句子；六种坚果也没有列出名称"
+      }
+    },
+    {
+      "platform": "京东",
+      "name": "每日坚果混合装",
+      "title": "每日坚果混合装 独立小包25克 办公室零食",
+      "score": {
+        "naturalness": 3,
+        "specificity": 4,
+        "fit": 3,
+        "comment": "卖点重复写「独立小包」，「无添加盐焗」表述矛盾，两处依据都推给商品页"
+      }
+    },
+    {
+      "platform": "抖音电商",
+      "name": "氨基酸洁面乳",
+      "title": "早上赶时间洗脸，氨基酸洁面乳够省事",
+      "score": {
+        "naturalness": 4,
+        "specificity": 4,
+        "fit": 4,
+        "comment": "标题3是用参数罗列，不符合抖音口语化表达，需重写"
+      }
+    },
+    {
+      "platform": "京东",
+      "name": "氨基酸洁面乳",
+      "title": "洁面乳 氨基酸 敏感肌 日常清洁 120克",
+      "score": {
+        "naturalness": 3,
+        "specificity": 3,
+        "fit": 3,
+        "comment": "卖点大多只有利益点、缺少依据，「以商品页参数为准」重复出现，已超出平台允许的次数"
+      }
+    },
+    {
+      "platform": "京东",
+      "name": "香薰蜡烛 200g",
+      "title": "香薰蜡烛 大豆蜡棉芯居家放松 200g",
+      "score": {
+        "naturalness": 3,
+        "specificity": 4,
+        "fit": 4,
+        "comment": "标题4含动词短语不符关键词规范，详情3次「以商品页参数为准」显机械"
+      }
+    },
+    {
+      "platform": "抖音电商",
+      "name": "香薰蜡烛 200g",
+      "title": "下班回家点香薰蜡烛",
+      "score": {
+        "naturalness": 4,
+        "specificity": 4,
+        "fit": 4,
+        "comment": "标题3只是关键词罗列；卖点4的“喝完洗净”逻辑有误，蜡烛杯不能喝"
+      }
+    },
+    {
+      "platform": "小红书",
+      "name": "香薰蜡烛 200g",
+      "title": "下班点香薰蜡烛放松",
+      "score": {
+        "naturalness": 3,
+        "specificity": 3,
+        "fit": 3,
+        "comment": "标题和卖点反复重复\"香薰蜡烛\"；卖点3夹英文afterward；\"200g烧40小时\"像参数表"
+      }
+    },
+    {
+      "platform": "小红书",
+      "name": "氨基酸洁面乳",
+      "title": "敏感肌早八洗脸，这支氨基酸洁面乳挺稳",
+      "score": {
+        "naturalness": 4,
+        "specificity": 4,
+        "fit": 4,
+        "comment": "标题3写成参数表，卖点反复说不紧绷，各标题结尾都用同品名收尾"
+      }
+    },
+    {
+      "platform": "京东",
+      "name": "砂锅 3.5L",
+      "title": "砂锅 陶土耐高温 家庭煲汤 明火电陶炉 3.5L",
+      "score": {
+        "naturalness": 3,
+        "specificity": 4,
+        "fit": 4,
+        "comment": "卖点5整条是免责声明，详情重复出现“以商品页参数为准”"
+      }
+    },
+    {
+      "platform": "小红书",
+      "name": "砂锅 3.5L",
+      "title": "周末在家煲汤，这口砂锅刚好",
+      "score": {
+        "naturalness": 4,
+        "specificity": 4,
+        "fit": 4,
+        "comment": "标题2、3偏关键词式，其余场景感足，可用"
+      }
+    },
+    {
+      "platform": "抖音电商",
+      "name": "砂锅 3.5L",
+      "title": "周末在家用砂锅煲一锅老火汤",
+      "score": {
+        "naturalness": 4,
+        "specificity": 4,
+        "fit": 4,
+        "comment": "卖点2和5重复讲炉具适配，标题3只是罗列参数，缺少吸引人的钩子"
+      }
+    },
+    {
+      "platform": "京东",
+      "name": "不粘煎锅 28cm",
+      "title": "煎锅 不粘涂层 家庭日常做饭 28cm 燃气电磁炉适用",
+      "score": {
+        "naturalness": 3,
+        "specificity": 4,
+        "fit": 3,
+        "comment": "标题词序不统一，卖点反复用家庭日常做饭，详情多次以参数为准"
+      }
+    },
+    {
+      "platform": "抖音电商",
+      "name": "不粘煎锅 28cm",
+      "title": "早上煎蛋不粘底，28cm煎锅够用",
+      "score": {
+        "naturalness": 3,
+        "specificity": 4,
+        "fit": 3,
+        "comment": "标题3只是罗列参数；全文四次重复“以商品页参数为准”，说法生硬"
+      }
+    },
+    {
+      "platform": "小红书",
+      "name": "不粘煎锅 28cm",
+      "title": "下班回家用煎锅做晚饭，真省事",
+      "score": {
+        "naturalness": 4,
+        "specificity": 4,
+        "fit": 3,
+        "comment": "标题3只是参数罗列，卖点2/4仍像参数表，不符合小红书场景化要求"
+      }
+    },
+    {
+      "platform": "京东",
+      "name": "儿童保温饭盒",
+      "title": "儿童保温饭盒 304内胆 三层分格 小学生带饭",
+      "score": {
+        "naturalness": 4,
+        "specificity": 4,
+        "fit": 4,
+        "comment": "卖点5缺利益点，只是免责声明；标题未按规范以颜色或容量收尾"
+      }
+    },
+    {
+      "platform": "小红书",
+      "name": "儿童保温饭盒",
+      "title": "开学带饭，三层饭盒不串味",
+      "score": {
+        "naturalness": 4,
+        "specificity": 4,
+        "fit": 3,
+        "comment": "标题3是参数罗列，不符小红书；保温感受在四段里重复出现"
+      }
+    },
+    {
+      "platform": "抖音电商",
+      "name": "儿童保温饭盒",
+      "title": "带饭不怕洒的饭盒来了",
+      "score": {
+        "naturalness": 4,
+        "specificity": 3,
+        "fit": 4,
+        "comment": "标题3只是罗列参数，开头没有钩子；保温时长、容量等具体数字还需补充"
+      }
+    },
+    {
+      "platform": "抖音电商",
+      "name": "宠物梳毛刷",
+      "title": "在家给猫梳毛，毛絮飞得少了",
+      "score": {
+        "naturalness": 4,
+        "specificity": 4,
+        "fit": 4,
+        "comment": "标题3偏参数罗列，卖点与标题多处重复，略显换皮"
+      }
+    },
+    {
+      "platform": "京东",
+      "name": "宠物梳毛刷",
+      "title": "宠物梳毛刷 一键退毛 养猫养狗家庭 日常 居家",
+      "score": {
+        "naturalness": 4,
+        "specificity": 3,
+        "fit": 4,
+        "comment": "卖点5没有依据，\"以商品页参数为准\"在卖点、详情和社媒重复三次"
+      }
+    },
+    {
+      "platform": "小红书",
+      "name": "宠物梳毛刷",
+      "title": "养猫狗梳毛掉一地？试试一键退毛",
+      "score": {
+        "naturalness": 4,
+        "specificity": 4,
+        "fit": 3,
+        "comment": "标题3像关键词罗列，卖点与详情说法重复，建议合并去重"
+      }
+    },
+    {
+      "platform": "抖音电商",
+      "name": "机械键盘 87 键",
+      "title": "下班开黑先换87键机械键盘",
+      "score": {
+        "naturalness": 4,
+        "specificity": 4,
+        "fit": 3,
+        "comment": "标题3纯关键词罗列读不成句，不符合抖音口语要求"
+      }
+    },
+    {
+      "platform": "京东",
+      "name": "机械键盘 87 键",
+      "title": "机械键盘 87键 办公 游戏 三模连接",
+      "score": {
+        "naturalness": 4,
+        "specificity": 4,
+        "fit": 3,
+        "comment": "标题没按规定以颜色或容量结尾，5 条标题的卖点几乎重复，详情里又多次用「以商品页参数为准」"
+      }
+    },
+    {
+      "platform": "小红书",
+      "name": "机械键盘 87 键",
+      "title": "加班敲代码就靠这把87键键盘",
+      "score": {
+        "naturalness": 4,
+        "specificity": 4,
+        "fit": 4,
+        "comment": "标题3只是关键词罗列，缺少场景；其余标题与卖点基本可用"
+      }
+    },
+    {
+      "platform": "京东",
+      "name": "护眼台灯",
+      "title": "护眼台灯 学生办公 触控调光 三档色温 国AA级照度",
+      "score": {
+        "naturalness": 3,
+        "specificity": 3,
+        "fit": 4,
+        "comment": "五条标题几乎同词换序，卖点缺尺寸、材质等具体依据"
+      }
+    },
+    {
+      "platform": "小红书",
+      "name": "护眼台灯",
+      "title": "晚上写作业开这盏台灯",
+      "score": {
+        "naturalness": 4,
+        "specificity": 4,
+        "fit": 4,
+        "comment": "标题3只是参数堆砌；频闪、触控卖点在多处以同样说法重复"
+      }
+    },
+    {
+      "platform": "抖音电商",
+      "name": "护眼台灯",
+      "title": "晚上写作业开这盏护眼台灯",
+      "score": {
+        "naturalness": 3,
+        "specificity": 3,
+        "fit": 3,
+        "comment": "标题3是参数罗列，不符合平台要求；详情免责声明过多，读起来像法务稿，卖点偏空"
+      }
+    },
+    {
+      "platform": "京东",
+      "name": "记忆棉颈枕",
+      "title": "记忆棉颈枕 慢回弹 通勤出差 360度支撑 可拆洗",
+      "score": {
+        "naturalness": 3,
+        "specificity": 4,
+        "fit": 4,
+        "comment": "卖点1和5内容重复，标题缺少颜色、规格"
+      }
+    },
+    {
+      "platform": "抖音电商",
+      "name": "记忆棉颈枕",
+      "title": "通勤路上靠一靠，记忆棉颈枕",
+      "score": {
+        "naturalness": 4,
+        "specificity": 4,
+        "fit": 4,
+        "comment": "标题3只是参数罗列，不符合抖音习惯，需要替换"
+      }
+    },
+    {
+      "platform": "小红书",
+      "name": "记忆棉颈枕",
+      "title": "通勤路上靠它，脖子终于松了",
+      "score": {
+        "naturalness": 4,
+        "specificity": 4,
+        "fit": 4,
+        "comment": "标题3像参数罗列；360度支撑重复；尺寸重量未给具体数值"
+      }
+    },
+    {
+      "platform": "抖音电商",
+      "name": "折叠露营椅",
+      "title": "露营坐下就有杯架",
+      "score": {
+        "naturalness": 4,
+        "specificity": 4,
+        "fit": 3,
+        "comment": "标题3是参数罗列，标题4没有产品信息，不符合抖音的标题要求"
+      }
+    },
+    {
+      "platform": "京东",
+      "name": "折叠露营椅",
+      "title": "折叠露营椅 铝合金支架 承重120公斤 带杯架",
+      "score": {
+        "naturalness": 4,
+        "specificity": 4,
+        "fit": 4,
+        "comment": "卖点4、5空泛且有重复；详情页“以商品页参数为准”出现两次"
+      }
+    },
+    {
+      "platform": "小红书",
+      "name": "折叠露营椅",
+      "title": "露营野餐时，我带了折叠露营椅",
+      "score": {
+        "naturalness": 3,
+        "specificity": 4,
+        "fit": 3,
+        "comment": "标题3像参数表，标题5前8字没有场景，卖点与详情多次重复支架稳"
+      }
+    },
+    {
+      "platform": "抖音电商",
+      "name": "亚麻拖鞋",
+      "title": "洗完澡踩上这双亚麻拖鞋真舒服",
+      "score": {
+        "naturalness": 3,
+        "specificity": 4,
+        "fit": 3,
+        "comment": "卖点5重复拼凑、标题3罗列参数，不符口语钩子要求"
+      }
+    },
+    {
+      "platform": "京东",
+      "name": "亚麻拖鞋",
+      "title": "亚麻拖鞋 亚麻鞋面 EVA防滑底 居家酒店 四季可用",
+      "score": {
+        "naturalness": 3,
+        "specificity": 3,
+        "fit": 3,
+        "comment": "卖点5空泛，免责句重复，标题3/4开头不合规"
+      }
+    },
+    {
+      "platform": "小红书",
+      "name": "亚麻拖鞋",
+      "title": "洗完澡踩上亚麻拖鞋不冰脚",
+      "score": {
+        "naturalness": 4,
+        "specificity": 4,
+        "fit": 5,
+        "comment": "卖点句式雷同、“不闷/不打滑”反复出现，第3条有乱码字符"
+      }
+    },
+    {
+      "platform": "京东",
+      "name": "香氛洗衣凝珠",
+      "title": "洗衣凝珠 家庭洗衣 冷水速溶 30颗 留香72小时",
+      "score": {
+        "naturalness": 3,
+        "specificity": 3,
+        "fit": 4,
+        "comment": "标题缺【】卖点位、容量未收尾，卖点1与5重复"
+      }
+    },
+    {
+      "platform": "小红书",
+      "name": "香氛洗衣凝珠",
+      "title": "全家洗衣时，一颗就够一桶",
+      "score": {
+        "naturalness": 4,
+        "specificity": 4,
+        "fit": 4,
+        "comment": "标题3偏参数罗列，“一颗一桶、不用量”重复略多"
+      }
+    },
+    {
+      "platform": "抖音电商",
+      "name": "香氛洗衣凝珠",
+      "title": "洗衣服时扔一颗，留香72小时",
+      "score": {
+        "naturalness": 4,
+        "specificity": 4,
+        "fit": 4,
+        "comment": "卖点2和5都在讲留香，内容换皮重复；详情里的免责话术偏多"
+      }
+    }
+  ]
+}
