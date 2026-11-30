@@ -93,7 +93,9 @@ function scoreCase(platform, copy) {
   if (['淘宝 / 天猫', '京东', '拼多多'].includes(spec.label)) {
     const cat = detectCategory(copy.__name ?? '');
     checks.categoryWord = cat.core.length === 0 || titles.some((t) => cat.core.some((w) => t.includes(w)));
-    checks.paramPoint = points.some((p) => /\d/.test(p) || p.includes('商品页参数为准'));
+    // 商品事实里本来就没有数字时，要求模型给出数字等于要求它编造，这项直接跳过。
+    const source = String(copy.__source ?? '');
+    checks.paramPoint = !/\d/.test(source) || points.some((p) => /\d/.test(p));
   }
 
   if (spec.topics) {
@@ -136,6 +138,7 @@ async function run() {
       try {
         const { copy } = await generateCopy({ ...product, platform, tone: '专业可信' });
         copy.__name = product.name;
+        copy.__source = product.sellingPoints;
         results.push({ platform, name: product.name, ok: true, checks: scoreCase(platform, copy), sample: { title: copy.titles[0], channel: copy.social[0]?.channel } });
       } catch (error) {
         results.push({ platform, name: product.name, ok: false, error: error.message });

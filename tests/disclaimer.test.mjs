@@ -24,7 +24,7 @@ test('卖点里只保留第一处免责语', () => {
   });
   // 「容量以商品页参数为准」去掉免责语后只剩「容量」两个字，太单薄，直接丢弃。
   assert.equal(copy.sellingPoints.length, 3);
-  assert.equal(copy.sellingPoints.filter((p) => p.includes('以商品页参数为准')).length, 1);
+  assert.equal(copy.sellingPoints.filter((/** @type {string} */ p) => p.includes('以商品页参数为准')).length, 1);
   assert.ok(copy.sellingPoints.includes('可折叠收起'));
 });
 
@@ -40,5 +40,5 @@ test('去掉免责语后过短的卖点直接丢弃，但不低于 3 条', () =>
     ],
   });
   assert.ok(copy.sellingPoints.length >= 3);
-  assert.equal(copy.sellingPoints.filter((p) => p.includes('以商品页参数为准')).length, 1);
+  assert.equal(copy.sellingPoints.filter((/** @type {string} */ p) => p.includes('以商品页参数为准')).length, 1);
 });
