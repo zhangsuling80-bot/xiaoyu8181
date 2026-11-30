@@ -2,6 +2,18 @@ export const PLATFORMS = ['淘宝 / 天猫', '京东', '拼多多', '抖音电�
 export const TONES = ['专业可信', '简洁直接', '温暖自然'];
 
 /**
+ * 受众与卖点在"有图"时是可选的，客户端可能整个字段都不传。
+ * 统一补成空字符串，避免下游拿到 undefined。
+ * @param {Record<string, any>} body
+ */
+export function normalizeProductInput(body) {
+  const out = { ...body };
+  if (typeof out.audience !== 'string') out.audience = '';
+  if (typeof out.sellingPoints !== 'string') out.sellingPoints = '';
+  return out;
+}
+
+/**
  * @param {unknown} input
  * @param {{ hasImage?: boolean }} [options] 提供图片时，受众与卖点可以留空（由图片补足事实）
  */

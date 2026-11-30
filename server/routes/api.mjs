@@ -4,7 +4,7 @@ import {
 } from '../lib/http.mjs';
 import { snapshot } from '../lib/store.mjs';
 import { PRODUCT_PRICE_CENTS, CURRENCY } from '../domain/order.mjs';
-import { validateProduct, validateImage, PLATFORMS } from '../domain/product.mjs';
+import { validateProduct, validateImage, normalizeProductInput, PLATFORMS } from '../domain/product.mjs';
 import { normalizeCopy, buildPreview } from '../domain/copy.mjs';
 import { checkCompliance } from '../domain/compliance.mjs';
 import { generateCopy, AiError, rewriteItem, extractReviewInsights } from '../services/ai.mjs';
@@ -303,10 +303,10 @@ export async function routeApi(req, res) {
         const imageError = validateImage(image);
         if (imageError) return sendError(res, 400, 'INVALID_IMAGE', imageError);
       }
-      const body = objectBody ? { ...objectBody } : raw;
-      if (objectBody) delete body.image;
+      const body = normalizeProductInput(objectBody ? { ...objectBody } : {});
+      delete body.image;
 
-      const invalid = validateProduct(body, { hasImage: Boolean(image) });
+      const invalid = validateProduct(/** @type {any} */ (body), { hasImage: Boolean(image) });
       if (invalid) return sendError(res, 400, 'INVALID_PRODUCT', invalid);
       // 大模型按次计费，全站上限只在真实调用时生效；模板模式不花钱，不受全站上限约束。
       const globalLimit = config.ai.provider === 'openai' ? config.ai.maxDailyGlobal : Number.MAX_SAFE_INTEGER;
@@ -317,7 +317,7 @@ export async function routeApi(req, res) {
       if (exceeded === 'user') {
         return sendError(res, 429, 'QUOTA_EXCEEDED', '今日免费预览次数已用完，请明天再试。');
       }
-      const result = await generateCopy(body, image || undefined, { emoji: body.emoji !== false });
+      const result = await generateCopy(/** @type {any} */ (body), image || undefined, { emoji: body.emoji !== false });
       await consumeQuota(user.id, 'preview');
       const job = await createJob(user.id, body, result.copy, result.provider);
       return sendJson(res, 201, { job: publicJob(job, false) });
@@ -343,7 +343,7 @@ export async function routeApi(req, res) {
         if (imageError) return sendError(res, 400, 'INVALID_IMAGE', imageError);
       }
 
-      const body = objectBody ? { ...objectBody } : {};
+      const body = normalizeProductInput(objectBody ? { ...objectBody } : {});
       delete body.image;
       const platforms = Array.isArray(body.platforms)
         ? body.platforms.filter((item) => typeof item === 'string')
