@@ -76,6 +76,7 @@ export const config = {
     maxRewritePerDay: Number(process.env.AI_REWRITE_DAILY_LIMIT ?? 20),
     // 推理强度：high 会让模型花大量 token 内部思考。文案任务用 none（不推理）最快，
     // 需要更严谨时可在 .env 改成 low 或 high。
+    maxExtractPerDay: Number(process.env.AI_MAX_EXTRACT_PER_DAY ?? 20),
     reasoningEffort: process.env.AI_REASONING_EFFORT ?? 'none',
     // 启动后预热一次，避免重启后第一个请求吃冷启动。设为 0 可关闭。
     warmup: process.env.AI_WARMUP !== '0',

@@ -2,7 +2,7 @@ import { useEffect, useState, type FormEvent } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { useAuth } from '../auth/AuthProvider';
 import { GenerationProgress } from '../components/GenerationProgress';
-import { createJob, createBatch, ApiError } from '../services/api';
+import { createJob, createBatch, extractReviews, ApiError } from '../services/api';
 import { examples, findExample } from '../data/examples';
 import { platformHint } from '../data/platforms';
 import { toCompressedDataUrl, dataUrlBytes } from '../utils/image';
@@ -19,6 +19,10 @@ export function Workbench() {
   const [message, setMessage] = useState('');
   const [image, setImage] = useState<{ url: string; bytes: number } | null>(null);
   const [imageBusy, setImageBusy] = useState(false);
+  const [reviewOpen, setReviewOpen] = useState(false);
+  const [reviews, setReviews] = useState('');
+  const [extracting, setExtracting] = useState(false);
+  const [insights, setInsights] = useState<{ sellingPoints: string[]; pains: string[]; scenes: string[] } | null>(null);
 
   const hasImage = Boolean(image);
 
@@ -42,6 +46,34 @@ export function Workbench() {
   }, [params]);
 
   const update = (key: keyof ProductInput, value: string) => setForm((old) => ({ ...old, [key]: value }));
+
+  async function handleExtract() {
+    const text = reviews.trim();
+    if (text.length < 30) {
+      setMessage('至少粘贴 30 字买家评价，太短提炼不出内容。');
+      return;
+    }
+    setExtracting(true);
+    setMessage('');
+    try {
+      const data = await extractReviews(text);
+      setInsights(data);
+      if (data.sellingPoints.length === 0) {
+        setMessage('这段评价里没提炼到可用的卖点，换几条更具体的评价试试。');
+      }
+    } catch (error) {
+      setMessage(error instanceof ApiError ? error.message : '提炼失败，请稍后重试。');
+    } finally {
+      setExtracting(false);
+    }
+  }
+
+  function fillPoints() {
+    if (!insights || insights.sellingPoints.length === 0) return;
+    const text = `${insights.sellingPoints.join('；')}。`.slice(0, 600);
+    setForm((old) => ({ ...old, sellingPoints: text }));
+    setMessage(`已填入 ${insights.sellingPoints.length} 条卖点，可以继续改。`);
+  }
 
   function prepare(): ProductInput | null {
     const normalized = {
@@ -181,6 +213,63 @@ export function Workbench() {
                   ? '已上传商品图：模型会优先依据图中可见的品类、颜色、材质与包装来写，无法确认的参数仍用中性表述。'
                   : '只填写你确认无误的事实。没有依据的认证、销量或功效不会被写入文案。'}
               </p>
+
+              <div className="review-helper">
+                <div className="review-head">
+                  <b>不会写卖点？</b>
+                  <span>粘贴买家评价，自动提炼</span>
+                  <button className="text-button" type="button" onClick={() => setReviewOpen((open) => !open)}>
+                    {reviewOpen ? '收起' : '展开'}
+                  </button>
+                </div>
+
+                {reviewOpen && (
+                  <>
+                    <textarea
+                      rows={4}
+                      value={reviews}
+                      maxLength={8000}
+                      onChange={(event) => setReviews(event.target.value)}
+                      placeholder="一行一条，粘贴 5–10 条真实评价。只归纳评价里写过的内容，不补造参数。"
+                      aria-label="买家评价"
+                    />
+                    <div className="actions">
+                      <button className="button secondary" type="button" disabled={extracting} onClick={() => void handleExtract()}>
+                        {extracting ? <><span className="spinner" aria-hidden="true" />提炼中…</> : '提炼卖点'}
+                      </button>
+                      <span className="fine">每天 20 次 · 不消耗预览额度</span>
+                    </div>
+
+                    {insights && insights.sellingPoints.length > 0 && (
+                      <div className="insight-box">
+                        <span className="insight-label">可写的卖点</span>
+                        <ul className="insight-list">
+                          {insights.sellingPoints.map((item) => <li key={item}>{item}</li>)}
+                        </ul>
+                        <button className="button small" type="button" onClick={fillPoints}>填入核心卖点</button>
+
+                        {insights.pains.length > 0 && (
+                          <>
+                            <span className="insight-label">买家顾虑</span>
+                            <div className="insight-chips">
+                              {insights.pains.map((item) => <span className="chip" key={item}>{item}</span>)}
+                            </div>
+                          </>
+                        )}
+
+                        {insights.scenes.length > 0 && (
+                          <>
+                            <span className="insight-label">使用场景</span>
+                            <div className="insight-chips">
+                              {insights.scenes.map((item) => <span className="chip" key={item}>{item}</span>)}
+                            </div>
+                          </>
+                        )}
+                      </div>
+                    )}
+                  </>
+                )}
+              </div>
 
               <div className="form-section"><b>02</b> 平台与风格<em>决定标题长度、语气与结构</em></div>
 

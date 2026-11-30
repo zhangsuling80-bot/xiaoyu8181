@@ -358,3 +358,50 @@ export async function generateCopy(input, image, options = {}) {
   }
   return { copy: await openaiCopy(input, image, options), provider: 'openai' };
 }
+
+const REVIEW_SYSTEM_PROMPT = `你是中文电商运营。任务是从买家评价原文中提炼可以直接写进商品页的事实。
+硬性规则：
+1. 只使用评价原文里出现过的信息，不得补充评价中没有的材质、尺寸、认证、销量或功效。
+2. 把情绪词和夸张说法转成中性描述，不要照抄「绝了」「yyds」这类表达。
+3. 合并重复内容，同一件事只保留一条。
+4. 每条不超过 24 个汉字，要具体、能直接当卖点用，不要写空话。
+5. 输出必须是 JSON 对象，不要输出任何解释。`;
+
+const REVIEW_SCHEMA = '{"sellingPoints":["3–5 条可直接用的卖点"],"pains":["2–4 条买家顾虑"],"scenes":["2–4 个使用场景"]}';
+
+/**
+ * 从买家评价里提炼卖点、顾虑与场景。
+ * 只做归纳，不做扩写：评价里没写的参数一律不补。
+ * @param {string} reviews
+ */
+export async function extractReviewInsights(reviews) {
+  if (config.ai.provider !== 'openai') {
+    throw new AiError('AI_REQUIRED', '评价提炼需要大模型，当前是规则模板模式。', 503);
+  }
+  const messages = [
+    { role: 'system', content: REVIEW_SYSTEM_PROMPT },
+    { role: 'user', content: `买家评价原文：\n${reviews}\n\n输出格式：${REVIEW_SCHEMA}` },
+  ];
+  const data = await callModel(messages, 0.3, 700);
+  return {
+    sellingPoints: cleanList(data?.sellingPoints, 6),
+    pains: cleanList(data?.pains, 5),
+    scenes: cleanList(data?.scenes, 5),
+  };
+}
+
+/** @param {unknown} value @param {number} max */
+function cleanList(value, max) {
+  if (!Array.isArray(value)) return [];
+  /** @type {string[]} */
+  const out = [];
+  for (const item of value) {
+    if (typeof item !== 'string') continue;
+    const text = item.trim().replace(/^[-•\d.、\s]+/, '').replace(/\s+/g, ' ');
+    if (!text || text.length > 60) continue;
+    if (out.includes(text)) continue;
+    out.push(text.slice(0, 40));
+    if (out.length >= max) break;
+  }
+  return out;
+}

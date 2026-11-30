@@ -52,6 +52,9 @@ export const createJob = (input: ProductInput, image?: string) =>
 
 export const listJobs = () => request<{ jobs: JobSummary[] }>('/jobs');
 
+export const extractReviews = (reviews: string) =>
+  request<{ sellingPoints: string[]; pains: string[]; scenes: string[] }>('/reviews/extract', json({ reviews }));
+
 export const createBatch = (input: ProductInput & { platforms: string[] }, image?: string) =>
   request<{ batchId: string; jobs: Job[]; failed: { platform: string; message: string }[] }>(
     '/jobs/batch',

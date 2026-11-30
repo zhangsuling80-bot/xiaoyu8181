@@ -7,7 +7,7 @@ import { PRODUCT_PRICE_CENTS, CURRENCY } from '../domain/order.mjs';
 import { validateProduct, validateImage, PLATFORMS } from '../domain/product.mjs';
 import { normalizeCopy, buildPreview } from '../domain/copy.mjs';
 import { checkCompliance } from '../domain/compliance.mjs';
-import { generateCopy, AiError, rewriteItem } from '../services/ai.mjs';
+import { generateCopy, AiError, rewriteItem, extractReviewInsights } from '../services/ai.mjs';
 import { createShare, findActiveShare, revokeShare, bumpViews } from '../services/share.mjs';
 import {
   normalizeEmail, validateCredentials, createUser, authenticate, issueSession,
@@ -256,11 +256,40 @@ export async function routeApi(req, res) {
   }
 
   // ---------- 以下全部需要登录 ----------
-  if (parts[1] !== 'jobs' && parts[1] !== 'orders' && parts[1] !== 'batches') {
+  if (parts[1] !== 'jobs' && parts[1] !== 'orders' && parts[1] !== 'batches' && parts[1] !== 'reviews') {
     return sendError(res, 404, 'NOT_FOUND', '接口不存在。');
   }
   const user = currentUser(req);
   if (!user) return sendError(res, 401, 'UNAUTHENTICATED', '请先登录后再继续。');
+
+  // 从买家评价提炼卖点：只归纳原文，不做扩写。
+  if (method === 'POST' && path === '/api/reviews/extract') {
+    try {
+      const body = await readJsonBody(req, COPY_BODY_LIMIT);
+      const reviews = typeof body.reviews === 'string' ? body.reviews.trim() : '';
+      if (reviews.length < 30) {
+        return sendError(res, 400, 'REVIEWS_TOO_SHORT', '至少粘贴 30 字买家评价，太短提炼不出内容。');
+      }
+      if (reviews.length > 8000) {
+        return sendError(res, 400, 'REVIEWS_TOO_LONG', '评价内容超过 8000 字，请分批提炼。');
+      }
+
+      const globalLimit = config.ai.provider === 'openai' ? config.ai.maxDailyGlobal : Number.MAX_SAFE_INTEGER;
+      const exceeded = quotaExceeded(user.id, 'extract', config.ai.maxExtractPerDay, globalLimit);
+      if (exceeded === 'global') {
+        return sendError(res, 429, 'SITE_QUOTA_EXCEEDED', '本站今日额度已用完，请明天再来。');
+      }
+      if (exceeded === 'user') {
+        return sendError(res, 429, 'EXTRACT_QUOTA_EXCEEDED', '今日评价提炼次数已用完，请明天再试。');
+      }
+
+      const insights = await extractReviewInsights(reviews);
+      await consumeQuota(user.id, 'extract');
+      return sendJson(res, 200, insights);
+    } catch (error) {
+      return handleThrown(res, error, '提炼失败，请稍后重试。');
+    }
+  }
 
   if (method === 'POST' && path === '/api/jobs') {
     try {
