@@ -43,20 +43,3 @@ test('去掉免责语后过短的卖点直接丢弃，但不低于 3 条', () =>
   assert.equal(copy.sellingPoints.filter((/** @type {string} */ p) => p.includes('以商品页参数为准')).length, 1);
 });
 
-test('详情页与卖点合计只保留一处免责语', () => {
-  const copy = limitDisclaimer({
-    titles: [],
-    sellingPoints: ['内置小口袋，钥匙耳机分开放', '肩带长度可调节，以商品页参数为准'],
-    detail: {
-      sections: [
-        { heading: '材质', body: '纯色帆布，通勤好搭。' },
-        { heading: '容量', body: '能放下随身物品，具体以商品页参数为准。' },
-      ],
-    },
-  });
-  const all = [
-    ...copy.sellingPoints,
-    ...copy.detail.sections.map((/** @type {any} */ s) => s.body),
-  ].join('|');
-  assert.equal(all.split('以商品页参数为准').length - 1, 1, '整篇只应出现一次');
-});

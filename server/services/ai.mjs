@@ -40,7 +40,8 @@ const OUTPUT_CORE = `只输出这四个字段，不要输出 detail 或 faqs：
 /** 第二批：详情页与问答 */
 const OUTPUT_DETAIL = `只输出这两个字段，不要输出 titles、sellingPoints 或 social：
 - detail：{intro(60–100 字), sections: 正好 3 节 [{heading, body}]，每节 body 60–110 字, note(不超过 30 字)}；
-- faqs：正好 3 组 [{question, answer}]，answer 20–45 字。`;
+- faqs：正好 3 组 [{question, answer}]，answer 20–45 字。
+详情页每节都要写完整句子；不要在每节结尾重复「以商品页参数为准」——整篇最多出现一次，且只在确实缺参数的那一节。`;
 
 /** @param {string} text */
 function splitFacts(text) {
@@ -305,7 +306,7 @@ export function limitDisclaimer(copy) {
     copy.titles = copy.titles.map((/** @type {string} */ title) => (title.includes(DISCLAIMER) ? stripDisclaimer(title) : title));
   }
 
-  // 免责句整篇最多留一处：卖点里先出现，详情里就一律去掉。
+  // 免责句在标题与卖点里收敛；详情按整句写作，硬删会造成残句，交给提示词约束。
   let kept = false;
 
   if (copy.sellingPoints?.length) {
@@ -319,14 +320,6 @@ export function limitDisclaimer(copy) {
       if (cleaned.length >= 8) points.push(cleaned);
     }
     if (points.length >= 3) copy.sellingPoints = points;
-  }
-
-  if (Array.isArray(copy.detail?.sections)) {
-    copy.detail.sections = copy.detail.sections.map((/** @type {any} */ section) => {
-      if (typeof section.body !== 'string' || !section.body.includes(DISCLAIMER)) return section;
-      if (!kept) { kept = true; return section; }
-      return { ...section, body: stripDisclaimer(section.body) };
-    });
   }
 
   return copy;
