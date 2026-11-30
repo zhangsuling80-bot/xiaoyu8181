@@ -14,9 +14,13 @@ export function Layout() {
   const { user, signOut } = useAuth();
   const { pathname } = useLocation();
   const [scrolled, setScrolled] = useState(false);
+  const [showTop, setShowTop] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
+    const onScroll = () => {
+      setScrolled(window.scrollY > 8);
+      setShowTop(window.scrollY > 700);
+    };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
@@ -60,6 +64,16 @@ export function Layout() {
         <span>上架快写 · 从商品信息到上架表达</span>
         <span>Vibe Pay 参赛项目 · <Link to="/service-terms">服务说明</Link></span>
       </footer>
+      {showTop && (
+        <button
+          type="button"
+          className="to-top"
+          aria-label="回到顶部"
+          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+        >
+          ↑
+        </button>
+      )}
     </>
   );
 }
