@@ -442,3 +442,27 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:#7fbccb;box-sh
 }
 .to-top:hover{transform:translateY(-2px);box-shadow:0 14px 30px #17536b2b}
 @media(max-width:700px){.to-top{right:16px;bottom:18px;width:38px;height:38px}}
+
+/* 结果页章节导航 */
+html{scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.copy-block[id],.share-box[id]{scroll-margin-top:26px}
+.section-nav{
+  position:sticky;top:12px;z-index:20;display:flex;gap:6px;flex-wrap:wrap;
+  background:#ffffffd9;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  border:1px solid var(--border);border-radius:999px;padding:6px;margin-bottom:14px;
+}
+.section-nav a{font-size:13px;color:#31596c;padding:6px 14px;border-radius:999px;transition:background .16s ease,color .16s ease}
+.section-nav a:hover{background:#eef7fa;color:#087f9b}
+@media(max-width:700px){
+  .section-nav{border-radius:12px;padding:5px;gap:4px}
+  .section-nav a{padding:5px 11px;font-size:12.5px}
+}
+
+/* 对照页差异速览 */
+.diff-strip{display:flex;flex-wrap:wrap;gap:8px;margin:-6px 0 20px}
+.diff-chip{
+  display:inline-flex;align-items:center;gap:7px;font-size:12.5px;color:#42606f;
+  background:#f4fafc;border:1px solid #e2eff4;border-radius:999px;padding:7px 13px;
+}
+.diff-chip b{color:#0b7f9b;font-weight:600}

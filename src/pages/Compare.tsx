@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { getBatch, ApiError } from '../services/api';
+import { platformHint } from '../data/platforms';
 import type { BatchResult } from '../types';
 
 export function Compare() {
@@ -49,6 +50,15 @@ export function Compare() {
         <p className="muted">
           同一件商品，按各平台规则分别生成。每张卡都能单独解锁完整文案。
         </p>
+      </div>
+
+      <div className="diff-strip" aria-label="平台写法差异">
+        {batch.jobs.map((job) => (
+          <span className="diff-chip" key={job.id}>
+            <b>{job.platform}</b>
+            {platformHint(job.platform).short}
+          </span>
+        ))}
       </div>
 
       <div className="compare-grid compare-grid-wide">

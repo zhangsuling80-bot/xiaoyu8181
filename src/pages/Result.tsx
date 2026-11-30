@@ -308,6 +308,21 @@ export function Result() {
 
       <div className="result-grid">
         <div>
+          {unlocked && !editing && (
+            <nav className="section-nav" aria-label="文案章节">
+              {[
+                ['sec-titles', '标题'],
+                ['sec-points', '卖点'],
+                ['sec-detail', '详情'],
+                ['sec-social', '社媒'],
+                ['sec-faqs', '问答'],
+                ['sec-export', '导出'],
+              ].map(([id, label]) => (
+                <a key={id} href={`#${id}`}>{label}</a>
+              ))}
+            </nav>
+          )}
+
           <section className="panel">
             <div className="section-heading">
               <h2>{editing ? '编辑文案' : unlocked ? '完整文案' : '免费预览'}</h2>
@@ -336,7 +351,7 @@ export function Result() {
             ) : (
             <>
 
-            <div className="copy-block">
+            <div className="copy-block" id="sec-titles">
               <div className="copy-head">
                 <h3>标题</h3>
                 <span className="fine title-limit">{job.input.platform} · 上限 {platformHint(job.input.platform).titleMax} 字</span>
@@ -364,7 +379,7 @@ export function Result() {
               })}</ol>
             </div>
 
-            <div className="copy-block">
+            <div className="copy-block" id="sec-points">
               <div className="copy-head">
                 <h3>核心卖点</h3>
                 <CopyButton text={unlocked ? job.copy?.sellingPoints.join('\n') ?? '' : job.preview.points.join('\n')} />
@@ -391,7 +406,7 @@ export function Result() {
 
             {unlocked && job.copy && (
               <>
-                <div className="copy-block">
+                <div className="copy-block" id="sec-detail">
                   <div className="copy-head"><h3>详情页文案</h3><CopyButton text={job.copy.detail.intro} /></div>
                   <p className="intro">{job.copy.detail.intro}</p>
                   {job.copy.detail.sections.map((section) => (
@@ -403,7 +418,7 @@ export function Result() {
                   <p className="fine">{job.copy.detail.note}</p>
                 </div>
 
-                <div className="copy-block">
+                <div className="copy-block" id="sec-social">
                   <div className="copy-head"><h3>社媒短文案</h3></div>
                   {job.copy.social.map((item) => (
                     <div key={item.channel} className="sub-block">
@@ -413,7 +428,7 @@ export function Result() {
                   ))}
                 </div>
 
-                <div className="copy-block">
+                <div className="copy-block" id="sec-faqs">
                   <div className="copy-head"><h3>买家问答</h3></div>
                   {job.copy.faqs.map((faq) => (
                     <div key={faq.question} className="sub-block qa">
@@ -423,7 +438,7 @@ export function Result() {
                   ))}
                 </div>
 
-                <div className="share-box">
+                <div className="share-box" id="sec-export">
                   {sharePath ? (
                     <>
                       <div className="share-row">
