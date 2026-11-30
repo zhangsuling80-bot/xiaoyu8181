@@ -7,6 +7,7 @@ import { Try } from './pages/Try';
 import { Login } from './pages/Login';
 import { Workbench } from './pages/Workbench';
 import { Result } from './pages/Result';
+import { Compare } from './pages/Compare';
 import { Orders } from './pages/Orders';
 import { Checkout } from './pages/Checkout';
 import { ServiceTerms } from './pages/ServiceTerms';
@@ -24,6 +25,7 @@ export default function App() {
               <Route path="login" element={<Login />} />
               <Route path="workbench" element={<Workbench />} />
               <Route path="result/:id" element={<Result />} />
+              <Route path="compare/:batchId" element={<Compare />} />
               <Route path="orders" element={<Orders />} />
               <Route path="checkout" element={<Checkout />} />
               <Route path="service-terms" element={<ServiceTerms />} />

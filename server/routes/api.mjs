@@ -4,18 +4,18 @@ import {
 } from '../lib/http.mjs';
 import { snapshot } from '../lib/store.mjs';
 import { PRODUCT_PRICE_CENTS, CURRENCY } from '../domain/order.mjs';
-import { validateProduct, validateImage } from '../domain/product.mjs';
+import { validateProduct, validateImage, PLATFORMS } from '../domain/product.mjs';
 import { normalizeCopy, buildPreview } from '../domain/copy.mjs';
 import { checkCompliance } from '../domain/compliance.mjs';
 import { generateCopy, AiError, rewriteItem } from '../services/ai.mjs';
 import { createShare, findActiveShare, revokeShare, bumpViews } from '../services/share.mjs';
 import {
   normalizeEmail, validateCredentials, createUser, authenticate, issueSession,
-  currentUser, currentSessionToken, revokeSession, quotaExceeded, consumeQuota, usedToday,
+  currentUser, currentSessionToken, revokeSession, quotaExceeded, consumeQuota, usedToday, quotaRemaining,
   loginAllowed, recordLoginFailure, clearLoginFailures,
   registerAllowed, recordRegistration,
 } from '../services/auth.mjs';
-import { createJob, findJob, listJobs, saveFullCopy, recordGenerationError, updateCopy } from '../services/jobs.mjs';
+import { createJob, findJob, listJobs, saveFullCopy, recordGenerationError, updateCopy, newBatchId, listBatchJobs } from '../services/jobs.mjs';
 import {
   createOrder, findOrderById, findOrderByOutTradeNo, findPaidOrderForJob,
   listOrders, markPaid, hasNotification,
@@ -256,7 +256,7 @@ export async function routeApi(req, res) {
   }
 
   // ---------- 以下全部需要登录 ----------
-  if (parts[1] !== 'jobs' && parts[1] !== 'orders') {
+  if (parts[1] !== 'jobs' && parts[1] !== 'orders' && parts[1] !== 'batches') {
     return sendError(res, 404, 'NOT_FOUND', '接口不存在。');
   }
   const user = currentUser(req);
@@ -299,6 +299,94 @@ export async function routeApi(req, res) {
 
   if (method === 'GET' && path === '/api/jobs') {
     return sendJson(res, 200, { jobs: listJobs(user.id) });
+  }
+
+  // 一次生成多平台：每个平台各建一个独立作品，用 batchId 归组。
+  if (method === 'POST' && path === '/api/jobs/batch') {
+    try {
+      const raw = await readJsonBody(req, JOB_BODY_LIMIT_IMAGE);
+      const objectBody = raw && typeof raw === 'object' && !Array.isArray(raw)
+        ? /** @type {Record<string, any>} */ (raw)
+        : null;
+      const image = typeof objectBody?.image === 'string' ? objectBody.image.trim() : '';
+      if (image) {
+        const imageError = validateImage(image);
+        if (imageError) return sendError(res, 400, 'INVALID_IMAGE', imageError);
+      }
+
+      const body = objectBody ? { ...objectBody } : {};
+      delete body.image;
+      const platforms = Array.isArray(body.platforms)
+        ? body.platforms.filter((item) => typeof item === 'string')
+        : [];
+      delete body.platforms;
+
+      if (platforms.length < 2 || platforms.length > 5) {
+        return sendError(res, 400, 'INVALID_PLATFORMS', '一次可选 2–5 个平台。');
+      }
+      if (platforms.some((platform) => !PLATFORMS.includes(platform))) {
+        return sendError(res, 400, 'INVALID_PLATFORMS', '包含不支持的平台。');
+      }
+      if (new Set(platforms).size !== platforms.length) {
+        return sendError(res, 400, 'INVALID_PLATFORMS', '平台不能重复选择。');
+      }
+
+      const invalid = validateProduct(
+        /** @type {any} */ ({ ...body, platform: platforms[0] }),
+        { hasImage: Boolean(image) },
+      );
+      if (invalid) return sendError(res, 400, 'INVALID_PRODUCT', invalid);
+
+      const globalLimit = config.ai.provider === 'openai' ? config.ai.maxDailyGlobal : Number.MAX_SAFE_INTEGER;
+      const left = quotaRemaining(user.id, 'preview', config.ai.maxPreviewPerDay, globalLimit);
+      if (left < platforms.length) {
+        return sendError(
+          res, 429, 'BATCH_QUOTA',
+          `一次生成 ${platforms.length} 个平台需要 ${platforms.length} 次预览额度，今日还剩 ${left} 次。可以减少平台数量，或明天再试。`,
+        );
+      }
+
+      const batchId = newBatchId();
+      const outcomes = await Promise.all(platforms.map(async (platform, index) => {
+        try {
+          const product = /** @type {any} */ ({ ...body, platform });
+          const result = await generateCopy(product, image || undefined, { emoji: body.emoji !== false });
+          await consumeQuota(user.id, 'preview');
+          const job = await createJob(user.id, product, result.copy, result.provider, { batchId, batchIndex: index });
+          return { platform, job, error: null };
+        } catch (error) {
+          return { platform, job: null, error: error instanceof AiError ? error.message : '生成失败，请重试。' };
+        }
+      }));
+
+      const created = outcomes.filter((item) => item.job).map((item) => item.job);
+      const failed = outcomes.filter((item) => !item.job).map((item) => ({ platform: item.platform, message: item.error }));
+
+      if (created.length === 0) {
+        return sendError(res, 502, 'GENERATION_FAILED', failed[0]?.message ?? '全部平台生成失败，请稍后重试。');
+      }
+
+      return sendJson(res, 201, {
+        batchId,
+        jobs: created.map((job) => publicJob(job, false)),
+        failed,
+      });
+    } catch (error) {
+      return handleThrown(res, error, '批量生成失败，请稍后重试。');
+    }
+  }
+
+  if (method === 'GET' && parts[1] === 'batches' && parts[2] && parts.length === 3) {
+    const jobs = listBatchJobs(user.id, parts[2]);
+    if (jobs.length === 0) return sendError(res, 404, 'BATCH_NOT_FOUND', '批次不存在或无权访问。');
+    return sendJson(res, 200, {
+      batchId: parts[2],
+      input: jobs[0].input,
+      jobs: jobs.map((job) => ({
+        ...publicJob(job, Boolean(findPaidOrderForJob(user.id, job.id))),
+        platform: job.input.platform,
+      })),
+    });
   }
 
   if (method === 'GET' && parts[1] === 'jobs' && parts[2] && parts.length === 3) {

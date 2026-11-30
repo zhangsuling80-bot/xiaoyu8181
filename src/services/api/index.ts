@@ -1,4 +1,4 @@
-import type { ComplianceResult, CopyPack, Job, JobSummary, Order, ProductInput, ServiceStatus, SharedCopy, User } from '../../types';
+import type { BatchResult, ComplianceResult, CopyPack, Job, JobSummary, Order, ProductInput, ServiceStatus, SharedCopy, User } from '../../types';
 
 export class ApiError extends Error {
   code: string;
@@ -51,6 +51,14 @@ export const createJob = (input: ProductInput, image?: string) =>
   request<{ job: Job }>('/jobs', json(image ? { ...input, image } : input));
 
 export const listJobs = () => request<{ jobs: JobSummary[] }>('/jobs');
+
+export const createBatch = (input: ProductInput & { platforms: string[] }, image?: string) =>
+  request<{ batchId: string; jobs: Job[]; failed: { platform: string; message: string }[] }>(
+    '/jobs/batch',
+    json(image ? { ...input, image } : input),
+  );
+
+export const getBatch = (batchId: string) => request<BatchResult>(`/batches/${batchId}`);
 
 export const getJob = (id: string) => request<{ job: Job; order: Order | null }>(`/jobs/${id}`);
 

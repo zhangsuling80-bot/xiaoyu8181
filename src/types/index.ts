@@ -59,6 +59,16 @@ export interface Job {
   copy: CopyPack | null;
 }
 
+export interface BatchJob extends Job {
+  platform: string;
+}
+
+export interface BatchResult {
+  batchId: string;
+  input: ProductInput;
+  jobs: BatchJob[];
+}
+
 export interface Order {
   id: string;
   outTradeNo: string;

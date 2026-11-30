@@ -189,6 +189,19 @@ export function quotaExceeded(userId, kind, perUserLimit, globalLimit) {
 }
 
 /**
+ * 当日剩余可用次数：取「个人剩余」与「全站剩余」的较小值。
+ * 批量生成需要一次确认够不够扣。
+ * @param {string} userId @param {string} kind @param {number} perUserLimit @param {number} globalLimit
+ */
+export function quotaRemaining(userId, kind, perUserLimit, globalLimit) {
+  const today = new Date().toISOString().slice(0, 10);
+  const todayUsage = snapshot().usage.filter((item) => item.kind === kind && item.day === today);
+  const globalLeft = globalLimit - todayUsage.length;
+  const userLeft = perUserLimit - todayUsage.filter((item) => item.userId === userId).length;
+  return Math.max(0, Math.min(globalLeft, userLeft));
+}
+
+/**
  * 生成成功后记录一次用量。
  * @param {string} userId
  * @param {string} kind

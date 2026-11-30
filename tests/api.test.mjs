@@ -191,6 +191,7 @@ test('未知路径返回 404', async () => {
 
 test('同一 IP 一小时内最多注册 3 个账号', async () => {
   const ip = '203.0.113.77';
+  /** @param {string} email */
   const call = (email) => fetch(`${base}/api/auth/register`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', 'X-Forwarded-For': ip },
@@ -210,6 +211,7 @@ test('同一 IP 一小时内最多注册 3 个账号', async () => {
 
 test('邮箱已存在不消耗注册额度', async () => {
   const ip = '203.0.113.88';
+  /** @param {string} email */
   const call = (email) => fetch(`${base}/api/auth/register`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', 'X-Forwarded-For': ip },
@@ -224,6 +226,7 @@ test('邮箱已存在不消耗注册额度', async () => {
 });
 
 test('伪造 X-Forwarded-For 首段无法绕过注册限流', async () => {
+  /** @param {string} email @param {string} spoofed */
   const call = (email, spoofed) => fetch(`${base}/api/auth/register`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', 'X-Forwarded-For': spoofed },

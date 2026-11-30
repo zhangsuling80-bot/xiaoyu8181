@@ -2,7 +2,7 @@ import { useEffect, useState, type FormEvent } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { useAuth } from '../auth/AuthProvider';
 import { GenerationProgress } from '../components/GenerationProgress';
-import { createJob, ApiError } from '../services/api';
+import { createJob, createBatch, ApiError } from '../services/api';
 import { examples, findExample } from '../data/examples';
 import { platformHint } from '../data/platforms';
 import { toCompressedDataUrl, dataUrlBytes } from '../utils/image';
@@ -43,8 +43,7 @@ export function Workbench() {
 
   const update = (key: keyof ProductInput, value: string) => setForm((old) => ({ ...old, [key]: value }));
 
-  async function submit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
+  function prepare(): ProductInput | null {
     const normalized = {
       ...form,
       name: form.name.trim(),
@@ -53,12 +52,19 @@ export function Workbench() {
     };
     if (normalized.name.length < 2) {
       setMessage('商品名称至少 2 字。');
-      return;
+      return null;
     }
     if (!hasImage && (normalized.audience.length < 2 || normalized.sellingPoints.length < 10)) {
       setMessage('目标受众至少 2 字，核心卖点至少 10 字；或者上传一张商品图，用图补足信息。');
-      return;
+      return null;
     }
+    return normalized;
+  }
+
+  async function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const normalized = prepare();
+    if (!normalized) return;
     setBusy(true);
     setMessage('');
     try {
@@ -70,6 +76,27 @@ export function Workbench() {
       navigate(`/result/${job.id}`);
     } catch (error) {
       setMessage(error instanceof ApiError ? error.message : '生成失败，请稍后重试。');
+      setBusy(false);
+    }
+  }
+
+  /** 一次生成全部五个平台，生成完进入对照页。 */
+  async function submitBatch() {
+    const normalized = prepare();
+    if (!normalized) return;
+    setBusy(true);
+    setMessage('');
+    try {
+      const { batchId } = await createBatch(
+        {
+          ...normalized,
+          platforms: ['淘宝 / 天猫', '京东', '拼多多', '抖音电商', '小红书'],
+        },
+        image?.url,
+      );
+      navigate(`/compare/${batchId}`);
+    } catch (error) {
+      setMessage(error instanceof ApiError ? error.message : '批量生成失败，请稍后重试。');
       setBusy(false);
     }
   }
@@ -190,8 +217,12 @@ export function Workbench() {
                 <button className="button" type="submit" aria-busy={busy}>
                   {busy ? <><span className="spinner" aria-hidden="true" />正在生成…</> : '生成免费预览'}
                 </button>
+                <button className="button secondary" type="button" disabled={busy} onClick={() => void submitBatch()}>
+                  一次生成五平台
+                </button>
                 <button type="button" className="button secondary" disabled={busy} onClick={() => { setForm(empty); setImage(null); setMessage(''); }}>清空</button>
               </div>
+              <p className="fine">五平台对照会一次生成 5 份文案，消耗 5 次预览额度；单独生成只消耗 1 次。</p>
             </fieldset>
           </form>
 

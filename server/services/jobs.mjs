@@ -8,7 +8,7 @@ import { buildPreview } from '../domain/copy.mjs';
  * @param {any} copy
  * @param {string} provider
  */
-export async function createJob(userId, input, copy, provider) {
+export async function createJob(userId, input, copy, provider, extra = {}) {
   return mutate((state) => {
     const job = {
       id: `j_${randomToken(9)}`,
@@ -21,10 +21,26 @@ export async function createJob(userId, input, copy, provider) {
       generationError: null,
       createdAt: new Date().toISOString(),
       updatedAt: new Date().toISOString(),
+      ...extra,
     };
     state.jobs.push(job);
     return job;
   });
+}
+
+/** 一次多平台生成共用的批次号。 */
+export function newBatchId() {
+  return `b_${randomToken(8)}`;
+}
+
+/**
+ * 取某批次下当前用户的全部作品，按提交顺序排列。
+ * @param {string} userId @param {string} batchId
+ */
+export function listBatchJobs(userId, batchId) {
+  return snapshot().jobs
+    .filter((job) => job.userId === userId && job.batchId === batchId)
+    .sort((a, b) => (a.batchIndex ?? 0) - (b.batchIndex ?? 0));
 }
 
 /** @param {string} userId @param {string} jobId */
