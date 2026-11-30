@@ -188,3 +188,37 @@ test('未知路径返回 404', async () => {
   assert.equal((await get('/api/unknown')).status, 404);
   assert.equal((await get('/api/payments/alipay/notify')).status, 404);
 });
+
+test('同一 IP 一小时内最多注册 3 个账号', async () => {
+  const ip = '203.0.113.77';
+  const call = (email) => fetch(`${base}/api/auth/register`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'X-Forwarded-For': ip },
+    body: JSON.stringify({ email, password: 'passw0rd123' }),
+  });
+
+  for (let i = 0; i < 3; i += 1) {
+    const res = await call(`limit-${i}@example.com`);
+    assert.equal(res.status, 201, `第 ${i + 1} 个应注册成功`);
+  }
+
+  const blocked = await call('limit-4@example.com');
+  assert.equal(blocked.status, 429, '第 4 个应被限流');
+  const body = await blocked.json();
+  assert.equal(body.error.code, 'TOO_MANY_REGISTRATIONS');
+});
+
+test('邮箱已存在不消耗注册额度', async () => {
+  const ip = '203.0.113.88';
+  const call = (email) => fetch(`${base}/api/auth/register`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'X-Forwarded-For': ip },
+    body: JSON.stringify({ email, password: 'passw0rd123' }),
+  });
+
+  assert.equal((await call('dup-a@example.com')).status, 201);
+  for (let i = 0; i < 5; i += 1) {
+    assert.equal((await call('dup-a@example.com')).status, 409, '重复邮箱应返回 409');
+  }
+  assert.equal((await call('dup-b@example.com')).status, 201, '重复提交不应占额度');
+});

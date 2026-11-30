@@ -57,6 +57,31 @@ export function clearLoginFailures(key) {
 }
 
 /**
+ * 注册限流：同一 IP 每小时最多创建 N 个账号。
+ * 只统计成功注册，避免误伤"邮箱已存在"这类正常重试。
+ * @type {Map<string, number[]>}
+ */
+const registerHistory = new Map();
+
+/** @param {string} ip */
+export function registerAllowed(ip) {
+  const now = Date.now();
+  const windowStart = now - 60 * 60 * 1000;
+  const list = (registerHistory.get(ip) ?? []).filter((time) => time > windowStart);
+  if (list.length === 0) registerHistory.delete(ip);
+  else registerHistory.set(ip, list);
+  return list.length < config.registerPerIpPerHour;
+}
+
+/** @param {string} ip */
+export function recordRegistration(ip) {
+  const list = registerHistory.get(ip) ?? [];
+  list.push(Date.now());
+  registerHistory.set(ip, list);
+  if (registerHistory.size > 5000) registerHistory.clear();
+}
+
+/**
  * @param {string} email
  * @param {string} password
  * @param {string} name

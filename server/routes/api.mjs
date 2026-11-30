@@ -13,6 +13,7 @@ import {
   normalizeEmail, validateCredentials, createUser, authenticate, issueSession,
   currentUser, currentSessionToken, revokeSession, quotaExceeded, consumeQuota, usedToday,
   loginAllowed, recordLoginFailure, clearLoginFailures,
+  registerAllowed, recordRegistration,
 } from '../services/auth.mjs';
 import { createJob, findJob, listJobs, saveFullCopy, recordGenerationError, updateCopy } from '../services/jobs.mjs';
 import {
@@ -146,6 +147,10 @@ export async function routeApi(req, res) {
 
   if (method === 'POST' && path === '/api/auth/register') {
     try {
+      const ip = clientIp(req);
+      if (!registerAllowed(ip)) {
+        return sendError(res, 429, 'TOO_MANY_REGISTRATIONS', '同一网络注册过于频繁，请 1 小时后再试。');
+      }
       const body = await readJsonBody(req, AUTH_BODY_LIMIT);
       const email = normalizeEmail(String(body.email ?? ''));
       const password = String(body.password ?? '');
@@ -154,6 +159,7 @@ export async function routeApi(req, res) {
       if (invalid) return sendError(res, 400, 'INVALID_CREDENTIALS', invalid);
       const created = await createUser(email, password, name);
       if (!created) return sendError(res, 409, 'EMAIL_TAKEN', '该邮箱已注册，请直接登录。');
+      recordRegistration(ip);
       const session = await issueSession(created.id);
       return sendJson(res, 201, { user: created }, { 'Set-Cookie': sessionCookie(config.sessionCookie, session.token, { maxAge: session.maxAge }) });
     } catch (error) {

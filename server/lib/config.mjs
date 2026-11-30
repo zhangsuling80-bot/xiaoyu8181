@@ -61,6 +61,8 @@ export const config = {
   serveStatic: process.env.SERVE_STATIC === '1' || process.env.NODE_ENV === 'production',
   staticDir: resolve(process.cwd(), process.env.STATIC_DIR ?? 'dist'),
   cookieSecure,
+  // 同一 IP 每小时可创建的账号数，用于挡住批量注册刷额度。
+  registerPerIpPerHour: Number(process.env.REGISTER_PER_IP_HOURLY ?? 3),
   sessionCookie: 'skx_session',
   sessionDays: 30,
   dataFile: process.env.DATA_FILE ?? resolve(process.cwd(), 'data', 'app-data.json'),
