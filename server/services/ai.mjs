@@ -305,8 +305,10 @@ export function limitDisclaimer(copy) {
     copy.titles = copy.titles.map((/** @type {string} */ title) => (title.includes(DISCLAIMER) ? stripDisclaimer(title) : title));
   }
 
+  // 免责句整篇最多留一处：卖点里先出现，详情里就一律去掉。
+  let kept = false;
+
   if (copy.sellingPoints?.length) {
-    let kept = false;
     /** @type {string[]} */
     const points = [];
     for (const point of copy.sellingPoints) {
@@ -317,6 +319,14 @@ export function limitDisclaimer(copy) {
       if (cleaned.length >= 8) points.push(cleaned);
     }
     if (points.length >= 3) copy.sellingPoints = points;
+  }
+
+  if (Array.isArray(copy.detail?.sections)) {
+    copy.detail.sections = copy.detail.sections.map((/** @type {any} */ section) => {
+      if (typeof section.body !== 'string' || !section.body.includes(DISCLAIMER)) return section;
+      if (!kept) { kept = true; return section; }
+      return { ...section, body: stripDisclaimer(section.body) };
+    });
   }
 
   return copy;
