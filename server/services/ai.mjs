@@ -279,6 +279,46 @@ async function openaiCopy(input, image, options = {}) {
   };
   const copy = normalizeCopy(merged);
   if (!copy) throw new AiError('AI_INCOMPLETE', '大模型返回的文案结构不完整，请重试。', 502);
+  return limitDisclaimer(copy);
+}
+
+const DISCLAIMER = '以商品页参数为准';
+
+/** 去掉句子里的免责语，并清理残留标点。
+ * @param {string} text
+ */
+function stripDisclaimer(text) {
+  return String(text)
+    .replace(new RegExp(`[，,；;、]?\\s*${DISCLAIMER}`, 'g'), '')
+    .replace(/^[，,。；;、\s]+/, '')
+    .replace(/\s{2,}/g, ' ')
+    .trim();
+}
+
+/**
+ * 提示词只能"要求"模型少写免责句，实测仍会重复三次。
+ * 这里做确定性收敛：标题里一律去掉；卖点里最多保留一处。
+ * @param {any} copy
+ */
+export function limitDisclaimer(copy) {
+  if (copy.titles?.length) {
+    copy.titles = copy.titles.map((/** @type {string} */ title) => (title.includes(DISCLAIMER) ? stripDisclaimer(title) : title));
+  }
+
+  if (copy.sellingPoints?.length) {
+    let kept = false;
+    /** @type {string[]} */
+    const points = [];
+    for (const point of copy.sellingPoints) {
+      if (!point.includes(DISCLAIMER)) { points.push(point); continue; }
+      if (!kept) { kept = true; points.push(point); continue; }
+      const cleaned = stripDisclaimer(point);
+      // 去掉免责语后只剩几个字的，直接丢弃这条，避免出现"｜"这种残句。
+      if (cleaned.length >= 8) points.push(cleaned);
+    }
+    if (points.length >= 3) copy.sellingPoints = points;
+  }
+
   return copy;
 }
 
