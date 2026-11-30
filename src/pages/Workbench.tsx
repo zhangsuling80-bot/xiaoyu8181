@@ -108,6 +108,8 @@ export function Workbench() {
             }}
           >
             <fieldset disabled={busy || !user}>
+              <div className="form-section"><b>01</b> 商品信息<em>越具体，文案越准</em></div>
+
               <label htmlFor="name">商品名称 <span>2–60 字</span></label>
               <input id="name" required minLength={2} maxLength={60} value={form.name} onChange={(event) => update('name', event.target.value)} placeholder="例如：轻行随身帆布袋" />
 
@@ -141,6 +143,20 @@ export function Workbench() {
                 )}
               </div>
 
+              <label htmlFor="audience">目标受众 <span>{hasImage ? '可选' : '2–100 字'}</span></label>
+              <input id="audience" required={!hasImage} minLength={hasImage ? 0 : 2} maxLength={100} value={form.audience} onChange={(event) => update('audience', event.target.value)} placeholder="谁会使用这件商品？" />
+
+              <label htmlFor="sellingPoints">核心卖点 <span>{hasImage ? '可选 · 有图可不填' : `${form.sellingPoints.length}/600`}</span></label>
+              <textarea id="sellingPoints" rows={6} required={!hasImage} minLength={hasImage ? 0 : 10} maxLength={600} value={form.sellingPoints} onChange={(event) => update('sellingPoints', event.target.value)} placeholder="写清材质、功能、使用场景与可核实的差异点，用逗号或分号分隔。" />
+
+              <p className="fine">
+                {hasImage
+                  ? '已上传商品图：模型会优先依据图中可见的品类、颜色、材质与包装来写，无法确认的参数仍用中性表述。'
+                  : '只填写你确认无误的事实。没有依据的认证、销量或功效不会被写入文案。'}
+              </p>
+
+              <div className="form-section"><b>02</b> 平台与风格<em>决定标题长度、语气与结构</em></div>
+
               <div className="form-row">
                 <div>
                   <label htmlFor="platform">销售平台</label>
@@ -170,17 +186,6 @@ export function Workbench() {
                 </label>
               )}
 
-              <label htmlFor="audience">目标受众 <span>{hasImage ? '可选' : '2–100 字'}</span></label>
-              <input id="audience" required={!hasImage} minLength={hasImage ? 0 : 2} maxLength={100} value={form.audience} onChange={(event) => update('audience', event.target.value)} placeholder="谁会使用这件商品？" />
-
-              <label htmlFor="sellingPoints">核心卖点 <span>{hasImage ? '可选 · 有图可不填' : `${form.sellingPoints.length}/600`}</span></label>
-              <textarea id="sellingPoints" rows={6} required={!hasImage} minLength={hasImage ? 0 : 10} maxLength={600} value={form.sellingPoints} onChange={(event) => update('sellingPoints', event.target.value)} placeholder="写清材质、功能、使用场景与可核实的差异点，用逗号或分号分隔。" />
-
-              <p className="fine">
-                {hasImage
-                  ? '已上传商品图：模型会优先依据图中可见的品类、颜色、材质与包装来写，无法确认的参数仍用中性表述。'
-                  : '只填写你确认无误的事实。没有依据的认证、销量或功效不会被写入文案。'}
-              </p>
               <div className="actions">
                 <button className="button" type="submit" aria-busy={busy}>
                   {busy ? <><span className="spinner" aria-hidden="true" />正在生成…</> : '生成免费预览'}

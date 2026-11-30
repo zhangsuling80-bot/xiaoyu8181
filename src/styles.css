@@ -392,3 +392,15 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:#7fbccb;box-sh
   .compare-grid{grid-template-columns:1fr}
   .hero-preview{padding:20px}
 }
+
+/* ---------- 工作台分区 ---------- */
+.form-section{
+  display:flex;align-items:center;gap:8px;margin:4px 0 16px;padding-top:20px;
+  border-top:1px solid #eef3f6;font-size:13px;font-weight:600;color:#1c4a5e;
+}
+.form-section:first-of-type{padding-top:0;border-top:0;margin-top:0}
+.form-section b{
+  font-size:11px;letter-spacing:1px;color:#0b7f9b;background:#eef8fb;
+  border-radius:5px;padding:2px 7px;font-weight:700;
+}
+.form-section em{margin-left:auto;font-style:normal;font-size:12px;color:var(--muted);font-weight:400}
