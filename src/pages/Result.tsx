@@ -105,6 +105,7 @@ export function Result() {
   const { show } = useToast();
   const [editing, setEditing] = useState(false);
   const [cardsOpen, setCardsOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState('sec-titles');
   const [copyVersion, setCopyVersion] = useState(0);
   const [rewriting, setRewriting] = useState('');
   const [sharePath, setSharePath] = useState('');
@@ -206,6 +207,37 @@ export function Result() {
     URL.revokeObjectURL(url);
     show(kind === 'md' ? '已下载 Markdown' : '已下载 TXT');
   }
+
+  // 章节导航跟随滚动高亮：取最后一个已经滚过顶部的区块。
+  useEffect(() => {
+    if (!unlocked || editing) return;
+    const ids = ['sec-titles', 'sec-points', 'sec-detail', 'sec-social', 'sec-faqs', 'sec-export'];
+    let ticking = false;
+
+    const compute = () => {
+      const offset = 150;
+      let current = ids[0];
+      for (const id of ids) {
+        const element = document.getElementById(id);
+        if (element && element.getBoundingClientRect().top <= offset) current = id;
+      }
+      // 滚到底时最后一个区块可能永远到不了顶部，这里直接判给它。
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
+        current = ids[ids.length - 1];
+      }
+      setActiveSection((previous) => (previous === current ? previous : current));
+    };
+
+    const onScroll = () => {
+      if (ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(() => { ticking = false; compute(); });
+    };
+
+    compute();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, [unlocked, editing, job?.id]);
 
   async function handleShare() {
     if (!job) return;
@@ -320,7 +352,15 @@ export function Result() {
                 ['sec-faqs', '问答'],
                 ['sec-export', '导出'],
               ].map(([id, label]) => (
-                <a key={id} href={`#${id}`}>{label}</a>
+                <a
+                  key={id}
+                  href={`#${id}`}
+                  className={activeSection === id ? 'active' : undefined}
+                  aria-current={activeSection === id ? 'true' : undefined}
+                  onClick={() => setActiveSection(id)}
+                >
+                  {label}
+                </a>
               ))}
             </nav>
           )}

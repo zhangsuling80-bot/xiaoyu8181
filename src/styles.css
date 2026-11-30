@@ -504,3 +504,9 @@ html{scroll-behavior:smooth}
   .modal{padding:16px;border-radius:14px}
   .card-grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
 }
+
+/* 章节导航：当前所在位置 */
+.section-nav a.active{background:#087f9b;color:#fff}
+.section-nav a.active:hover{background:#076a81;color:#fff}
+.compare-foot a{display:inline-block;transition:transform .18s ease}
+.compare-card:hover .compare-foot a{transform:translateX(3px)}
