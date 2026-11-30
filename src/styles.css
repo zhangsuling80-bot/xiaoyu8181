@@ -480,3 +480,27 @@ html{scroll-behavior:smooth}
 .insight-list li{position:relative;padding-left:12px;font-size:13px;line-height:1.7;color:#22485f}
 .insight-list li::before{content:"";position:absolute;left:0;top:.62em;width:4px;height:4px;border-radius:50%;background:#9fd6e3}
 .insight-chips{display:flex;flex-wrap:wrap;gap:6px}
+
+/* 图卡工作室 */
+.modal-mask{
+  position:fixed;inset:0;z-index:70;background:#0d2634b8;backdrop-filter:blur(3px);
+  display:flex;align-items:flex-start;justify-content:center;padding:32px 20px;overflow:auto;
+}
+.modal{
+  width:min(1080px,100%);background:#fff;border-radius:18px;padding:24px;
+  box-shadow:0 30px 70px #061d2a4d;animation:fade-up .28s cubic-bezier(.22,.68,.36,1) both;
+}
+.modal-head{display:flex;align-items:flex-start;gap:16px;margin-bottom:18px}
+.modal-head h2{margin:0 0 4px;font-size:19px}
+.modal-head p{margin:0}
+.modal-head .text-button{margin-left:auto;white-space:nowrap}
+.card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+.card-item{margin:0;background:#f7fbfd;border:1px solid #e6f0f5;border-radius:12px;padding:10px}
+.card-canvas{width:100%;height:auto;display:block;border-radius:8px;background:#f4fafc}
+.card-item figcaption{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px}
+.modal-foot{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:20px;padding-top:16px;border-top:1px solid #eef3f6}
+@media(max-width:700px){
+  .modal-mask{padding:12px}
+  .modal{padding:16px;border-radius:14px}
+  .card-grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+}

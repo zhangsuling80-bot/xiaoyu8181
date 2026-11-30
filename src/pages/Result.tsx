@@ -5,6 +5,7 @@ import { platformHint } from '../data/platforms';
 import { useToast } from '../components/Toast';
 import { CompliancePanel } from '../components/CompliancePanel';
 import { CopyEditor } from '../components/CopyEditor';
+import { CardStudio } from '../components/CardStudio';
 import { createOrder, demoPay, getJob, getStatus, retryGeneration, rewriteItem, saveCopy, createShare, revokeShare, ApiError } from '../services/api';
 import type { CopyPack, Job, Order, ServiceStatus } from '../types';
 
@@ -103,6 +104,7 @@ export function Result() {
   const { user, loading: authLoading } = useAuth();
   const { show } = useToast();
   const [editing, setEditing] = useState(false);
+  const [cardsOpen, setCardsOpen] = useState(false);
   const [copyVersion, setCopyVersion] = useState(0);
   const [rewriting, setRewriting] = useState('');
   const [sharePath, setSharePath] = useState('');
@@ -464,10 +466,20 @@ export function Result() {
                 </div>
 
                 <div className="actions">
-                  <button className="button" type="button" onClick={() => download('txt')}>下载 TXT</button>
+                  <button className="button" type="button" onClick={() => setCardsOpen(true)}>生成卖点图卡</button>
+                  <button className="button secondary" type="button" onClick={() => download('txt')}>下载 TXT</button>
                   <button className="button secondary" type="button" onClick={() => download('md')}>下载 Markdown</button>
                   <Link className="button secondary" to="/workbench">再写一个商品</Link>
                 </div>
+
+                {cardsOpen && job.copy && (
+                  <CardStudio
+                    points={job.copy.sellingPoints}
+                    product={job.input.name}
+                    platform={job.input.platform}
+                    onClose={() => setCardsOpen(false)}
+                  />
+                )}
               </>
             )}
             </>
