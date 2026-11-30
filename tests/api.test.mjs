@@ -222,3 +222,19 @@ test('邮箱已存在不消耗注册额度', async () => {
   }
   assert.equal((await call('dup-b@example.com')).status, 201, '重复提交不应占额度');
 });
+
+test('伪造 X-Forwarded-For 首段无法绕过注册限流', async () => {
+  const call = (email, spoofed) => fetch(`${base}/api/auth/register`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'X-Forwarded-For': spoofed },
+    body: JSON.stringify({ email, password: 'passw0rd123' }),
+  });
+
+  // 同一个真实来源（XFF 最后一段相同），但每次伪造首段
+  for (let i = 0; i < 3; i += 1) {
+    const res = await call(`spoof-${i}@example.com`, `10.0.0.${i}, 198.51.100.9`);
+    assert.equal(res.status, 201, `第 ${i + 1} 个应成功`);
+  }
+  const blocked = await call('spoof-4@example.com', '10.0.0.99, 198.51.100.9');
+  assert.equal(blocked.status, 429, '伪造首段不应绕过限流');
+});

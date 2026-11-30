@@ -154,9 +154,20 @@ export function isJsonRequest(req) {
   return typeof type === 'string' && type.split(';')[0].trim().toLowerCase() === 'application/json';
 }
 
-/** @param {import('node:http').IncomingMessage} req */
+/**
+ * 取客户端真实 IP。
+ * Nginx 会把 X-Real-IP 覆盖成 $remote_addr，最可信，优先用它；
+ * X-Forwarded-For 由客户端传入的部分可伪造，因此只取最后一段（Nginx 追加的那一跳）。
+ * @param {import('node:http').IncomingMessage} req
+ */
 export function clientIp(req) {
+  const real = req.headers['x-real-ip'];
+  if (typeof real === 'string' && real.trim()) return real.trim();
+
   const forwarded = req.headers['x-forwarded-for'];
-  if (typeof forwarded === 'string' && forwarded.length > 0) return forwarded.split(',')[0].trim();
+  if (typeof forwarded === 'string' && forwarded.length > 0) {
+    const parts = forwarded.split(',').map((part) => part.trim()).filter(Boolean);
+    if (parts.length > 0) return parts[parts.length - 1];
+  }
   return req.socket.remoteAddress ?? 'unknown';
 }
