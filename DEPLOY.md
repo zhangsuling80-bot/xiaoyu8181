@@ -193,3 +193,45 @@ bash deploy/redeploy.sh
 - **不支持水平扩展**：会话也在同一个文件里。
 - **无自动退款、无找回密码**：用户忘记密码只能人工处理。
 - **支付宝回调需要公网 HTTPS**：`ALIPAY_NOTIFY_URL` 必须是 `https://你的域名/api/payments/alipay/notify`，本地测不了。
+
+## 九、备份与健康检查
+
+两个脚本都在 `deploy/` 下，用 systemd timer 驱动，不依赖 cron。
+
+### 数据备份
+
+```bash
+bash deploy/backup-data.sh          # 手动跑一次
+ls -lh /opt/backups/shangjia/       # 看备份
+```
+
+- 目标目录 `/opt/backups/shangjia/`，文件名 `app-data-YYYYMMDD-HHMMSS.json.gz`
+- **备份前先校验 JSON**：数据文件损坏时直接中止，不会把坏文件当成有效备份
+- 默认保留 7 天（`KEEP_DAYS`），权限 600
+
+### 健康检查
+
+```bash
+bash deploy/healthcheck.sh; echo "退出码 $?"
+cat /var/log/shangjia-health.log
+```
+
+检查四项：nginx 是否 active、Node 接口是否 200、nginx 反代是否 200、云隧道是否 active。
+
+**连续 2 次失败才告警**，避免网络抖动误报；恢复时补一条恢复通知。计数存在 `/var/lib/shangjia-health/fails`。
+
+告警渠道按顺序尝试：`ALERT_WEBHOOK` → `ALERT_EMAIL`（mail）→ 只写日志。**不配置渠道就不会真的通知到你**，只是记录。
+
+### 安装定时器
+
+```bash
+systemctl daemon-reload
+systemctl enable --now shangjia-backup.timer   # 每天 03:30
+systemctl enable --now shangjia-health.timer   # 每 5 分钟
+systemctl list-timers | grep shangjia
+```
+
+### 注册限流
+
+`REGISTER_PER_IP_HOURLY`（默认 3）控制同一 IP 每小时的注册数，超限返回 429 `TOO_MANY_REGISTRATIONS`。
+只统计**成功注册**，重复提交已存在的邮箱不会占用额度。
