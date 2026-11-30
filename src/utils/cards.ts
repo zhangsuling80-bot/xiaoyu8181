@@ -65,8 +65,32 @@ function pickLayout(ctx: CanvasRenderingContext2D, text: string) {
       if (wrapped) return { size, lines: wrapped };
     }
   }
+  // 兜底：用户手改过的超长文案，按字符硬切到画布内，最多 4 行，超出补省略号。
   ctx.font = `700 52px ${FONT_STACK}`;
-  return { size: 52, lines: splitByPunct(text).slice(0, 3) };
+  const maxLines = 4;
+  const hardLines: string[] = [];
+  let current = '';
+  let truncated = false;
+
+  for (const char of text) {
+    if (ctx.measureText(current + char).width > maxWidth) {
+      if (hardLines.length === maxLines - 1) { truncated = true; break; }
+      hardLines.push(current);
+      current = char;
+    } else {
+      current += char;
+    }
+  }
+
+  if (truncated) {
+    let last = current;
+    while (last && ctx.measureText(`${last}…`).width > maxWidth) last = last.slice(0, -1);
+    hardLines.push(`${last}…`);
+  } else if (current) {
+    hardLines.push(current);
+  }
+
+  return { size: 52, lines: hardLines.length > 0 ? hardLines : [text] };
 }
 
 function roundRect(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, r: number) {
