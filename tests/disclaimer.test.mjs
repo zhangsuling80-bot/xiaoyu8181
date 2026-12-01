@@ -30,13 +30,13 @@ test('卖点按分句截断，不产生残句', () => {
     ],
   });
 
-  assert.equal(copy.sellingPoints.filter((p) => DISCLAIMERS.test(p)).length, 1);
-  const truncated = copy.sellingPoints.find((p) => p.startsWith('承重'));
+  assert.equal(copy.sellingPoints.filter((/** @type {string} */ p) => DISCLAIMERS.test(p)).length, 1);
+  const truncated = copy.sellingPoints.find((/** @type {string} */ p) => p.startsWith('承重'));
   // 免责语和「可折叠」在同一分句里，只能整句丢弃——宁可少一个词，也不要留下
   // 「可折叠以商品页参数为准」或「可折叠，」这种残句。
   assert.equal(truncated, '承重 15 公斤', '应整句截断，不留半截子句');
   assert.ok(
-    copy.sellingPoints.every((p) => !p.endsWith('请') && !p.endsWith('具体')),
+    copy.sellingPoints.every((/** @type {string} */ p) => !p.endsWith('请') && !p.endsWith('具体')),
     '不应出现「容量请」这类残句',
   );
 });
@@ -53,7 +53,7 @@ test('整句只有免责语的卖点直接丢弃，但不少于 3 条', () => {
     ],
   });
   assert.ok(copy.sellingPoints.length >= 3);
-  assert.equal(copy.sellingPoints.filter((p) => DISCLAIMERS.test(p)).length, 1);
+  assert.equal(copy.sellingPoints.filter((/** @type {string} */ p) => DISCLAIMERS.test(p)).length, 1);
 });
 
 test('没有免责语时原样返回', () => {

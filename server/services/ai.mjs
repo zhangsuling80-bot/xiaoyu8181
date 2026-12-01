@@ -172,6 +172,11 @@ async function callModel(messages, temperature = 0.8, maxTokens = 1500) {
     if (response.status === 401 || response.status === 403) {
       throw new AiError('AI_AUTH', `大模型密钥无效或权限不足${hint}`, 503);
     }
+    if (response.status === 402) {
+      // 余额不足是运营问题，不该让用户看到 "Insufficient Balance" 和 request_id。
+      console.error('[ai] 大模型账户余额不足：', raw ?? '');
+      throw new AiError('AI_UNAVAILABLE', '文案生成服务暂时不可用，请稍后再试或联系管理员。', 503);
+    }
     if (response.status === 429) {
       throw new AiError('AI_QUOTA', `大模型调用额度已用尽或触发限流${hint}`, 429);
     }
