@@ -132,6 +132,8 @@ export async function routeApi(req, res) {
     return sendJson(res, 200, {
       mode: 'local',
       services: describeServices(),
+      // 只说明"能不能用"，不暴露余额或密钥细节。
+      aiHealth: aiHealth(),
       product: { priceCents: PRODUCT_PRICE_CENTS, currency: CURRENCY },
       demoPayment: isDemo(),
       // 只暴露次数，不暴露余额或任何密钥信息。
