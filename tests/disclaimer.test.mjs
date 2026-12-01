@@ -4,31 +4,44 @@ import assert from 'node:assert/strict';
 process.env.AI_PROVIDER = 'template';
 const { limitDisclaimer } = await import('../server/services/ai.mjs');
 
-test('标题里的免责语一律去掉', () => {
+const DISCLAIMERS = /商品(详情)?页(参数)?为准/;
+
+test('标题里的免责语（含变体）一律去掉', () => {
   const copy = limitDisclaimer({
-    titles: ['纯色帆布袋 内置小口袋', '帆布袋 可折叠 以商品页参数为准'],
+    titles: [
+      '帆布袋 纯色 通勤',
+      '帆布袋 可折叠 以商品页参数为准',
+      '帆布袋 内置小口袋 具体以商品页为准',
+    ],
     sellingPoints: [],
   });
-  assert.deepEqual(copy.titles, ['纯色帆布袋 内置小口袋', '帆布袋 可折叠']);
+  assert.deepEqual(copy.titles, ['帆布袋 纯色 通勤', '帆布袋 可折叠', '帆布袋 内置小口袋']);
 });
 
-test('卖点里只保留第一处免责语', () => {
+test('卖点按分句截断，不产生残句', () => {
   const copy = limitDisclaimer({
     titles: [],
     sellingPoints: [
       '内置小口袋，钥匙耳机分开放',
-      '肩带长度以商品页参数为准',
-      '容量以商品页参数为准',
-      '可折叠收起',
+      '肩带长度可调节，具体以商品页参数为准',
+      '承重 15 公斤，可折叠以商品页参数为准',
+      '容量请以商品页为准',
+      '可折叠收起，通勤随手塞进包里',
     ],
   });
-  // 「容量以商品页参数为准」去掉免责语后只剩「容量」两个字，太单薄，直接丢弃。
-  assert.equal(copy.sellingPoints.length, 3);
-  assert.equal(copy.sellingPoints.filter((/** @type {string} */ p) => p.includes('以商品页参数为准')).length, 1);
-  assert.ok(copy.sellingPoints.includes('可折叠收起'));
+
+  assert.equal(copy.sellingPoints.filter((p) => DISCLAIMERS.test(p)).length, 1);
+  const truncated = copy.sellingPoints.find((p) => p.startsWith('承重'));
+  // 免责语和「可折叠」在同一分句里，只能整句丢弃——宁可少一个词，也不要留下
+  // 「可折叠以商品页参数为准」或「可折叠，」这种残句。
+  assert.equal(truncated, '承重 15 公斤', '应整句截断，不留半截子句');
+  assert.ok(
+    copy.sellingPoints.every((p) => !p.endsWith('请') && !p.endsWith('具体')),
+    '不应出现「容量请」这类残句',
+  );
 });
 
-test('去掉免责语后过短的卖点直接丢弃，但不低于 3 条', () => {
+test('整句只有免责语的卖点直接丢弃，但不少于 3 条', () => {
   const copy = limitDisclaimer({
     titles: [],
     sellingPoints: [
@@ -36,10 +49,16 @@ test('去掉免责语后过短的卖点直接丢弃，但不低于 3 条', () =>
       '内置小口袋，钥匙耳机分开收',
       '可折叠收起不占地',
       '以商品页参数为准',
-      '以商品页参数为准',
+      '具体请以商品详情页参数为准',
     ],
   });
   assert.ok(copy.sellingPoints.length >= 3);
-  assert.equal(copy.sellingPoints.filter((/** @type {string} */ p) => p.includes('以商品页参数为准')).length, 1);
+  assert.equal(copy.sellingPoints.filter((p) => DISCLAIMERS.test(p)).length, 1);
 });
 
+test('没有免责语时原样返回', () => {
+  const points = ['纯色帆布，通勤好搭', '内置小口袋，钥匙耳机分开收', '可折叠收起不占地'];
+  const copy = limitDisclaimer({ titles: ['帆布袋 纯色 通勤'], sellingPoints: [...points] });
+  assert.deepEqual(copy.sellingPoints, points);
+  assert.deepEqual(copy.titles, ['帆布袋 纯色 通勤']);
+});

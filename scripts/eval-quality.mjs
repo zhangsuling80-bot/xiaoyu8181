@@ -20,7 +20,10 @@ if (config.ai.provider !== 'openai') {
 
 const PRODUCT_COUNT = Number(process.argv[2] ?? 24);
 const OUT = process.argv[3] ?? 'quality-report.json';
-const JUDGE_PLATFORMS = ['京东', '抖音电商', '小红书'];
+const DEFAULT_PLATFORMS = ['京东', '抖音电商', '小红书'];
+// 第四个参数可以只跑指定平台，例如：node eval-quality.mjs 24 out.json 京东
+const PLATFORM_ARG = process.argv[4];
+const JUDGE_PLATFORMS = PLATFORM_ARG ? PLATFORM_ARG.split(',') : DEFAULT_PLATFORMS;
 const CONCURRENCY = 4;
 
 /** 覆盖多个品类的真实商品设定，尽量选有具体参数的。 */

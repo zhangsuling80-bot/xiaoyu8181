@@ -283,40 +283,58 @@ async function openaiCopy(input, image, options = {}) {
   return limitDisclaimer(copy);
 }
 
-const DISCLAIMER = '以商品页参数为准';
+const DISCLAIMER_RE = /(?:请|具体)?(?:以|见)\s*商品\s*(?:详情)?\s*页\s*(?:参数)?\s*为准/g;
 
-/** 去掉句子里的免责语，并清理残留标点。
+/** 是否含免责语（兼容「以商品页为准」「具体请以商品详情页参数为准」等变体）。
  * @param {string} text
  */
-function stripDisclaimer(text) {
-  return String(text)
-    .replace(new RegExp(`[，,；;、]?\\s*${DISCLAIMER}`, 'g'), '')
-    .replace(/^[，,。；;、\s]+/, '')
-    .replace(/\s{2,}/g, ' ')
-    .trim();
+function hasDisclaimer(text) {
+  DISCLAIMER_RE.lastIndex = 0;
+  return DISCLAIMER_RE.test(String(text));
 }
 
 /**
- * 提示词只能"要求"模型少写免责句，实测仍会重复三次。
- * 这里做确定性收敛：标题里一律去掉；卖点里最多保留一处。
+ * 按分句截断，而不是在字符串中间挖掉一段。
+ * 「肩带长度可调节，具体以商品页参数为准」→「肩带长度可调节」
+ * 「容量请以商品页为准」→ 整句都是免责语，返回空串，由调用方决定丢弃。
+ * @param {string} text
+ */
+function stripDisclaimer(text) {
+  const clauses = String(text).split(/(?<=[，,；;])/);
+  while (clauses.length > 1 && hasDisclaimer(clauses[clauses.length - 1])) clauses.pop();
+  let out = clauses.join('').trim();
+  if (hasDisclaimer(out)) return '';
+  return out.replace(/[，,；;、\s]+$/, '').trim();
+}
+
+/**
+ * 提示词只能"要求"模型少写免责句，实测仍会重复，且常换说法。
+ * 这里做确定性收敛：标题里一律去掉；卖点里最多保留一处，其余按分句截断。
  * @param {any} copy
  */
 export function limitDisclaimer(copy) {
   if (copy.titles?.length) {
-    copy.titles = copy.titles.map((/** @type {string} */ title) => (title.includes(DISCLAIMER) ? stripDisclaimer(title) : title));
+    copy.titles = copy.titles.map((/** @type {string} */ title) => {
+      if (!hasDisclaimer(title)) return title;
+      const cleaned = title
+        .replace(DISCLAIMER_RE, '')
+        .replace(/\s{2,}/g, ' ')
+        .replace(/[，,；;、\s]+$/, '')
+        .trim();
+      // 清理后太短说明整条只是免责语，保留原样总比返回空标题好。
+      return cleaned.length >= 2 ? cleaned : title;
+    });
   }
 
-  // 免责句在标题与卖点里收敛；详情按整句写作，硬删会造成残句，交给提示词约束。
-  let kept = false;
-
   if (copy.sellingPoints?.length) {
+    let kept = false;
     /** @type {string[]} */
     const points = [];
     for (const point of copy.sellingPoints) {
-      if (!point.includes(DISCLAIMER)) { points.push(point); continue; }
+      if (!hasDisclaimer(point)) { points.push(point); continue; }
       if (!kept) { kept = true; points.push(point); continue; }
       const cleaned = stripDisclaimer(point);
-      // 去掉免责语后只剩几个字的，直接丢弃这条，避免出现"｜"这种残句。
+      // 去掉后不足 8 字说明原本就只剩一句免责话，这条没有信息量，丢弃。
       if (cleaned.length >= 8) points.push(cleaned);
     }
     if (points.length >= 3) copy.sellingPoints = points;
