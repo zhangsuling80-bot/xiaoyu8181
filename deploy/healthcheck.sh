@@ -41,6 +41,12 @@ if [ -n "$PUBLIC_URL" ]; then
   curl -fsS -m 10 -o /dev/null "$PUBLIC_URL" || ok=0
 fi
 
+# 大模型余额不足时站点本身是 200，但所有生成都会失败，必须单独判定。
+STATUS_JSON="$(curl -fsS -m 8 "$LOCAL_URL" 2>/dev/null || echo '')"
+case "$STATUS_JSON" in
+  *'"aiHealth":{"ok":false'*) ok=0 ;;
+esac
+
 if [ "$ok" -eq 1 ]; then
   if [ "$fails" -ge "$THRESHOLD" ]; then
     echo "[$(date -Is)] 已恢复（此前连续失败 $fails 次）" >> "$LOG"
