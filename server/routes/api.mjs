@@ -7,7 +7,7 @@ import { PRODUCT_PRICE_CENTS, CURRENCY } from '../domain/order.mjs';
 import { validateProduct, validateImage, normalizeProductInput, PLATFORMS } from '../domain/product.mjs';
 import { normalizeCopy, buildPreview } from '../domain/copy.mjs';
 import { checkCompliance } from '../domain/compliance.mjs';
-import { generateCopy, AiError, rewriteItem, extractReviewInsights } from '../services/ai.mjs';
+import { generateCopy, AiError, rewriteItem, extractReviewInsights, aiHealth } from '../services/ai.mjs';
 import { createShare, findActiveShare, revokeShare, bumpViews } from '../services/share.mjs';
 import {
   normalizeEmail, validateCredentials, createUser, authenticate, issueSession,

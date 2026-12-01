@@ -175,6 +175,7 @@ async function callModel(messages, temperature = 0.8, maxTokens = 1500) {
     if (response.status === 402) {
       // 余额不足是运营问题，不该让用户看到 "Insufficient Balance" 和 request_id。
       console.error('[ai] 大模型账户余额不足：', raw ?? '');
+      lastFailure = { code: 'AI_BALANCE', at: Date.now(), message: '大模型账户余额不足' };
       throw new AiError('AI_UNAVAILABLE', '文案生成服务暂时不可用，请稍后再试或联系管理员。', 503);
     }
     if (response.status === 429) {
@@ -184,6 +185,7 @@ async function callModel(messages, temperature = 0.8, maxTokens = 1500) {
   }
 
   const payload = await response.json().catch(() => null);
+  lastFailure = null;
   const text = payload?.choices?.[0]?.message?.content;
   if (typeof text !== 'string' || !text.trim()) {
     throw new AiError('AI_EMPTY', '大模型没有返回内容，请重试。', 502);
@@ -286,6 +288,18 @@ async function openaiCopy(input, image, options = {}) {
   const copy = normalizeCopy(merged);
   if (!copy) throw new AiError('AI_INCOMPLETE', '大模型返回的文案结构不完整，请重试。', 502);
   return limitDisclaimer(copy);
+}
+
+/** 最近一次大模型调用失败（用于 /api/status 暴露真实可用性）。 */
+let lastFailure = /** @type {{ code: string, at: number, message: string } | null} */ (null);
+
+const FAILURE_WINDOW_MS = 10 * 60 * 1000;
+
+/** 大模型是否可用：窗口内没有失败才算健康。 */
+export function aiHealth() {
+  if (!lastFailure) return { ok: true, note: null };
+  if (Date.now() - lastFailure.at > FAILURE_WINDOW_MS) return { ok: true, note: null };
+  return { ok: false, note: lastFailure.message, code: lastFailure.code };
 }
 
 const DISCLAIMER_RE = /(?:请|具体)?(?:以|见)\s*商品\s*(?:详情)?\s*页\s*(?:参数)?\s*为准/g;
