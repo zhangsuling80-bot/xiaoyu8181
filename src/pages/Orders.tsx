@@ -66,7 +66,7 @@ export function Orders() {
   if (!user) {
     return (
       <section className="panel empty-state">
-        <span className="eyebrow">ORDERS / 我的作品</span>
+        <span className="eyebrow">我的作品</span>
         <div className="empty-symbol">单</div>
         <h1>登录后查看作品与订单</h1>
         <p>每个账号只能看到自己的生成记录和购买记录。</p>
@@ -80,7 +80,7 @@ export function Orders() {
       <div className="page-heading">
         <span className="eyebrow">ORDERS / 我的作品</span>
         <h1>作品与订单</h1>
-        <p className="muted">当前账号：{user.email}</p>
+        <p className="muted">{user.email}</p>
       </div>
 
       {message && <div className="notice error" role="alert">{message}</div>}
@@ -110,7 +110,7 @@ export function Orders() {
       <section className="panel" style={{ marginTop: 20 }}>
         <div className="section-heading"><h2>订单记录</h2><span className="fine">{orders.length} 条</span></div>
         {orders.length === 0 ? (
-          <p className="muted">还没有订单。解锁完整文案后会在这里生成订单记录。</p>
+          <p className="muted">还没有订单</p>
         ) : (
           <div className="table-wrap">
             <table>

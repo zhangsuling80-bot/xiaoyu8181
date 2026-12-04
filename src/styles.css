@@ -510,3 +510,9 @@ html{scroll-behavior:smooth}
 .section-nav a.active:hover{background:#076a81;color:#fff}
 .compare-foot a{display:inline-block;transition:transform .18s ease}
 .compare-card:hover .compare-foot a{transform:translateX(3px)}
+
+/* 减法后的补充：让布局承担信息 */
+.chip-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip-ok{background:#e8f6ef;color:#0a7f68;border-color:#cfeadf}
+.chip-warn{background:#fdf3e4;color:#96601a;border-color:#f1dfc3}
+.btn-badge{margin-left:8px;font-size:11px;opacity:.7;font-weight:400}

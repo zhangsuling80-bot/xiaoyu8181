@@ -61,10 +61,7 @@ export function CompliancePanel({ jobId, unlocked, version }: Props) {
         </button>
       </div>
 
-      <p className="fine">
-        依据常见平台规则与广告法高频风险词做规则匹配，只提示、不判定，也不代表平台审核结论。
-        {!unlocked && ' 解锁后会检查完整文案。'}
-      </p>
+      <p className="fine">规则匹配，仅提示，不代表平台审核结论{!unlocked ? ' · 解锁后检查完整文案' : ''}</p>
 
       {error && <div className="notice error" role="alert">{error}</div>}
 
@@ -87,7 +84,7 @@ export function CompliancePanel({ jobId, unlocked, version }: Props) {
           {result.issues.length === 0 ? (
             <div className="check-clean">
               <strong>未发现明显风险</strong>
-              <p className="fine">已检查 {result.fieldCount} 段文本。仍建议发布前自行核对商品事实与平台规则。</p>
+              <p className="fine">已检查 {result.fieldCount} 段</p>
             </div>
           ) : (
             <div className="issue-list">
@@ -114,7 +111,7 @@ export function CompliancePanel({ jobId, unlocked, version }: Props) {
                           ))}
                         </ul>
                         {group.items.length > 3 && (
-                          <p className="fine">另有 {group.items.length - 3} 处同类命中未展开。</p>
+                          <p className="fine">另有 {group.items.length - 3} 处未展开</p>
                         )}
                         <p className="issue-advice">{group.advice}</p>
                       </article>

@@ -62,7 +62,7 @@ export function CardStudio({ points, product, platform, onClose }: Props) {
         <header className="modal-head">
           <div>
             <h2>卖点图卡</h2>
-            <p className="fine">1080×1080，可直接发小红书或朋友圈。全部在本机渲染，图片不会上传。</p>
+            <p className="fine">1080×1080 · 本机渲染</p>
           </div>
           <button className="text-button" type="button" onClick={onClose}>关闭</button>
         </header>
@@ -93,7 +93,6 @@ export function CardStudio({ points, product, platform, onClose }: Props) {
           <button className="button" type="button" disabled={busy} onClick={() => void downloadAll()}>
             {busy ? '正在下载…' : `下载全部 ${inputs.length} 张`}
           </button>
-          <span className="fine">批量下载时浏览器可能会询问是否允许多文件下载。</span>
         </footer>
       </div>
     </div>

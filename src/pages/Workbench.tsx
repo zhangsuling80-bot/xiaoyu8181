@@ -136,9 +136,8 @@ export function Workbench() {
   return (
     <>
       <div className="page-heading">
-        <span className="eyebrow">WORKBENCH / 文案工作台</span>
+        <span className="eyebrow">工作台</span>
         <h1>先把商品说清楚</h1>
-        <p className="muted">填写真实信息，生成一套可以直接上架的文案。免费只给预览，完整内容需解锁。</p>
       </div>
 
       <div className="workspace-grid">
@@ -167,18 +166,18 @@ export function Workbench() {
             }}
           >
             <fieldset disabled={busy || !user}>
-              <div className="form-section"><b>01</b> 商品信息<em>越具体，文案越准</em></div>
+              <div className="form-section"><b>01</b> 商品信息</div>
 
-              <label htmlFor="name">商品名称 <span>2–60 字</span></label>
+              <label htmlFor="name">商品名称 <span>{form.name.length}/60</span></label>
               <input id="name" required minLength={2} maxLength={60} value={form.name} onChange={(event) => update('name', event.target.value)} placeholder="例如：轻行随身帆布袋" />
 
               <div className="image-field">
-                <label htmlFor="product-image">商品图片 <span>可选 · 有图可不填卖点</span></label>
+                <label htmlFor="product-image">商品图片 <span>可选</span></label>
                 {image ? (
                   <div className="image-preview">
                     <img src={image.url} alt="商品图预览" />
                     <div className="image-meta">
-                      <span className="fine">{Math.max(1, Math.round(image.bytes / 1024))} KB · 只用于本次生成，不保存</span>
+                      <span className="fine">{Math.max(1, Math.round(image.bytes / 1024))} KB · 不保存</span>
                       <button type="button" className="text-button" onClick={() => setImage(null)}>移除图片</button>
                     </div>
                   </div>
@@ -202,22 +201,17 @@ export function Workbench() {
                 )}
               </div>
 
-              <label htmlFor="audience">目标受众 <span>{hasImage ? '可选' : '2–100 字'}</span></label>
+              <label htmlFor="audience">目标受众 <span>{hasImage ? '可选' : `${form.audience.length}/100`}</span></label>
               <input id="audience" required={!hasImage} minLength={hasImage ? 0 : 2} maxLength={100} value={form.audience} onChange={(event) => update('audience', event.target.value)} placeholder="谁会使用这件商品？" />
 
               <label htmlFor="sellingPoints">核心卖点 <span>{hasImage ? '可选 · 有图可不填' : `${form.sellingPoints.length}/600`}</span></label>
-              <textarea id="sellingPoints" rows={6} required={!hasImage} minLength={hasImage ? 0 : 10} maxLength={600} value={form.sellingPoints} onChange={(event) => update('sellingPoints', event.target.value)} placeholder="写清材质、功能、使用场景与可核实的差异点，用逗号或分号分隔。" />
+              <textarea id="sellingPoints" rows={6} required={!hasImage} minLength={hasImage ? 0 : 10} maxLength={600} value={form.sellingPoints} onChange={(event) => update('sellingPoints', event.target.value)} placeholder="材质、功能、场景，用分号分隔" />
 
-              <p className="fine">
-                {hasImage
-                  ? '已上传商品图：模型会优先依据图中可见的品类、颜色、材质与包装来写，无法确认的参数仍用中性表述。'
-                  : '只填写你确认无误的事实。没有依据的认证、销量或功效不会被写入文案。'}
-              </p>
+              <p className="fine">{hasImage ? '依据图中可见信息生成' : '只填你确认的事实'}</p>
 
               <div className="review-helper">
                 <div className="review-head">
-                  <b>不会写卖点？</b>
-                  <span>粘贴买家评价，自动提炼</span>
+                  <b>从买家评价提炼</b>
                   <button className="text-button" type="button" onClick={() => setReviewOpen((open) => !open)}>
                     {reviewOpen ? '收起' : '展开'}
                   </button>
@@ -230,14 +224,14 @@ export function Workbench() {
                       value={reviews}
                       maxLength={8000}
                       onChange={(event) => setReviews(event.target.value)}
-                      placeholder="一行一条，粘贴 5–10 条真实评价。只归纳评价里写过的内容，不补造参数。"
+                      placeholder="一行一条，粘贴买家评价"
                       aria-label="买家评价"
                     />
                     <div className="actions">
                       <button className="button secondary" type="button" disabled={extracting} onClick={() => void handleExtract()}>
                         {extracting ? <><span className="spinner" aria-hidden="true" />提炼中…</> : '提炼卖点'}
                       </button>
-                      <span className="fine">每天 20 次 · 不消耗预览额度</span>
+                      <span className="fine">每天 20 次</span>
                     </div>
 
                     {insights && insights.sellingPoints.length > 0 && (
@@ -271,7 +265,7 @@ export function Workbench() {
                 )}
               </div>
 
-              <div className="form-section"><b>02</b> 平台与风格<em>决定标题长度、语气与结构</em></div>
+              <div className="form-section"><b>02</b> 平台与风格</div>
 
               <div className="form-row">
                 <div>
@@ -307,11 +301,10 @@ export function Workbench() {
                   {busy ? <><span className="spinner" aria-hidden="true" />正在生成…</> : '生成免费预览'}
                 </button>
                 <button className="button secondary" type="button" disabled={busy} onClick={() => void submitBatch()}>
-                  一次生成五平台
+                  一次生成五平台<span className="btn-badge">×5</span>
                 </button>
                 <button type="button" className="button secondary" disabled={busy} onClick={() => { setForm(empty); setImage(null); setMessage(''); }}>清空</button>
               </div>
-              <p className="fine">五平台对照会一次生成 5 份文案，消耗 5 次预览额度；单独生成只消耗 1 次。</p>
             </fieldset>
           </form>
 
@@ -331,7 +324,7 @@ export function Workbench() {
           <hr />
           <h3>生成范围</h3>
           <p>5 个标题 · 5 条卖点 · 详情页分节文案 · 3 条社媒短文案 · 5 组买家问答</p>
-          <p className="fine">免费预览只展示 1 个标题和 2 条卖点，其余内容在解锁后交付。</p>
+          
         </aside>
       </div>
     </>

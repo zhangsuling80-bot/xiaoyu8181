@@ -7,7 +7,7 @@ export function Try() {
     <>
       <section className="hero">
         <div>
-          <span className="eyebrow">FOR MERCHANTS / 商家试用</span>
+          <span className="eyebrow">商家试用</span>
           <h1>不会写文案，<br />也能把商品<span>讲清楚</span></h1>
           <p className="lead">
             填 4 项信息，拿到一套能直接用的上架文案。先看免费预览，觉得有用再付 ¥3.00 解锁完整版。
@@ -17,10 +17,10 @@ export function Try() {
             <Link className="button" to="/workbench">用自己的商品试一次 →</Link>
             <a className="button secondary" href="#scenes">先看示例</a>
           </div>
-          <p className="fine">无需绑定店铺 · 一条商品 ¥3.00 · 已购内容永久可查看</p>
+          <p className="fine">无需绑定店铺 · ¥3.00 / 件</p>
         </div>
         <aside className="hero-card">
-          <span className="eyebrow">3 MINUTES</span>
+          <span className="eyebrow">三步</span>
           <h2>你会拿到什么</h2>
           <ol className="steps">
             <li><b>5</b><div>个标题<small>换着测，不用死磕一句</small></div></li>
@@ -35,7 +35,6 @@ export function Try() {
         <section id="scenes" className="section-block">
           <div className="section-heading">
             <h2>选一个和你接近的商品</h2>
-            <span className="fine">点击直接填入工作台，可随意修改</span>
           </div>
           <div className="scene-grid">
             {examples.map((example) => (
@@ -74,7 +73,7 @@ export function Try() {
         <section className="panel pricing-strip">
           <div>
             <h2>先看预览，再决定要不要买</h2>
-            <p className="muted">一条商品 ¥3.00，一次购买，永久可查看，可随时复制和下载。</p>
+            <p className="muted">¥3.00 / 件 · 永久可看</p>
           </div>
           <div className="actions">
             <Link className="button" to="/workbench">免费生成预览</Link>

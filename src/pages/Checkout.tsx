@@ -22,9 +22,9 @@ export function Checkout() {
   return (
     <>
       <div className="page-heading">
-        <span className="eyebrow">PRICING / 价格与状态</span>
+        <span className="eyebrow">价格与状态</span>
         <h1>一次购买，单件商品</h1>
-        <p className="muted">价格由服务端固定，前端无法修改金额。购买入口在结果页。</p>
+        
       </div>
 
       <section className="panel checkout">
@@ -33,7 +33,7 @@ export function Checkout() {
         </span>
         <h2>上架文案套装</h2>
         <div className="price">{status ? money(status.product.priceCents, status.product.currency) : '—'}</div>
-        <p className="fine">包含 5 个标题、5 条卖点、详情页文案、3 条社媒短文案、5 组买家问答。</p>
+        <p className="fine">5 标题 · 5 卖点 · 详情页 · 3 社媒 · 5 问答</p>
 
         {status && (
           <>

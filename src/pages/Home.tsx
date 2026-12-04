@@ -39,7 +39,6 @@ export function Home() {
     <>
       <section className="hero">
         <div>
-          <span className="eyebrow">为认真经营的商品，写好每一句</span>
           <h1>商品的好，<br />值得<span>被好好表达。</span></h1>
           <p className="lead">
             上传一张商品图，填上名称和真实卖点，就能拿到一套可直接上架的文案：
@@ -50,7 +49,7 @@ export function Home() {
             <Link className="button" to="/workbench">免费生成预览 →</Link>
             <Link className="button secondary" to="/try">看三个真实示例</Link>
           </div>
-          <p className="fine">一次 ¥3.00 解锁单件商品的完整文案 · 已购内容永久可查看</p>
+          <p className="fine">¥3.00 / 件 · 永久可看</p>
         </div>
 
         <aside className="hero-preview">
@@ -120,9 +119,8 @@ export function Home() {
       <Reveal delay={60}>
         <section className="section-block">
           <div className="section-title">
-            <span className="eyebrow">SAME PRODUCT / 同一件商品</span>
+            <span className="eyebrow">同一件商品</span>
             <h2>换个平台，写法就该换一套</h2>
-            <p className="muted">同样是「轻行随身帆布袋」，三个平台拿到的是三种结构。</p>
           </div>
           <div className="compare-grid">
             {comparisons.map((item) => (
@@ -146,7 +144,7 @@ export function Home() {
         <section className="panel pricing-strip">
           <div>
             <h2>不确定效果？先看三个真实场景</h2>
-            <p className="muted">帆布袋、茶叶、手作饰品，点开就能看到完整生成结果，也可以直接改成自己的商品。</p>
+            <div className="chip-row"><span className="chip">帆布袋</span><span className="chip">茶叶</span><span className="chip">手作饰品</span></div>
           </div>
           <div className="actions"><Link className="button secondary" to="/try">看看示例 →</Link></div>
         </section>

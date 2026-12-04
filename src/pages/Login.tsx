@@ -34,7 +34,7 @@ export function Login() {
   if (user) {
     return (
       <section className="panel auth-card">
-        <span className="eyebrow">ACCOUNT</span>
+        <span className="eyebrow">账号</span>
         <h1>你已登录</h1>
         <p className="muted">当前账号：{user.email}</p>
         <div className="actions">
@@ -47,9 +47,9 @@ export function Login() {
 
   return (
     <section className="panel auth-card">
-      <span className="eyebrow">ACCOUNT / 账号</span>
+      <span className="eyebrow">账号</span>
       <h1>{mode === 'login' ? '登录后生成并保存文案' : '创建账号'}</h1>
-      <p className="muted">账号用于保存生成记录和已购买的文案，同一个账号下的数据互相隔离。</p>
+      
 
       <div className="tab-row" role="tablist" aria-label="登录或注册">
         <button type="button" role="tab" aria-selected={mode === 'login'} className={mode === 'login' ? 'tab active' : 'tab'} onClick={() => { setMode('login'); setMessage(''); }}>登录</button>
@@ -80,7 +80,7 @@ export function Login() {
       </form>
 
       {message && <div className="notice error" role="alert">{message}</div>}
-      <p className="fine">密码使用 scrypt 加盐哈希存储，会话保存在 HttpOnly Cookie 中，页面脚本无法读取。</p>
+      
     </section>
   );
 }

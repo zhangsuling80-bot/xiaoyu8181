@@ -21,7 +21,7 @@ export function Shared() {
   if (error) {
     return (
       <section className="panel empty-state">
-        <span className="eyebrow">SHARED COPY</span>
+        <span className="eyebrow">分享</span>
         <h1>链接打不开了</h1>
         <p>{error}</p>
         <Link className="button" to="/">了解上架快写</Link>
@@ -42,9 +42,9 @@ export function Shared() {
   return (
     <article className="share-page">
       <header className="share-head">
-        <span className="eyebrow">SHARED COPY / 有人分享了这套文案</span>
+        <span className="eyebrow">分享的文案</span>
         <h1>{data.product.name}</h1>
-        <p className="muted">{data.product.platform} · {data.product.tone}</p>
+        <div className="chip-row"><span className="chip">{data.product.platform}</span><span className="chip">{data.product.tone}</span></div>
       </header>
 
       <section className="panel share-card">
@@ -69,7 +69,7 @@ export function Shared() {
       <section className="panel pricing-strip">
         <div>
           <h2>给你的商品也写一套</h2>
-          <p className="muted">填 4 项信息，先看免费预览，觉得有用再解锁。一条 ¥3.00。</p>
+          <p className="muted">一条 ¥3.00</p>
         </div>
         <div className="actions">
           <Link className="button" to="/workbench">免费试一次 →</Link>

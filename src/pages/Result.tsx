@@ -326,17 +326,20 @@ export function Result() {
   return (
     <>
       <div className="page-heading">
-        <span className="eyebrow">RESULT / 生成结果</span>
+        <span className="eyebrow">生成结果</span>
         <h1>{job.input.name}</h1>
-        <p className="muted">
-          {job.input.platform} · {job.input.tone} ·{' '}
-          {job.provider === 'openai' ? '大模型生成' : '规则模板生成'}
-        </p>
+        <div className="chip-row">
+          <span className="chip">{job.input.platform}</span>
+          <span className="chip">{job.input.tone}</span>
+          <span className={job.provider === 'openai' ? 'chip chip-ok' : 'chip chip-warn'}>
+            {job.provider === 'openai' ? '大模型' : '规则模板'}
+          </span>
+        </div>
       </div>
 
       {job.provider === 'template' && (
         <div className="notice warn">
-          当前为<b>规则模板模式</b>：内容由你填写的卖点重组而成，未调用大模型。在 <code>.env</code> 配置 <code>AI_API_KEY</code> 后会切换为大模型生成。
+          <b>规则模板模式</b>：未调用大模型。配置 <code>AI_API_KEY</code> 后切换。
         </div>
       )}
 
@@ -493,14 +496,13 @@ export function Result() {
                         <CopyButton text={`${window.location.origin}${sharePath}`} label="复制链接" />
                         <button className="text-button" type="button" onClick={() => void handleRevokeShare()}>取消分享</button>
                       </div>
-                      <p className="fine">拿到链接的人只能看到 1 个标题和 2 条卖点，看不到完整文案；取消后链接立即失效。</p>
+                      <p className="fine">对方只能看到预览</p>
                     </>
                   ) : (
                     <div className="share-row">
                       <button className="button secondary" type="button" disabled={shareBusy} onClick={() => void handleShare()}>
                         {shareBusy ? '生成中…' : '生成分享链接'}
                       </button>
-                      <span className="fine">给别人看预览，别人点进来就能自己试</span>
                     </div>
                   )}
                 </div>
@@ -554,7 +556,6 @@ export function Result() {
                 <div className="price">
                   {status ? money(status.product.priceCents, status.product.currency) : '—'}
                 </div>
-                <p className="fine">一次购买，单件商品，永久可查看。</p>
 
                 <div className="actions">
                   <button className="button" type="button" disabled={busy} onClick={startPurchase}>

@@ -24,7 +24,7 @@ export function Compare() {
   if (error) {
     return (
       <section className="panel empty-state">
-        <span className="eyebrow">COMPARE</span>
+        <span className="eyebrow">对照</span>
         <h1>无法加载对照</h1>
         <p>{error}</p>
         <Link className="button secondary" to="/workbench">回到工作台</Link>
@@ -45,11 +45,8 @@ export function Compare() {
   return (
     <>
       <div className="page-heading">
-        <span className="eyebrow">COMPARE / 五平台对照</span>
+        <span className="eyebrow">五平台对照</span>
         <h1>{batch.input.name}</h1>
-        <p className="muted">
-          同一件商品，按各平台规则分别生成。每张卡都能单独解锁完整文案。
-        </p>
       </div>
 
       <div className="diff-strip" aria-label="平台写法差异">
@@ -84,11 +81,6 @@ export function Compare() {
             </footer>
           </article>
         ))}
-      </div>
-
-      <div className="notice">
-        <b>怎么看这份对照：</b>同样的商品信息，京东偏参数与关键词堆叠，拼多多是连排关键词，
-        抖音要先给 3 秒钩子，小红书是第一人称笔记。每张卡里只有 1 个标题和 2 条卖点，完整内容需在各自页面解锁。
       </div>
 
       <div className="actions">

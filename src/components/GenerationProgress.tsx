@@ -26,8 +26,8 @@ export function GenerationProgress({ label = '正在写', hint }: { label?: stri
       </div>
 
       <p className="fine">
-        {hint ?? '通常 3–6 秒。生成完成后会自动跳到结果页，请不要关闭页面。'}
-        {seconds >= 12 ? ' 这次比平时慢一些，仍在生成中。' : ''}
+        {hint ?? '通常 3–6 秒'}{seconds >= 12 ? ' · 比平时慢，仍在生成' : ''}
+        
       </p>
 
       <div className="gen-skeleton" aria-hidden="true">
