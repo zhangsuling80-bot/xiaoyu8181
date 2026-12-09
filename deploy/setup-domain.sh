@@ -13,7 +13,7 @@ set -euo pipefail
 DOMAIN="${1:-}"
 EMAIL="${2:-}"
 FORCE="${3:-}"
-EXPECTED_IP="${EXPECTED_IP:-YOUR_SERVER_IP}"
+EXPECTED_IP="${EXPECTED_IP:-}"
 CONF=/etc/nginx/conf.d/shangjia.conf
 APP_DIR="${APP_DIR:-/opt/shangjia}"
 

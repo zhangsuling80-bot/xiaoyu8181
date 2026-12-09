@@ -175,7 +175,7 @@ git push prod main
 
 **不会丢的东西**：`/opt/shangjia/data/app-data.json`（用户、订单、文案）和 `/opt/shangjia/.env`。因为它们在 `.gitignore` 里，`git checkout` 不会碰。
 
-**结构**：本地仓库 → `prod` 远程（`root@YOUR_SERVER_IP:/opt/git/shangjia.git`，裸仓库）→ `post-receive` 钩子检出到 `/opt/shangjia` 并构建重启。
+**结构**：本地仓库 → `prod` 远程（`root@<服务器IP>:/opt/git/shangjia.git`，裸仓库）→ `post-receive` 钩子检出到 `/opt/shangjia` 并构建重启。
 
 **备用方案**（Git 不可用时）：
 

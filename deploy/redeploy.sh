@@ -1,14 +1,19 @@
 #!/usr/bin/env bash
 # 一键更新线上站点：本地构建 → 打包 → 上传 → 解包 → 重启 → 自检
 # 用法：bash deploy/redeploy.sh
-# 可覆盖：HOST=1.2.3.4 REMOTE_DIR=/opt/xxx APP_NAME=xxx bash deploy/redeploy.sh
+# 用法：HOST=1.2.3.4 bash deploy/redeploy.sh （HOST 必填，其余可覆盖）
 set -euo pipefail
 
-HOST="${HOST:-YOUR_SERVER_IP}"
+HOST="${HOST:-}"
 REMOTE_DIR="${REMOTE_DIR:-/opt/shangjia}"
 APP_NAME="${APP_NAME:-shangjia}"
 KEY="${KEY:-$HOME/.ssh/shangjia_deploy}"
 TARBALL="shangjia-deploy.tar.gz"
+
+if [ -z "$HOST" ]; then
+  echo "请先指定服务器：HOST=你的服务器IP bash deploy/redeploy.sh"
+  exit 1
+fi
 
 SSH_OPTS=(-i "$KEY" -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new -o ConnectTimeout=15)
 if ! ssh "${SSH_OPTS[@]}" -o BatchMode=yes "root@$HOST" true 2>/dev/null; then
